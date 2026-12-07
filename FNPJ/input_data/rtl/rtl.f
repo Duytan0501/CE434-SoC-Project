@@ -1,4 +1,3 @@
-
 input_data/rtl/picorv32.v
 input_data/rtl/axi_decoder.v
 input_data/rtl/axi_lite_interconnect.v
@@ -7,4 +6,10 @@ input_data/rtl/sram.v
 input_data/rtl/uart_tx.v
 input_data/rtl/uart_rx.v
 input_data/rtl/uart_axi.v
+input_data/rtl/v2_sha256_message_padding.v
+input_data/rtl/v2_sha256_round_scheduler_include.v
+input_data/rtl/sha256_top.v
+input_data/rtl/sha256_axi_wrapper.v
+input_data/rtl/timer_axi.v
+input_data/rtl/gpio_axi.v
 input_data/rtl/top.v

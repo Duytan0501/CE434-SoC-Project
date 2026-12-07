@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module v2_sha256_round_scheduler_include (
     input clk,
     input rst,

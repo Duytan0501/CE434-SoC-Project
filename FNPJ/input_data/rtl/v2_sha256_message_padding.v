@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module v2_sha256_message_padding (
     input              clk,
     input              rst,                 //reset active low
@@ -87,7 +88,7 @@ module v2_sha256_message_padding (
                 if (!input_done && inp_strb != 0) begin
                     if (msg_length_low > (30'h3FFF_FFFF - bytes_valid)) begin
                         msg_length_high <= msg_length_high + 1'b1;
-                        msg_length_low <= msg_length_low + bytes_valid - 30'h4000_0000;
+                        msg_length_low <= msg_length_low + bytes_valid;
                     end else begin
                         msg_length_low <= msg_length_low + bytes_valid;
                     end

@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module sha256_top(
     input              clk,
     input              rst,

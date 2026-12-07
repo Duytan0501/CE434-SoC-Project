@@ -32,7 +32,7 @@ Address = 0x20000200 → GPIO selected
 
 This decoder is used by the **AXI-Lite interconnect** to route read/write
 transactions from the CPU to the correct peripheral
-/*
+*/  
 // =============================================================================
 // axi_decoder.v - Combinational Address Decoder (1-of-6)
 // =============================================================================
