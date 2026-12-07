@@ -7,7 +7,7 @@
 //   SYNTHESIS path : synthesizable case-statement ROM (generated from rom.hex)
 //   Simulation path: $readmemh for flexibility
 //
-// All inline register initializers removed; reset drives all state registers.
+// All inline register initializers removed; rst drives all state registers.
 // =============================================================================
 
 `timescale 1ns / 1ps
@@ -17,7 +17,7 @@ module rom #(
     parameter INIT_FILE = "rom.hex"
 )(
     input         clk,
-    input         reset,
+    input         rst,
 
     // AXI-Lite Write Address Channel
     input  [31:0] s_axi_awaddr,
@@ -49,7 +49,7 @@ module rom #(
 
     // ============================================================
     // WRITE CHANNEL (ROM is read-only; accept & discard writes)
-    // All registers are reset-driven — no inline initializers.
+    // All registers are rst-driven — no inline initializers.
     // ============================================================
     reg aw_pend;
     reg w_pend;
@@ -60,8 +60,8 @@ module rom #(
     assign s_axi_bresp   = 2'b00;  // OKAY
     assign s_axi_bvalid  = b_vld;
 
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
             aw_pend <= 1'b0;
             w_pend  <= 1'b0;
             b_vld   <= 1'b0;
@@ -104,8 +104,8 @@ module rom #(
     // SYNTHESIS PATH: synthesizable ROM via case statement
     // Keep these words synchronized with rom.hex.
     // ----------------------------------------------------------------
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
             r_data_r  <= 32'h00000013;
             r_valid_r <= 1'b0;
         end else begin
@@ -184,8 +184,8 @@ module rom #(
         end
     end
 
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
             r_valid_r <= 1'b0;
             r_data_r  <= 32'h00000013;
         end else begin

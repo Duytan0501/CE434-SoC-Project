@@ -9,7 +9,7 @@ No AXI. No CPU. Pure UART datapath.
 Interface
 ---------
   clk       : 50 MHz system clock
-  reset     : active-high synchronous reset
+  rst     : active-high synchronous rst
 
   tx_data   : 8-bit byte to transmit
   tx_valid  : assert 1 cycle when tx_data is valid (handshake with tx_ready)
@@ -41,7 +41,7 @@ module uart_top #(
     parameter BAUD_RATE = 115_200
 )(
     input            clk,
-    input            reset,
+    input            rst,
 
     // ── Transmit interface ───────────────────────────────────────────────────
     input      [7:0] tx_data,   // byte to send
@@ -62,7 +62,7 @@ module uart_top #(
         .BAUD_RATE (BAUD_RATE)
     ) u_tx (
         .clk   (clk),
-        .reset (reset),
+        .rst (rst),
         .data  (tx_data),
         .valid (tx_valid),
         .ready (tx_ready),
@@ -75,7 +75,7 @@ module uart_top #(
         .BAUD_RATE (BAUD_RATE)
     ) u_rx (
         .clk        (clk),
-        .reset      (reset),
+        .rst      (rst),
         .rx         (serial_line),   // loopback from TX
         .data_out   (rx_data),
         .data_valid (rx_valid)

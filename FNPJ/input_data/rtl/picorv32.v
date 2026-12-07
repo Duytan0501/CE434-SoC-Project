@@ -83,11 +83,11 @@ module picorv32 #(
 	parameter [ 0:0] REGS_INIT_ZERO = 0,
 	parameter [31:0] MASKED_IRQ = 32'h 0000_0000,
 	parameter [31:0] LATCHED_IRQ = 32'h ffff_ffff,
-	parameter [31:0] PROGADDR_RESET = 32'h 0000_0000,
+	parameter [31:0] PROGADDR_rst = 32'h 0000_0000,
 	parameter [31:0] PROGADDR_IRQ = 32'h 0000_0010,
 	parameter [31:0] STACKADDR = 32'h ffff_ffff
 ) (
-	input clk, resetn,
+	input clk, rstn,
 	output reg trap,
 
 	output reg        mem_valid,
@@ -272,7 +272,7 @@ module picorv32 #(
 	generate if (ENABLE_FAST_MUL) begin
 		picorv32_pcpi_fast_mul pcpi_mul (
 			.clk       (clk            ),
-			.resetn    (resetn         ),
+			.rstn    (rstn         ),
 			.pcpi_valid(pcpi_valid     ),
 			.pcpi_insn (pcpi_insn      ),
 			.pcpi_rs1  (pcpi_rs1       ),
@@ -285,7 +285,7 @@ module picorv32 #(
 	end else if (ENABLE_MUL) begin
 		picorv32_pcpi_mul pcpi_mul (
 			.clk       (clk            ),
-			.resetn    (resetn         ),
+			.rstn    (rstn         ),
 			.pcpi_valid(pcpi_valid     ),
 			.pcpi_insn (pcpi_insn      ),
 			.pcpi_rs1  (pcpi_rs1       ),
@@ -305,7 +305,7 @@ module picorv32 #(
 	generate if (ENABLE_DIV) begin
 		picorv32_pcpi_div pcpi_div (
 			.clk       (clk            ),
-			.resetn    (resetn         ),
+			.rstn    (rstn         ),
 			.pcpi_valid(pcpi_valid     ),
 			.pcpi_insn (pcpi_insn      ),
 			.pcpi_rs1  (pcpi_rs1       ),
@@ -373,11 +373,11 @@ module picorv32 #(
 	assign mem_xfer = (mem_valid && mem_ready) || (mem_la_use_prefetched_high_word && mem_do_rinst);
 
 	wire mem_busy = |{mem_do_prefetch, mem_do_rinst, mem_do_rdata, mem_do_wdata};
-	wire mem_done = resetn && ((mem_xfer && |mem_state && (mem_do_rinst || mem_do_rdata || mem_do_wdata)) || (&mem_state && mem_do_rinst)) &&
+	wire mem_done = rstn && ((mem_xfer && |mem_state && (mem_do_rinst || mem_do_rdata || mem_do_wdata)) || (&mem_state && mem_do_rinst)) &&
 			(!mem_la_firstword || (~&mem_rdata_latched[1:0] && mem_xfer));
 
-	assign mem_la_write = resetn && !mem_state && mem_do_wdata;
-	assign mem_la_read = resetn && ((!mem_la_use_prefetched_high_word && !mem_state && (mem_do_rinst || mem_do_prefetch || mem_do_rdata)) ||
+	assign mem_la_write = rstn && !mem_state && mem_do_wdata;
+	assign mem_la_read = rstn && ((!mem_la_use_prefetched_high_word && !mem_state && (mem_do_rinst || mem_do_prefetch || mem_do_rdata)) ||
 			(COMPRESSED_ISA && mem_xfer && (!last_mem_valid ? mem_la_firstword : mem_la_firstword_reg) && !mem_la_secondword && &mem_rdata_latched[1:0]));
 	assign mem_la_addr = (mem_do_prefetch || mem_do_rinst) ? {next_pc[31:2] + mem_la_firstword_xfer, 2'b00} : {reg_op1[31:2], 2'b00};
 
@@ -388,7 +388,7 @@ module picorv32 #(
 			COMPRESSED_ISA && mem_la_firstword ? {16'bx, mem_rdata_latched_noshuffle[31:16]} : mem_rdata_latched_noshuffle;
 
 	always @(posedge clk) begin
-		if (!resetn) begin
+		if (!rstn) begin
 			mem_la_firstword_reg <= 0;
 			last_mem_valid <= 0;
 		end else begin
@@ -544,7 +544,7 @@ module picorv32 #(
 	end
 
 	always @(posedge clk) begin
-		if (resetn && !trap) begin
+		if (rstn && !trap) begin
 			if (mem_do_prefetch || mem_do_rinst || mem_do_rdata)
 				`assert(!mem_do_wdata);
 
@@ -563,10 +563,10 @@ module picorv32 #(
 	end
 
 	always @(posedge clk) begin
-		if (!resetn || trap) begin
-			if (!resetn)
+		if (!rstn || trap) begin
+			if (!rstn)
 				mem_state <= 0;
-			if (!resetn || mem_ready)
+			if (!rstn || mem_ready)
 				mem_valid <= 0;
 			mem_la_secondword <= 0;
 			prefetched_high_word <= 0;
@@ -784,7 +784,7 @@ module picorv32 #(
 		q_insn_rd <= dbg_insn_rd;
 		dbg_next <= launch_next_insn;
 
-		if (!resetn || trap)
+		if (!rstn || trap)
 			dbg_valid_insn <= 0;
 		else if (launch_next_insn)
 			dbg_valid_insn <= 1;
@@ -1133,7 +1133,7 @@ module picorv32 #(
 			endcase
 		end
 
-		if (!resetn) begin
+		if (!rstn) begin
 			is_beq_bne_blt_bge_bltu_bgeu <= 0;
 			is_compare <= 0;
 
@@ -1296,7 +1296,7 @@ module picorv32 #(
 		clear_prefetched_high_word = clear_prefetched_high_word_q;
 		if (!prefetched_high_word)
 			clear_prefetched_high_word = 0;
-		if (latched_branch || irq_state || !resetn)
+		if (latched_branch || irq_state || !rstn)
 			clear_prefetched_high_word = COMPRESSED_ISA;
 	end
 
@@ -1335,7 +1335,7 @@ module picorv32 #(
 
 `ifndef PICORV32_REGS
 	always @(posedge clk) begin
-		if (resetn && cpuregs_write && latched_rd)
+		if (rstn && cpuregs_write && latched_rd)
 `ifdef PICORV32_TESTBUG_001
 			cpuregs[latched_rd ^ 1] <= cpuregs_wrdata;
 `elsif PICORV32_TESTBUG_002
@@ -1375,7 +1375,7 @@ module picorv32 #(
 
 	`PICORV32_REGS cpuregs (
 		.clk(clk),
-		.wen(resetn && cpuregs_write && latched_rd),
+		.wen(rstn && cpuregs_write && latched_rd),
 		.waddr(cpuregs_waddr),
 		.raddr1(cpuregs_raddr1),
 		.raddr2(cpuregs_raddr2),
@@ -1421,7 +1421,7 @@ module picorv32 #(
 		end
 
 		if (WITH_PCPI && CATCH_ILLINSN) begin
-			if (resetn && pcpi_valid && !pcpi_int_wait) begin
+			if (rstn && pcpi_valid && !pcpi_int_wait) begin
 				if (pcpi_timeout_counter)
 					pcpi_timeout_counter <= pcpi_timeout_counter - 1;
 			end else
@@ -1430,7 +1430,7 @@ module picorv32 #(
 		end
 
 		if (ENABLE_COUNTERS) begin
-			count_cycle <= resetn ? count_cycle + 1 : 0;
+			count_cycle <= rstn ? count_cycle + 1 : 0;
 			if (!ENABLE_COUNTERS64) count_cycle[63:32] <= 0;
 		end else begin
 			count_cycle <= 'bx;
@@ -1454,9 +1454,9 @@ module picorv32 #(
 		if (!ENABLE_TRACE)
 			trace_data <= 'bx;
 
-		if (!resetn) begin
-			reg_pc <= PROGADDR_RESET;
-			reg_next_pc <= PROGADDR_RESET;
+		if (!rstn) begin
+			reg_pc <= PROGADDR_rst;
+			reg_next_pc <= PROGADDR_rst;
 			if (ENABLE_COUNTERS)
 				count_instr <= 0;
 			latched_store <= 0;
@@ -1919,7 +1919,7 @@ module picorv32 #(
 					next_irq_pending[irq_timer] = 1;
 		end
 
-		if (CATCH_MISALIGN && resetn && (mem_do_rdata || mem_do_wdata)) begin
+		if (CATCH_MISALIGN && rstn && (mem_do_rdata || mem_do_wdata)) begin
 			if (mem_wordsize == 0 && reg_op1[1:0] != 0) begin
 				`debug($display("MISALIGNED WORD: 0x%08x", reg_op1);)
 				if (ENABLE_IRQ && !irq_mask[irq_buserror] && !irq_active) begin
@@ -1935,7 +1935,7 @@ module picorv32 #(
 					cpu_state <= cpu_state_trap;
 			end
 		end
-		if (CATCH_MISALIGN && resetn && mem_do_rinst && (COMPRESSED_ISA ? reg_pc[0] : |reg_pc[1:0])) begin
+		if (CATCH_MISALIGN && rstn && mem_do_rinst && (COMPRESSED_ISA ? reg_pc[0] : |reg_pc[1:0])) begin
 			`debug($display("MISALIGNED INSTRUCTION: 0x%08x", reg_pc);)
 			if (ENABLE_IRQ && !irq_mask[irq_buserror] && !irq_active) begin
 				next_irq_pending[irq_buserror] = 1;
@@ -1946,7 +1946,7 @@ module picorv32 #(
 			cpu_state <= cpu_state_trap;
 		end
 
-		if (!resetn || mem_done) begin
+		if (!rstn || mem_done) begin
 			mem_do_prefetch <= 0;
 			mem_do_rinst <= 0;
 			mem_do_rdata <= 0;
@@ -1979,8 +1979,8 @@ module picorv32 #(
 	reg dbg_irq_enter;
 	reg [31:0] dbg_irq_ret;
 	always @(posedge clk) begin
-		rvfi_valid <= resetn && (launch_next_insn || trap) && dbg_valid_insn;
-		rvfi_order <= resetn ? rvfi_order + rvfi_valid : 0;
+		rvfi_valid <= rstn && (launch_next_insn || trap) && dbg_valid_insn;
+		rvfi_order <= rstn ? rvfi_order + rvfi_valid : 0;
 
 		rvfi_insn <= dbg_insn_opcode;
 		rvfi_rs1_addr <= dbg_rs1val_valid ? dbg_insn_rs1 : 0;
@@ -1994,7 +1994,7 @@ module picorv32 #(
 		rvfi_mode <= 3;
 		rvfi_ixl <= 1;
 
-		if (!resetn) begin
+		if (!rstn) begin
 			dbg_irq_call <= 0;
 			dbg_irq_enter <= 0;
 		end else
@@ -2007,7 +2007,7 @@ module picorv32 #(
 			dbg_irq_ret <= next_pc;
 		end
 
-		if (!resetn) begin
+		if (!rstn) begin
 			rvfi_rd_addr <= 0;
 			rvfi_rd_wdata <= 0;
 		end else
@@ -2108,15 +2108,15 @@ module picorv32 #(
 	// stall the memory interface for max 4 cycles
 	restrict property (|last_mem_nowait || mem_ready || !mem_valid);
 
-	// resetn low in first cycle, after that resetn high
-	restrict property (resetn != $initstate);
+	// rstn low in first cycle, after that rstn high
+	restrict property (rstn != $initstate);
 
 	// this just makes it much easier to read traces. uncomment as needed.
 	// assume property (mem_valid || !mem_ready);
 
 	reg ok;
 	always @* begin
-		if (resetn) begin
+		if (rstn) begin
 			// instruction fetches are read-only
 			if (mem_valid && mem_instr)
 				assert (mem_wstrb == 0);
@@ -2198,7 +2198,7 @@ module picorv32_pcpi_mul #(
 	parameter STEPS_AT_ONCE = 1,
 	parameter CARRY_CHAIN = 4
 ) (
-	input clk, resetn,
+	input clk, rstn,
 
 	input             pcpi_valid,
 	input      [31:0] pcpi_insn,
@@ -2224,7 +2224,7 @@ module picorv32_pcpi_mul #(
 		instr_mulhsu <= 0;
 		instr_mulhu <= 0;
 
-		if (resetn && pcpi_valid && pcpi_insn[6:0] == 7'b0110011 && pcpi_insn[31:25] == 7'b0000001) begin
+		if (rstn && pcpi_valid && pcpi_insn[6:0] == 7'b0110011 && pcpi_insn[31:25] == 7'b0000001) begin
 			case (pcpi_insn[14:12])
 				3'b000: instr_mul <= 1;
 				3'b001: instr_mulh <= 1;
@@ -2272,7 +2272,7 @@ module picorv32_pcpi_mul #(
 
 	always @(posedge clk) begin
 		mul_finish <= 0;
-		if (!resetn) begin
+		if (!rstn) begin
 			mul_waiting <= 1;
 		end else
 		if (mul_waiting) begin
@@ -2307,7 +2307,7 @@ module picorv32_pcpi_mul #(
 	always @(posedge clk) begin
 		pcpi_wr <= 0;
 		pcpi_ready <= 0;
-		if (mul_finish && resetn) begin
+		if (mul_finish && rstn) begin
 			pcpi_wr <= 1;
 			pcpi_ready <= 1;
 			pcpi_rd <= instr_any_mulh ? rd >> 32 : rd;
@@ -2320,7 +2320,7 @@ module picorv32_pcpi_fast_mul #(
 	parameter EXTRA_INSN_FFS = 0,
 	parameter MUL_CLKGATE = 0
 ) (
-	input clk, resetn,
+	input clk, rstn,
 
 	input             pcpi_valid,
 	input      [31:0] pcpi_insn,
@@ -2351,7 +2351,7 @@ module picorv32_pcpi_fast_mul #(
 		instr_mulhsu = 0;
 		instr_mulhu = 0;
 
-		if (resetn && (EXTRA_INSN_FFS ? pcpi_insn_valid_q : pcpi_insn_valid)) begin
+		if (rstn && (EXTRA_INSN_FFS ? pcpi_insn_valid_q : pcpi_insn_valid)) begin
 			case (pcpi_insn[14:12])
 				3'b000: instr_mul = 1;
 				3'b001: instr_mulh = 1;
@@ -2394,7 +2394,7 @@ module picorv32_pcpi_fast_mul #(
 		active[3:1] <= active;
 		shift_out <= instr_any_mulh;
 
-		if (!resetn)
+		if (!rstn)
 			active <= 0;
 	end
 
@@ -2418,7 +2418,7 @@ endmodule
  ***************************************************************/
 
 module picorv32_pcpi_div (
-	input clk, resetn,
+	input clk, rstn,
 
 	input             pcpi_valid,
 	input      [31:0] pcpi_insn,
@@ -2441,7 +2441,7 @@ module picorv32_pcpi_div (
 		instr_rem <= 0;
 		instr_remu <= 0;
 
-		if (resetn && pcpi_valid && !pcpi_ready && pcpi_insn[6:0] == 7'b0110011 && pcpi_insn[31:25] == 7'b0000001) begin
+		if (rstn && pcpi_valid && !pcpi_ready && pcpi_insn[6:0] == 7'b0110011 && pcpi_insn[31:25] == 7'b0000001) begin
 			case (pcpi_insn[14:12])
 				3'b100: instr_div <= 1;
 				3'b101: instr_divu <= 1;
@@ -2450,8 +2450,8 @@ module picorv32_pcpi_div (
 			endcase
 		end
 
-		pcpi_wait <= instr_any_div_rem && resetn;
-		pcpi_wait_q <= pcpi_wait && resetn;
+		pcpi_wait <= instr_any_div_rem && rstn;
+		pcpi_wait_q <= pcpi_wait && rstn;
 	end
 
 	reg [31:0] dividend;
@@ -2466,7 +2466,7 @@ module picorv32_pcpi_div (
 		pcpi_wr <= 0;
 		pcpi_rd <= 'bx;
 
-		if (!resetn) begin
+		if (!rstn) begin
 			running <= 0;
 		end else
 		if (start) begin
@@ -2537,11 +2537,11 @@ module picorv32_axi #(
 	parameter [ 0:0] REGS_INIT_ZERO = 0,
 	parameter [31:0] MASKED_IRQ = 32'h 0000_0000,
 	parameter [31:0] LATCHED_IRQ = 32'h ffff_ffff,
-	parameter [31:0] PROGADDR_RESET = 32'h 0000_0000,
+	parameter [31:0] PROGADDR_rst = 32'h 0000_0000,
 	parameter [31:0] PROGADDR_IRQ = 32'h 0000_0010,
 	parameter [31:0] STACKADDR = 32'h ffff_ffff
 ) (
-	input clk, resetn,
+	input clk, rstn,
 	output trap,
 
 	// AXI4-lite master memory interface
@@ -2618,7 +2618,7 @@ module picorv32_axi #(
 
 	picorv32_axi_adapter axi_adapter (
 		.clk            (clk            ),
-		.resetn         (resetn         ),
+		.rstn         (rstn         ),
 		.mem_axi_awvalid(mem_axi_awvalid),
 		.mem_axi_awready(mem_axi_awready),
 		.mem_axi_awaddr (mem_axi_awaddr ),
@@ -2668,12 +2668,12 @@ module picorv32_axi #(
 		.REGS_INIT_ZERO      (REGS_INIT_ZERO      ),
 		.MASKED_IRQ          (MASKED_IRQ          ),
 		.LATCHED_IRQ         (LATCHED_IRQ         ),
-		.PROGADDR_RESET      (PROGADDR_RESET      ),
+		.PROGADDR_rst      (PROGADDR_rst      ),
 		.PROGADDR_IRQ        (PROGADDR_IRQ        ),
 		.STACKADDR           (STACKADDR           )
 	) picorv32_core (
 		.clk      (clk   ),
-		.resetn   (resetn),
+		.rstn   (rstn),
 		.trap     (trap  ),
 
 		.mem_valid(mem_valid),
@@ -2729,7 +2729,7 @@ endmodule
  ***************************************************************/
 
 module picorv32_axi_adapter (
-	input clk, resetn,
+	input clk, rstn,
 
 	// AXI4-lite master memory interface
 
@@ -2788,7 +2788,7 @@ module picorv32_axi_adapter (
 	assign mem_rdata = mem_axi_rdata;
 
 	always @(posedge clk) begin
-		if (!resetn) begin
+		if (!rstn) begin
 			ack_awvalid <= 0;
 		end else begin
 			xfer_done <= mem_valid && mem_ready;
@@ -2835,7 +2835,7 @@ module picorv32_wb #(
 	parameter [ 0:0] REGS_INIT_ZERO = 0,
 	parameter [31:0] MASKED_IRQ = 32'h 0000_0000,
 	parameter [31:0] LATCHED_IRQ = 32'h ffff_ffff,
-	parameter [31:0] PROGADDR_RESET = 32'h 0000_0000,
+	parameter [31:0] PROGADDR_rst = 32'h 0000_0000,
 	parameter [31:0] PROGADDR_IRQ = 32'h 0000_0010,
 	parameter [31:0] STACKADDR = 32'h ffff_ffff
 ) (
@@ -2904,10 +2904,10 @@ module picorv32_wb #(
 	reg [31:0] mem_rdata;
 
 	wire clk;
-	wire resetn;
+	wire rstn;
 
 	assign clk = wb_clk_i;
-	assign resetn = ~wb_rst_i;
+	assign rstn = ~wb_rst_i;
 
 	picorv32 #(
 		.ENABLE_COUNTERS     (ENABLE_COUNTERS     ),
@@ -2932,12 +2932,12 @@ module picorv32_wb #(
 		.REGS_INIT_ZERO      (REGS_INIT_ZERO      ),
 		.MASKED_IRQ          (MASKED_IRQ          ),
 		.LATCHED_IRQ         (LATCHED_IRQ         ),
-		.PROGADDR_RESET      (PROGADDR_RESET      ),
+		.PROGADDR_rst      (PROGADDR_rst      ),
 		.PROGADDR_IRQ        (PROGADDR_IRQ        ),
 		.STACKADDR           (STACKADDR           )
 	) picorv32_core (
 		.clk      (clk   ),
-		.resetn   (resetn),
+		.rstn   (rstn),
 		.trap     (trap  ),
 
 		.mem_valid(mem_valid),

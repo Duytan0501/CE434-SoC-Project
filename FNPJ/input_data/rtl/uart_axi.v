@@ -18,7 +18,7 @@ module uart_axi #(
     parameter BAUD_RATE = 115_200       // UART baud rate
 )(
     input         clk,
-    input         reset,
+    input         rst,
 
     // AXI Write Address Channel
     input  [31:0] s_axi_awaddr,
@@ -72,7 +72,7 @@ module uart_axi #(
         .BAUD_RATE (BAUD_RATE)
     ) u_tx (
         .clk   (clk),
-        .reset (reset),
+        .rst (rst),
         .data  (tx_data),
         .valid (tx_valid),
         .ready (tx_ready),
@@ -91,7 +91,7 @@ module uart_axi #(
         .BAUD_RATE (BAUD_RATE)
     ) u_rx (
         .clk        (clk),
-        .reset      (reset),
+        .rst      (rst),
         .rx         (uart_rx),
         .data_out   (rx_data_raw),
         .data_valid (rx_data_valid_pulse)
@@ -113,8 +113,8 @@ module uart_axi #(
     // TX datapath + buffer management
     // -----------------------------------------
     // Single always block owns buf_data and buf_valid
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
             tx_valid  <= 1'b0;
             tx_data   <= 8'h00;
             buf_valid <= 1'b0;
@@ -143,8 +143,8 @@ module uart_axi #(
     reg [7:0] rx_buf_data;   // Stored received byte
     reg       rx_buf_valid;  // RX data valid flag
 
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
             rx_buf_data  <= 8'h00;
             rx_buf_valid <= 1'b0;
         end else begin
@@ -168,8 +168,8 @@ module uart_axi #(
     assign s_axi_bresp   = 2'b00; // OKAY response
     assign s_axi_bvalid  = b_vld;
 
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
             aw_got <= 1'b0;
             w_got  <= 1'b0;
             w_byte <= 8'h00;
@@ -214,8 +214,8 @@ module uart_axi #(
     assign s_axi_rresp   = 2'b00; // OKAY response
     assign s_axi_rvalid  = r_vld;
 
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
             r_vld     <= 1'b0;
             r_data    <= 32'b0;
             r_is_stat <= 1'b0;

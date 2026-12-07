@@ -3,7 +3,7 @@
 // =============================================================================
 // ASIC-clean version:
 //   - Removed all inline reg initializers (= 0) from CPU-AXI bridge registers
-//   - All state is reset-driven via the posedge reset branch
+//   - All state is rst-driven via the posedge rst branch
 //   - No initial blocks, no simulation-only constructs
 // =============================================================================
 
@@ -11,7 +11,7 @@
 
 module top (
     input  clk,
-    input  reset,
+    input  rst,
     output uart_tx,
     input  uart_rx
 );
@@ -49,11 +49,11 @@ module top (
         .ENABLE_DIV         (0),
         .ENABLE_IRQ         (0),
         .ENABLE_TRACE       (0),
-        .PROGADDR_RESET     (32'h0000_0000),
+        .PROGADDR_rst     (32'h0000_0000),
         .STACKADDR          (32'h0001_1000)
     ) u_cpu (
         .clk            (clk),
-        .resetn         (~reset),
+        .rstn         (~rst),
         .mem_valid      (cpu_mem_valid),
         .mem_instr      (cpu_mem_instr),
         .mem_ready      (cpu_mem_ready),
@@ -128,8 +128,8 @@ module top (
     assign cpu_mem_ready = ready_r;
     assign cpu_mem_rdata = rdata_r;
 
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
             b_state       <= ST_IDLE;
             ready_r       <= 1'b0;
             rdata_r       <= 32'h0;
@@ -241,7 +241,7 @@ module top (
     // AXI-Lite Interconnect
     // =========================================================================
     axi_lite_interconnect u_interconnect (
-        .clk            (clk),   .reset          (reset),
+        .clk            (clk),   .rst          (rst),
         .m_axi_awaddr   (m_axi_awaddr),  .m_axi_awvalid  (m_axi_awvalid), .m_axi_awready (m_axi_awready),
         .m_axi_wdata    (m_axi_wdata),   .m_axi_wstrb    (m_axi_wstrb_r),
         .m_axi_wvalid   (m_axi_wvalid),  .m_axi_wready   (m_axi_wready),
@@ -276,7 +276,7 @@ module top (
     // ROM – Slave 0
     // =========================================================================
     rom #(.MEM_DEPTH(2048), .INIT_FILE("rom.hex")) u_rom (
-        .clk(clk), .reset(reset),
+        .clk(clk), .rst(rst),
         .s_axi_awaddr(s0_awaddr), .s_axi_awvalid(s0_awvalid), .s_axi_awready(s0_awready),
         .s_axi_wdata(s0_wdata),   .s_axi_wstrb(s0_wstrb),
         .s_axi_wvalid(s0_wvalid), .s_axi_wready(s0_wready),
@@ -290,7 +290,7 @@ module top (
     // SRAM – Slave 1
     // =========================================================================
     sram u_sram (
-        .clk(clk), .reset(reset),
+        .clk(clk), .rst(rst),
         .s_axi_awaddr(s1_awaddr), .s_axi_awvalid(s1_awvalid), .s_axi_awready(s1_awready),
         .s_axi_wdata(s1_wdata),   .s_axi_wstrb(s1_wstrb),
         .s_axi_wvalid(s1_wvalid), .s_axi_wready(s1_wready),
@@ -310,7 +310,7 @@ module top (
     assign uart_tx = uart_tx_int;
 
     uart_axi #(.CLK_FREQ(50_000_000), .BAUD_RATE(115_200)) u_uart (
-        .clk(clk), .reset(reset),
+        .clk(clk), .rst(rst),
         .s_axi_awaddr(s2_awaddr), .s_axi_awvalid(s2_awvalid), .s_axi_awready(s2_awready),
         .s_axi_wdata(s2_wdata),   .s_axi_wstrb(s2_wstrb),
         .s_axi_wvalid(s2_wvalid), .s_axi_wready(s2_wready),

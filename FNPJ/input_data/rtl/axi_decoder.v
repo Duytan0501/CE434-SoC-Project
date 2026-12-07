@@ -26,133 +26,42 @@ For example:
 Address = 0x00000010 → ROM selected  
 Address = 0x00012000 → SRAM selected  
 Address = 0x10000004 → UART selected
+Address = 0x20000080 → SHA-256 selected
+Address = 0x20000100 → Timer selected
+Address = 0x20000200 → GPIO selected
 
 This decoder is used by the **AXI-Lite interconnect** to route read/write
-transactions from the CPU to the correct peripheral.
-*/
-
+transactions from the CPU to the correct peripheral
+/*
 // =============================================================================
-// axi_decoder.v – Combinational Address Decoder (1-of-3)
+// axi_decoder.v - Combinational Address Decoder (1-of-6)
 // =============================================================================
-//
-// Memory Map
-// ----------
-// Each peripheral occupies a specific address range:
-//
-//   Slave 0 (ROM)  : 0x00000000 – 0x0000FFFF
-//   Slave 1 (SRAM) : 0x00010000 – 0x0001FFFF
-//   Slave 2 (UART) : 0x10000000 – 0x1000000F
-//
-// The decoder examines the address and activates exactly one output bit.
-// This is called a **one-hot signal**.
-//
-// One-hot example:
-//   3'b001 → ROM selected
-//   3'b010 → SRAM selected
-//   3'b100 → UART selected
-//
-// This one-hot signal is used by the bus interconnect to route transactions.
-//
-// Important design detail:
-// If an address does not match any known range, we **default to ROM**.
-// This prevents the bus from stalling or hanging.
+// Memory Map:
+//   Slave 0 (ROM)     : 0x0000_0000 - 0x0000_FFFF  (sel = 6'b00_0001)
+//   Slave 1 (SRAM)    : 0x0001_0000 - 0x0001_FFFF  (sel = 6'b00_0010)
+//   Slave 2 (UART)    : 0x1000_0000 - 0x1000_000F  (sel = 6'b00_0100)
+//   Slave 3 (SHA-256) : 0x2000_0000 - 0x2000_00FF  (sel = 6'b00_1000)
+//   Slave 4 (Timer)   : 0x2000_0100 - 0x2000_01FF  (sel = 6'b01_0000)
+//   Slave 5 (GPIO)    : 0x2000_0200 - 0x2000_02FF  (sel = 6'b10_0000)
+//   Default           : fall-through -> ROM        (sel = 6'b00_0001)
 // =============================================================================
 
 `timescale 1ns / 1ps
 
 module axi_decoder (
-
-    // -------------------------------------------------------------------------
-    // INPUT
-    // -------------------------------------------------------------------------
-    // addr
-    // Address from the CPU or AXI master.
-    // The decoder inspects this value to determine which device to access.
-    input  [31:0] addr,
-
-    // -------------------------------------------------------------------------
-    // OUTPUT
-    // -------------------------------------------------------------------------
-    // sel
-    // One-hot selection signal used by the interconnect.
-    //
-    // Bit mapping:
-    //   sel[0] → ROM
-    //   sel[1] → SRAM
-    //   sel[2] → UART
-    //
-    // Only one bit should be high at a time.
-    output reg [2:0] sel
+    input      [31:0] addr,
+    output reg [ 5:0] sel
 );
 
-    // -------------------------------------------------------------------------
-    // Address Decode Logic
-    // -------------------------------------------------------------------------
-    //
-    // This is **combinational logic** (always @(*)).
-    // That means the output changes immediately when the address changes.
-    //
-    // We use `casez` instead of `case`.
-    //
-    // casez allows the use of **wildcards (?)**
-    // which makes it easier to match address ranges.
-    //
-    // Example:
-    // 32'h0000_???? means:
-    //   upper 16 bits must be 0x0000
-    //   lower 16 bits can be anything
-    //
-    // This matches the ROM address range.
-    //
-
     always @(*) begin
-
         casez (addr)
-
-            // -------------------------------------------------------------
-            // ROM region
-            // -------------------------------------------------------------
-            // Address range:
-            // 0x00000000 – 0x0000FFFF
-            //
-            // The upper 16 bits are fixed (0000),
-            // while the lower 16 bits are ignored.
-            32'h0000_????:  
-                sel = 3'b001;   // select ROM
-
-            // -------------------------------------------------------------
-            // SRAM region
-            // -------------------------------------------------------------
-            // Address range:
-            // 0x00010000 – 0x0001FFFF
-            //
-            // Upper bits = 0001
-            // Lower bits can vary.
-            32'h0001_????:  
-                sel = 3'b010;   // select SRAM
-
-            // -------------------------------------------------------------
-            // UART peripheral region
-            // -------------------------------------------------------------
-            // Address range:
-            // 0x10000000 – 0x1000000F
-            //
-            // UART registers occupy only 16 bytes.
-            // The last hex digit is therefore ignored using '?'.
-            32'h1000_000?:  
-                sel = 3'b100;   // select UART
-
-            // -------------------------------------------------------------
-            // Default case
-            // -------------------------------------------------------------
-            // If the address does not match any defined region,
-            // we route it to ROM.
-            //
-            // This is a safety measure.
-            // Without a valid slave, the bus could stall.
-            default:        
-                sel = 3'b001;   // fall-through → ROM
-
+            32'h0000_????: sel = 6'b00_0001; // S0: ROM
+            32'h0001_????: sel = 6'b00_0010; // S1: SRAM
+            32'h1000_000?: sel = 6'b00_0100; // S2: UART
+            32'h2000_00??: sel = 6'b00_1000; // S3: SHA-256
+            32'h2000_01??: sel = 6'b01_0000; // S4: Timer
+            32'h2000_02??: sel = 6'b10_0000; // S5: GPIO
+            default:       sel = 6'b00_0001; // Fall-through -> ROM (tranh treo bus)
         endcase
     end
 
