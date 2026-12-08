@@ -14,7 +14,7 @@
 
 module top (
     input        clk,
-    input        rst,
+    input        reset,
     output       uart_tx,
     input        uart_rx,
     input  [7:0] gpio_in,
@@ -56,7 +56,7 @@ module top (
         .STACKADDR            (32'h0001_1000)
     ) u_cpu (
         .clk          (clk),
-        .rstn         (~rst),
+        .rstn         (~reset),
         .mem_valid    (cpu_mem_valid),
         .mem_instr    (cpu_mem_instr),
         .mem_ready    (cpu_mem_ready),
@@ -122,8 +122,8 @@ module top (
     assign cpu_mem_ready = ready_r;
     assign cpu_mem_rdata = rdata_r;
 
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             b_state       <= ST_IDLE;
             ready_r       <= 1'b0;
             rdata_r       <= 32'h0;
@@ -248,7 +248,7 @@ module top (
     // AXI-Lite Interconnect (1 Master -> 6 Slaves)
     // =========================================================================
     axi_lite_interconnect u_interconnect (
-        .clk            (clk),          .rst            (rst),
+        .clk            (clk),          .reset            (reset),
         .m_axi_awaddr   (m_axi_awaddr), .m_axi_awvalid  (m_axi_awvalid), .m_axi_awready (m_axi_awready),
         .m_axi_wdata    (m_axi_wdata),  .m_axi_wstrb    (m_axi_wstrb_r),
         .m_axi_wvalid   (m_axi_wvalid), .m_axi_wready   (m_axi_wready),
@@ -316,7 +316,7 @@ module top (
     // Slave 0: ROM (0x0000_0000)
     // =========================================================================
     rom #(.MEM_DEPTH(2048), .INIT_FILE("rom.hex")) u_rom (
-        .clk(clk), .rst(rst),
+        .clk(clk), .reset(reset),
         .s_axi_awaddr(s0_awaddr), .s_axi_awvalid(s0_awvalid), .s_axi_awready(s0_awready),
         .s_axi_wdata(s0_wdata),   .s_axi_wstrb(s0_wstrb),
         .s_axi_wvalid(s0_wvalid), .s_axi_wready(s0_wready),
@@ -330,7 +330,7 @@ module top (
     // Slave 1: SRAM Hard Macro Wrapper (0x0001_0000)
     // =========================================================================
     sram u_sram (
-        .clk(clk), .rst(rst),
+        .clk(clk), .reset(reset),
         .s_axi_awaddr(s1_awaddr), .s_axi_awvalid(s1_awvalid), .s_axi_awready(s1_awready),
         .s_axi_wdata(s1_wdata),   .s_axi_wstrb(s1_wstrb),
         .s_axi_wvalid(s1_wvalid), .s_axi_wready(s1_wready),
@@ -347,7 +347,7 @@ module top (
     assign uart_tx = uart_tx_int;
 
     uart_axi #(.CLK_FREQ(50_000_000), .BAUD_RATE(115_200)) u_uart (
-        .clk(clk), .rst(rst),
+        .clk(clk), .reset(reset),
         .s_axi_awaddr(s2_awaddr), .s_axi_awvalid(s2_awvalid), .s_axi_awready(s2_awready),
         .s_axi_wdata(s2_wdata),   .s_axi_wstrb(s2_wstrb),
         .s_axi_wvalid(s2_wvalid), .s_axi_wready(s2_wready),
@@ -363,7 +363,7 @@ module top (
     // Slave 3: SHA-256 Accelerator (0x2000_0000)
     // =========================================================================
     sha256_axi_wrapper u_sha256 (
-        .clk(clk), .rst(rst),
+        .clk(clk), .reset(reset),
         .s_axi_awaddr(s3_awaddr), .s_axi_awvalid(s3_awvalid), .s_axi_awready(s3_awready),
         .s_axi_wdata(s3_wdata),   .s_axi_wstrb(s3_wstrb),
         .s_axi_wvalid(s3_wvalid), .s_axi_wready(s3_wready),
@@ -377,7 +377,7 @@ module top (
     // Slave 4: Timer (0x2000_0100)
     // =========================================================================
     timer_axi u_timer (
-        .clk(clk), .rst(rst),
+        .clk(clk), .reset(reset),
         .s_axi_awaddr(s4_awaddr), .s_axi_awvalid(s4_awvalid), .s_axi_awready(s4_awready),
         .s_axi_wdata(s4_wdata),   .s_axi_wstrb(s4_wstrb),
         .s_axi_wvalid(s4_wvalid), .s_axi_wready(s4_wready),
@@ -392,7 +392,7 @@ module top (
     // Slave 5: GPIO (0x2000_0200)
     // =========================================================================
     gpio_axi #(.WIDTH(8)) u_gpio (
-        .clk(clk), .rst(rst),
+        .clk(clk), .reset(reset),
         .s_axi_awaddr(s5_awaddr), .s_axi_awvalid(s5_awvalid), .s_axi_awready(s5_awready),
         .s_axi_wdata(s5_wdata),   .s_axi_wstrb(s5_wstrb),
         .s_axi_wvalid(s5_wvalid), .s_axi_wready(s5_wready),

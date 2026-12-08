@@ -4,7 +4,7 @@ MODULE OVERVIEW
 Simple 8N1 UART Transmitter.
 
 ASIC-clean version:
-  - Removed all inline reg initializers (= value); state driven by rst only
+  - Removed all inline reg initializers (= value); state driven by reset only
   - FSM and data path are purely synchronous and synthesizable
 */
 
@@ -19,7 +19,7 @@ module uart_tx #(
     parameter BAUD_RATE = 115_200
 )(
     input            clk,
-    input            rst,
+    input            reset,
 
     input      [7:0] data,
     input            valid,
@@ -54,8 +54,8 @@ module uart_tx #(
     // -------------------------------------------------------------------------
     // UART Transmitter FSM
     // -------------------------------------------------------------------------
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             state     <= IDLE;
             clk_cnt   <= 0;
             bit_cnt   <= 0;

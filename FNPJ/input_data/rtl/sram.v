@@ -6,7 +6,7 @@
 
 module sram (
     input         clk,
-    input         rst,
+    input         reset,
 
     // AXI-Lite Slave – Write Address Channel
     input  [31:0] s_axi_awaddr,
@@ -52,9 +52,9 @@ module sram (
 
     // Buffer AW and W independently. A complete write has priority over AR;
     // an incomplete write does not block reads.
-    assign s_axi_awready = !rst && !aw_pending && !s_axi_bvalid;
-    assign s_axi_wready  = !rst && !w_pending && !s_axi_bvalid;
-    assign s_axi_arready = !rst && (state == IDLE) &&
+    assign s_axi_awready = !reset && !aw_pending && !s_axi_bvalid;
+    assign s_axi_wready  = !reset && !w_pending && !s_axi_bvalid;
+    assign s_axi_arready = !reset && (state == IDLE) &&
                            !write_request && !s_axi_rvalid;
 
     wire read_request = s_axi_arvalid && s_axi_arready;
@@ -77,7 +77,7 @@ module sram (
 
     sram_2k_macro u_macro (
         .CLK (clk),
-        .CEN (rst || !(write_access || rmw_write ||
+        .CEN (reset || !(write_access || rmw_write ||
                          (read_request && read_in_range))),
         .WEN (!(full_write || rmw_write)),
         .A   (read_request ? s_axi_araddr[11:2] : write_addr),
@@ -85,8 +85,8 @@ module sram (
         .Q   (macro_q)
     );
 
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             state         <= IDLE;
             aw_pending    <= 1'b0;
             w_pending     <= 1'b0;

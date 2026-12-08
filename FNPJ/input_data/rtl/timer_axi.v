@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 module timer_axi (
     input             clk,
-    input             rst,
+    input             reset,
     input      [31:0] s_axi_awaddr,
     input             s_axi_awvalid,
     output            s_axi_awready,
@@ -37,12 +37,12 @@ module timer_axi (
     wire wr_fire = aw_got && w_got && !b_vld;
     wire [31:0] wmask = {{8{w_strb_r[3]}}, {8{w_strb_r[2]}},
                          {8{w_strb_r[1]}}, {8{w_strb_r[0]}}};
-    assign s_axi_awready = !rst && !aw_got && !b_vld;
-    assign s_axi_wready  = !rst && !w_got  && !b_vld;
+    assign s_axi_awready = !reset && !aw_got && !b_vld;
+    assign s_axi_wready  = !reset && !w_got  && !b_vld;
     assign s_axi_bresp   = 2'b00;
     assign s_axi_bvalid  = b_vld;
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             aw_got            <= 1'b0;
             w_got             <= 1'b0;
             aw_addr_r         <= 8'h00;
@@ -105,10 +105,10 @@ module timer_axi (
             end
         end
     end
-    assign s_axi_arready = !rst && !s_axi_rvalid;
+    assign s_axi_arready = !reset && !s_axi_rvalid;
     assign s_axi_rresp   = 2'b00; // OKAY
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             s_axi_rdata  <= 32'd0;
             s_axi_rvalid <= 1'b0;
         end else begin

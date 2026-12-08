@@ -13,7 +13,7 @@
 
 module axi_lite_interconnect (
     input         clk,
-    input         rst,
+    input         reset,
 
     // =========================================================================
     // AXI MASTER PORT (Connected to CPU)
@@ -127,8 +127,8 @@ module axi_lite_interconnect (
     wire [5:0] wr_sel = wr_active ? wr_sel_r : wr_sel_comb;
     wire [5:0] rd_sel = rd_active ? rd_sel_r : rd_sel_comb;
 
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             wr_sel_r  <= 6'b00_0001; // default: ROM
             rd_sel_r  <= 6'b00_0001;
             wr_active <= 1'b0;

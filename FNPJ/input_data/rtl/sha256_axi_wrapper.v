@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 module sha256_axi_wrapper (
     input         clk,
-    input         rst,
+    input         reset,
     input  [31:0] s_axi_awaddr,
     input         s_axi_awvalid,
     output        s_axi_awready,
@@ -30,7 +30,7 @@ module sha256_axi_wrapper (
     wire        core_hash_valid;
     sha256_top core_inst (
         .clk             (clk),
-        .rst             (rst),
+        .reset             (reset),
         .input_start     (core_start),
         .input_done      (core_done),
         .inp_data        (core_data),
@@ -46,12 +46,12 @@ module sha256_axi_wrapper (
     reg [31:0] w_data_r;
     reg [ 3:0] w_strb_r;
     reg        b_vld;
-    assign s_axi_awready = !rst && !aw_got && !b_vld;
-    assign s_axi_wready  = !rst && !w_got  && !b_vld;
+    assign s_axi_awready = !reset && !aw_got && !b_vld;
+    assign s_axi_wready  = !reset && !w_got  && !b_vld;
     assign s_axi_bresp   = 2'b00; // OKAY
     assign s_axi_bvalid  = b_vld;
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             aw_got     <= 1'b0;
             w_got      <= 1'b0;
             aw_addr_r  <= 8'h00;
@@ -98,12 +98,12 @@ module sha256_axi_wrapper (
     end
     reg       rd_wait;
     reg [7:0] rd_addr_r;
-    assign s_axi_arready     = !rst && !rd_wait && !s_axi_rvalid;
+    assign s_axi_arready     = !reset && !rd_wait && !s_axi_rvalid;
     assign s_axi_rresp       = 2'b00; // OKAY
     assign core_hash_rd_addr = (s_axi_arvalid && s_axi_arready) ?
                                s_axi_araddr[4:2] : rd_addr_r[4:2];
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             rd_wait      <= 1'b0;
             rd_addr_r    <= 8'h00;
             s_axi_rdata  <= 32'd0;

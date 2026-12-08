@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 module v2_sha256_message_padding (
     input              clk,
-    input              rst,                 //reset active low
+    input              reset,                 //reset active low
     input              input_start,           //bat dau nhap
     input              input_done,            //nhap xong
     input              ready_for_next_block,  //schedule doi block moi   
@@ -63,8 +63,8 @@ module v2_sha256_message_padding (
             pad_wstrb = 4'b1111;
         end
     end
- always @(posedge clk or posedge rst) begin
-    if (rst) begin
+ always @(posedge clk or posedge reset) begin
+    if (reset) begin
         curr <= IDLE;
         write_ptr <= 0;
         msg_length_low <= 0;

@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 module v2_sha256_round_scheduler_include (
     input clk,
-    input rst,
+    input reset,
     input start,
     input pad_wren,
     input [3:0] pad_waddr,
@@ -133,8 +133,8 @@ module v2_sha256_round_scheduler_include (
 
     // ========== MAIN multicycle LOGIC ==========
     // mach Sequential logic for current state
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             state <= IDLE;
             round <= 0;
             round_stage <= 0;
@@ -302,8 +302,8 @@ module v2_sha256_round_scheduler_include (
             endcase
         end
     end
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             hash_out_32 <= 32'd0;
         end else if (hash_valid) begin
             case (hash_rd_addr)

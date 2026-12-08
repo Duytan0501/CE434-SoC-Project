@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 module sha256_top(
     input              clk,
-    input              rst,
+    input              reset,
     input              input_start,
     input              input_done,
     input      [31:0]  inp_data,        
@@ -22,7 +22,7 @@ module sha256_top(
     // Instance message padding module
     v2_sha256_message_padding padding_inst (
         .clk(clk),
-        .rst(rst),
+        .reset(reset),
         .input_start(input_start),
         .input_done(input_done),
         .ready_for_next_block(ready_for_next_block), //Cờ báo từ round đã sắn sàng
@@ -39,7 +39,7 @@ module sha256_top(
     );
     v2_sha256_round_scheduler_include comp_inst (
         .clk(clk),
-        .rst(rst),
+        .reset(reset),
         .start(padding_done),           // Bắt đầu khi padding xong
         .pad_wren(pad_wren),
         .pad_waddr(pad_waddr),

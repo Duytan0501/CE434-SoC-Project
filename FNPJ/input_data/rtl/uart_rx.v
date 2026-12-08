@@ -4,8 +4,8 @@ MODULE OVERVIEW
 UART Receiver (8N1 format).
 
 ASIC-clean version:
-  - Removed all inline reg initializers (= value); state driven by rst only
-  - rx_sync0/rx_sync1 now rst to 1'b1 (line-idle) via rst block
+  - Removed all inline reg initializers (= value); state driven by reset only
+  - rx_sync0/rx_sync1 now reset to 1'b1 (line-idle) via reset block
   - data_out/data_valid outputs declared without initializers
 */
 
@@ -16,7 +16,7 @@ module uart_rx #(
     parameter BAUD_RATE = 115_200
 )(
     input            clk,
-    input            rst,
+    input            reset,
 
     input            rx,
 
@@ -44,8 +44,8 @@ module uart_rx #(
     reg rx_sync0;
     reg rx_sync1;
 
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             rx_sync0 <= 1'b1;   // idle = HIGH
             rx_sync1 <= 1'b1;
         end else begin
@@ -67,8 +67,8 @@ module uart_rx #(
     // -------------------------------------------------------------------------
     // UART Receiver FSM
     // -------------------------------------------------------------------------
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
             state      <= IDLE;
             clk_cnt    <= 0;
             bit_cnt    <= 0;
