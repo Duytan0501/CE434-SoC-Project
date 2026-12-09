@@ -142,7 +142,9 @@ module uart_axi #(
     // -------------------------------
     reg [7:0] rx_buf_data;   // Stored received byte
     reg       rx_buf_valid;  // RX data valid flag
-
+    reg        r_vld;       // Read valid
+    reg [31:0] r_data;      // Read data
+    reg        r_is_stat;   // Indicates status register read
     always @(posedge clk or posedge reset) begin
         if (reset) begin
             rx_buf_data  <= 8'h00;
@@ -205,9 +207,6 @@ module uart_axi #(
     // -------------------------------
     // AXI Read Channel Logic
     // -------------------------------
-    reg        r_vld;       // Read valid
-    reg [31:0] r_data;      // Read data
-    reg        r_is_stat;   // Indicates status register read
 
     assign s_axi_arready = !r_vld;
     assign s_axi_rdata   = r_data;
