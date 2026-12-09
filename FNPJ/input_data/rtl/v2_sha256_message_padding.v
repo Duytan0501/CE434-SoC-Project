@@ -29,7 +29,7 @@ module v2_sha256_message_padding (
   reg [30:0] msg_length_high;
   wire [63:0] msg_length = {msg_length_high, msg_length_low, 3'b000};//Chia doi msg_length(64 bit lam giam fmax)
   wire [2:0] bytes_valid = {2'b0, inp_strb[3]} + {2'b0, inp_strb[2]} + {2'b0, inp_strb[1]} + {2'b0, inp_strb[0]};
-  assign ready_for_input = (curr == PROCESSING);//Chi khi dang pad moi cho phep nhan du lieu\
+  assign ready_for_input = (curr == PROCESSING);//Chi khi dang pad moi cho phep nhan du lieu
   assign pad_wren = (curr == PROCESSING && inp_strb != 0) || 
                       (curr == PAD_80) || 
                       (curr == PAD_LEN_H) || 

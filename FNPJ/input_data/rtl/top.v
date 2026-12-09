@@ -25,13 +25,13 @@ module top (
     // =========================================================================
     // PicoRV32 native memory bus wires
     // =========================================================================
-    (* keep *) wire        cpu_mem_valid;
-    (* keep *) wire        cpu_mem_instr;
-    (* keep *) wire        cpu_mem_ready;
-    (* keep *) wire [31:0] cpu_mem_addr;
-    (* keep *) wire [31:0] cpu_mem_wdata;
-    (* keep *) wire [ 3:0] cpu_mem_wstrb;
-    (* keep *) wire [31:0] cpu_mem_rdata;
+    wire        cpu_mem_valid;
+    wire        cpu_mem_instr;
+    wire        cpu_mem_ready;
+    wire [31:0] cpu_mem_addr;
+    wire [31:0] cpu_mem_wdata;
+    wire [ 3:0] cpu_mem_wstrb;
+    wire [31:0] cpu_mem_rdata;
 
     // =========================================================================
     // PicoRV32 CPU Instance (RV32I)

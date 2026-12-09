@@ -201,7 +201,7 @@ module picorv32 #(
 
 `ifndef PICORV32_REGS
 	reg [31:0] cpuregs [0:regfile_size-1];
-
+`ifndef SYNTHESIS
 	integer i;
 	initial begin
 		if (REGS_INIT_ZERO) begin
@@ -209,6 +209,7 @@ module picorv32 #(
 				cpuregs[i] = 0;
 		end
 	end
+`endif
 `endif
 
 	task empty_statement;

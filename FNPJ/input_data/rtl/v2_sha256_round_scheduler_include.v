@@ -148,8 +148,16 @@ module v2_sha256_round_scheduler_include (
             s0_sigma_lower0 <= 0; s0_sigma_lower1 <= 0;
             s1_T1 <= 0;
             s1_T2 <= 0;
-				s1_W_next <= 0;
-				end else begin
+		    s1_W_next <= 0;
+            a <= 32'd0; b <= 32'd0; c <= 32'd0; d <= 32'd0;
+            e <= 32'd0; f <= 32'd0; g <= 32'd0; h <= 32'd0;
+            a_old <= 32'd0; b_old <= 32'd0; c_old <= 32'd0; d_old <= 32'd0;
+            e_old <= 32'd0; f_old <= 32'd0; g_old <= 32'd0; h_old <= 32'd0;
+            W[0]  <= 32'd0; W[1]  <= 32'd0; W[2]  <= 32'd0; W[3]  <= 32'd0;
+            W[4]  <= 32'd0; W[5]  <= 32'd0; W[6]  <= 32'd0; W[7]  <= 32'd0;
+            W[8]  <= 32'd0; W[9]  <= 32'd0; W[10] <= 32'd0; W[11] <= 32'd0;
+            W[12] <= 32'd0; W[13] <= 32'd0; W[14] <= 32'd0; W[15] <= 32'd0;
+		end else begin
             state <= next_state;
             case (state)
                 IDLE: begin
