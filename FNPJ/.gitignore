@@ -1,0 +1,26 @@
+﻿# Simulation & build artifacts
+*.vvp
+*.vcd
+output/soc_top/stdcell_iverilog.v
+xcelium.d/
+
+# EDA temporary / heavy DB files
+work_pnr/
+backup/
+fv/
+fv_map_soc_netlistv_db/
+rtl_fv_map_db/
+checkDesign/
+timingReports/
+*.bak
+*.swp
+*.logv*
+*.slk
+*.tarpt.gz
+pvsUI_ipvs.log
+innovus_temp_*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.lnk

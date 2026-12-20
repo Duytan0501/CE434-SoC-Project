@@ -1,0 +1,59 @@
+# FNPJ - MMMC Configuration
+
+set ROOT /home/s23521402/FNPJ
+set LIB_DIR "$ROOT/input_data/lib"
+set QRC_FILE "$ROOT/input_data/tech/gpdk045_cerebrus.tch"
+
+# 1. Library Sets
+
+create_library_set -name LIB_SLOW \
+    -timing [list \
+        "$LIB_DIR/slow_vdd1v0_basiccells.lib" \
+        "$LIB_DIR/sram_2k_macro.lib"]
+
+create_library_set -name LIB_FAST \
+    -timing [list \
+        "$LIB_DIR/fast_vdd1v0_basicCells.lib" \
+        "$LIB_DIR/sram_2k_macro.lib"]
+
+# 2. RC Corners
+
+create_rc_corner -name RC_SLOW \
+    -T 125 \
+    -qx_tech_file $QRC_FILE
+
+create_rc_corner -name RC_FAST \
+    -T 0 \
+    -qx_tech_file $QRC_FILE
+
+# 3. Delay Corners
+
+create_delay_corner -name DC_SLOW \
+    -library_set LIB_SLOW \
+    -rc_corner RC_SLOW
+
+create_delay_corner -name DC_FAST \
+    -library_set LIB_FAST \
+    -rc_corner RC_FAST
+
+# 4. Constraint Mode
+
+create_constraint_mode -name CM_FUNC \
+    -sdc_files [list \
+        "$ROOT/output/synthesis/soc_synth.sdc"]
+
+# 5. Analysis Views
+
+create_analysis_view -name VIEW_SETUP \
+    -constraint_mode CM_FUNC \
+    -delay_corner DC_SLOW
+
+create_analysis_view -name VIEW_HOLD \
+    -constraint_mode CM_FUNC \
+    -delay_corner DC_FAST
+
+# 6. Active Analysis Views
+
+set_analysis_view \
+    -setup {VIEW_SETUP} \
+    -hold  {VIEW_HOLD}

@@ -1,0 +1,9 @@
+Multithreaded Timing Analysis is initialized with 2 threads
+
+*info: running library checker ... with 2 cpus
+
+
+*info: total 574 cells checked.
+[check_library] saving report file "check_library.rpt" ... 
+[check_library] saving pin-access report file "check_library.rpt.pa" ... 
+[CPU] check_library (cpu=0:00:00.4, real=0:00:01.0, mem=1896.3MB) @(0:00:31.1 - 0:00:31.4).

@@ -1,0 +1,23 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Mon Dec 14 15:34:01 2026
+
+Design Name: top
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (316.0000, 317.6800)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 2 pthreads
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Mon Dec 14 15:34:01 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+

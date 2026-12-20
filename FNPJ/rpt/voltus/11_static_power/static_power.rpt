@@ -1,0 +1,101 @@
+*----------------------------------------------------------------------------------------
+*	Voltus IC Power Integrity Solution 23.14-s089_1 (64bit) 03/07/2025 10:32 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-18 13:28:50 (2026-Dec-18 06:28:50 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: top
+*
+*	Liberty Libraries used: 
+*	        VIEW_SETUP: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/slow_vdd1v0_basiccells.lib
+*	        VIEW_SETUP: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/sram_2k_macro.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:        0.9 
+*
+*	Parasitic Files used: 
+*	        /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_SLOW.spef
+*
+*       Power View : VIEW_SETUP
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: 0.100000
+*
+*       Sequential Element Activity: 0.100000
+*
+*       Primary Input Activity: 0.100000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -o /home/s23521402/FNPJ/output/voltus/11_static_power -outfile ../../../rpt/voltus/11_static_power/static_power -format detailed -view VIEW_SETUP
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.55146852 	   73.7546%
+Total Switching Power:       0.19021466 	   25.4397%
+Total Leakage Power:         0.00602460 	    0.8057%
+Total Power:                 0.74770777 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                        0.4635      0.0201   0.0004962      0.4841       64.74 
+Macro                           0.001275    0.001447     0.00485    0.007572       1.013 
+IO                                     0           0           0           0           0 
+Combinational                    0.06222     0.07711   0.0006631        0.14       18.72 
+Clock (Combinational)            0.02451     0.09156   1.527e-05      0.1161       15.53 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                             0.5515      0.1902    0.006025      0.7477         100 
+-----------------------------------------------------------------------------------------
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                              0.02451     0.09156   1.527e-05      0.1161       15.53 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)     0.02451     0.09156   1.527e-05      0.1161       15.53 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.020000 usec 
+Clock Toggle Rate:   100.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                       0.9     0.5515      0.1902    0.006025      0.7477         100 
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:            u_sram/u_macro (sram_2k_macro):         0.007572 
+*                Highest Leakage Power:            u_sram/u_macro (sram_2k_macro):          0.00485 
+*          Total Cap:      5.09785e-11 F
+*          Total instances in design: 18352
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

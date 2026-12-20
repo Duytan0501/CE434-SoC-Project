@@ -1,4 +1,10 @@
 global STAGE
-puts "ICTC:: Save placeOnly dbs"
-saveDesign SAVED/${STAGE}_placeOnly.invs
-timeDesign -preCTS -pathReports -slackReports -numPaths 1000 -prefix croc_place -outDir ./rpt/${STAGE}/${STAGE}_setup_placeOnly
+
+puts "FNPJ:: Save placeOnly dbs"
+
+saveDesign work_pnr/DBS/${STAGE}_placeOnly.invs
+
+timeDesign -preCTS -pathReports -slackReports -numPaths 1000 \
+    -prefix fnpj_place \
+    -outDir ./rpt/pnr/${STAGE}/${STAGE}_setup_placeOnly
+

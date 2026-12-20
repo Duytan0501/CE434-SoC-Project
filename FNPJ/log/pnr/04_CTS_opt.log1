@@ -1,0 +1,2186 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.19-s058_1, built Thu Apr 4 09:59:17 PDT 2024
+Options:	-execute setMultiCpuUsage -localCpu 1 -log ../log/pnr/04_CTS_opt 
+Date:		Tue Dec 15 14:05:53 2026
+Host:		asiclab (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (2cores*70cpus*Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz 36608KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[14:05:53.445841] Configured Lic search path (21.01-s002): 5280@192.168.32.10
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (322 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> getVersion
+<CMD> getVersion
+[INFO] Loading PVS 23.11 fill procedures
+Executing cmd 'setMultiCpuUsage -localCpu 1' ...
+<CMD> setMultiCpuUsage -localCpu 1
+<CMD> is_common_ui_mode
+<CMD> restoreDesign /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat top
+#% Begin load design ... (date=12/15 14:06:33, mem=743.1M)
+Set Default Input Pin Transition as 0.1 ps.
+Loading design 'top' saved by 'Innovus' '21.19-s058_1' on 'Tue Dec 15 11:21:39 2026'.
+% Begin Load MMMC data ... (date=12/15 14:06:34, mem=745.6M)
+% End Load MMMC data ... (date=12/15 14:06:34, total cpu=0:00:00.0, real=0:00:00.0, peak res=746.4M, current mem=746.4M)
+RC_SLOW RC_FAST
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/libs/lef/gsclib045_tech.lef ...
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/libs/lef/gsclib045_macro.lef ...
+Set DBUPerIGU to M2 pitch 400.
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/libs/lef/sram_2k_macro.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/viewDefinition.tcl
+Reading LIB_SLOW timing library '/home/s23521402/FNPJ/input_data/lib/slow_vdd1v0_basiccells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/slow_vdd1v0_basiccells.lib)
+Read 480 cells in library 'slow_vdd1v0' 
+Reading LIB_SLOW timing library '/home/s23521402/FNPJ/input_data/lib/sram_2k_macro.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_2k_macro'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/sram_2k_macro.lib)
+Read 1 cells in library 'sram_2k_macro_lib' 
+Reading LIB_FAST timing library '/home/s23521402/FNPJ/input_data/lib/fast_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/fast_vdd1v0_basicCells.lib)
+Read 480 cells in library 'fast_vdd1v0' 
+*** End library_loading (cpu=0.02min, real=0.02min, mem=23.9M, fe_cpu=0.42min, fe_real=0.70min, fe_mem=1150.2M) ***
+% Begin Load netlist data ... (date=12/15 14:06:35, mem=766.1M)
+*** Begin netlist parsing (mem=1150.2M) ***
+Created 481 new cells from 3 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/vbin/top.v.bin'
+
+*** Memory Usage v#1 (Current mem = 1162.258M, initial mem = 486.109M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=1162.3M) ***
+% End Load netlist data ... (date=12/15 14:06:35, total cpu=0:00:00.1, real=0:00:00.0, peak res=780.3M, current mem=780.3M)
+Set top cell to top.
+Hooked 961 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell top ...
+*** Netlist is unique.
+** info: there are 1068 modules.
+** info: there are 18303 stdCell insts.
+** info: there are 1 macros.
+
+*** Memory Usage v#1 (Current mem = 1221.684M, initial mem = 486.109M) ***
+*info: set bottom ioPad orient R0
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Loading preference file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/gui.pref.tcl ...
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 45nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+Slack adjustment of -0 applied on <default> path group
+**WARN: (IMPOPT-3602):	The specified path group name reg2reg is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for reg2reg path_group
+Slack adjustment of -0 applied on reg2reg path_group
+**WARN: (IMPOPT-3602):	The specified path group name reg2out is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <low> specified for reg2out path_group
+Slack adjustment of -0 applied on reg2out path_group
+**WARN: (IMPOPT-3602):	The specified path group name reg2mem is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for reg2mem path_group
+Slack adjustment of -0 applied on reg2mem path_group
+**WARN: (IMPOPT-3602):	The specified path group name mem2reg is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for mem2reg path_group
+Slack adjustment of -0 applied on mem2reg path_group
+**WARN: (IMPOPT-3602):	The specified path group name in2reg is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <low> specified for in2reg path_group
+Slack adjustment of -0 applied on in2reg path_group
+**WARN: (IMPOPT-3602):	The specified path group name in2out is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <low> specified for in2out path_group
+Slack adjustment of -0 applied on in2out path_group
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+Change floorplan default-technical-site to 'CoreSite'.
+*Info: initialize multi-corner CTS.
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+% Begin Load MMMC data post ... (date=12/15 14:06:36, mem=1092.9M)
+% End Load MMMC data post ... (date=12/15 14:06:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=1092.9M, current mem=1092.9M)
+Reading floorplan file - /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.fp.gz (mem = 1479.9M).
+% Begin Load floorplan data ... (date=12/15 14:06:36, mem=1093.0M)
+*info: reset 21138 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 632000 635360)
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+ ... processed partition successfully.
+Reading binary special route file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.fp.spr.gz (Created by Innovus v21.19-s058_1 on Tue Dec 15 11:21:37 2026, version: 1)
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1093.8M, current mem=1093.8M)
+There are 120 nets with weight being set
+There are 120 nets with bottomPreferredRoutingLayer being set
+There are 120 nets with avoidDetour being set
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+% End Load floorplan data ... (date=12/15 14:06:37, total cpu=0:00:00.1, real=0:00:01.0, peak res=1094.8M, current mem=1094.8M)
+Reading congestion map file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.route.congmap.gz ...
+% Begin Load SymbolTable ... (date=12/15 14:06:37, mem=1095.2M)
+Suppress "**WARN ..." messages.
+Un-suppress "**WARN ..." messages.
+% End Load SymbolTable ... (date=12/15 14:06:37, total cpu=0:00:00.1, real=0:00:00.0, peak res=1098.9M, current mem=1098.9M)
+Loading place ...
+% Begin Load placement data ... (date=12/15 14:06:37, mem=1098.9M)
+Reading placement file - /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v21.19-s058_1 on Tue Dec 15 11:21:38 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** Completed restorePlace (cpu=0:00:00.1 real=0:00:00.0 mem=1491.9M) ***
+Total net length = 3.189e+05 (1.618e+05 1.571e+05) (ext = 4.698e+03)
+% End Load placement data ... (date=12/15 14:06:37, total cpu=0:00:00.1, real=0:00:00.0, peak res=1103.2M, current mem=1102.4M)
+Reading PG file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on       Tue Dec 15 11:21:38 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:01.0 mem=1487.9M) ***
+% Begin Load routing data ... (date=12/15 14:06:38, mem=1102.6M)
+Reading routing file - /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.route.gz.
+Reading Innovus routing data (Created by Innovus v21.19-s058_1 on Tue Dec 15 11:21:38 2026 Format: 20.1) ...
+*** Total 19343 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.2 real=0:00:00.0 mem=1512.9M) ***
+% End Load routing data ... (date=12/15 14:06:38, total cpu=0:00:00.2, real=0:00:00.0, peak res=1128.3M, current mem=1127.8M)
+TAT_INFO: restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+Reading property file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1516.9M) ***
+Reading dirtyarea snapshot file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.db.da.gz (Create by Innovus v21.19-s058_1 on Tue Dec 15 11:21:38 2026, version: 6).
+Set Default Input Pin Transition as 0.1 ps.
+Loading preRoute extraction data from directory '/home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/extraction/' ...
+Extraction setup Started 
+Initializing multi-corner RC extraction with 2 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Loading preRoute extracted patterns from file '/home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/top.techData.gz' ...
+Completed (cpu: 0:00:00.9 real: 0:00:01.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: VIEW_SETUP
+    RC-Corner Name        : RC_SLOW
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/libs/mmmc/RC_SLOW/gpdk045_cerebrus.tch'
+ 
+ Analysis View: VIEW_HOLD
+    RC-Corner Name        : RC_FAST
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 0 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat/libs/mmmc/RC_SLOW/gpdk045_cerebrus.tch'
+Restored RC grid for preRoute extraction.
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+Start generating vias ..
+#Skip building auto via since it is not turned on.
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Via generation completed.
+% Begin Load power constraints ... (date=12/15 14:06:41, mem=1182.6M)
+'set_default_switching_activity' finished successfully.
+% End Load power constraints ... (date=12/15 14:06:41, total cpu=0:00:00.0, real=0:00:00.0, peak res=1189.1M, current mem=1189.1M)
+DC_FAST DC_SLOW
+% Begin load AAE data ... (date=12/15 14:06:41, mem=1235.3M)
+AAE DB initialization (MEM=1662.07 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/15 14:06:42, total cpu=0:00:00.7, real=0:00:01.0, peak res=1244.6M, current mem=1244.6M)
+Restoring CCOpt config...
+  Extracting original clock gating for clk...
+    clock_tree clk contains 3663 sinks and 0 clock gates.
+  Extracting original clock gating for clk done.
+  The skew group clk/CM_FUNC was created. It contains 3663 sinks and 1 sources.
+  The skew group clk/CM_FUNC was created. It contains 3663 sinks and 1 sources.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+Restoring CCOpt config done.
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+**WARN: (IMPCTE-107):	The following globals have been obsoleted since version . They will be removed in the next release. 
+timing_enable_separate_device_slew_effect_sensitivities
+#% End load design ... (date=12/15 14:06:42, total cpu=0:00:07.5, real=0:00:09.0, peak res=1267.0M, current mem=1248.4M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+WARNING   IMPOPT-3602          6  The specified path group name %s is not ...
+WARNING   IMPCCOPT-2332        1  The property %s is deprecated. It still ...
+WARNING   IMPCTE-107           1  The following globals have been obsolete...
+WARNING   TECHLIB-302          3  No function defined for cell '%s'. The c...
+*** Message Summary: 16 warning(s), 0 error(s)
+
+<CMD> checkPlace
+Estimated cell power/ground rail width = 0.160 um
+Begin checking placement ... (start mem=1662.1M, init mem=1791.4M)
+*info: Placed = 18304          (Fixed = 120)
+*info: Unplaced = 0           
+Placement Density:71.82%(54536/75931)
+Placement Density (including fixed std cells):71.82%(54536/75931)
+Finished checkPlace (total: cpu=0:00:00.7, real=0:00:01.0; vio checks: cpu=0:00:00.4, real=0:00:01.0; mem=1796.4M)
+<CMD> getAnalysisMode
+-analysisType onChipVariation              # enums={single bcwc onChipVariation}, default=bcwc, user setting
+-aocv false                                # bool, default=false
+-asyncChecks async                         # enums={async noAsync asyncOnly}, default=async
+-caseAnalysis true                         # bool, default=true
+-checkType setup                           # enums={setup hold}, default=setup, user setting
+-clkNetsMarking beforeConstProp            # enums={beforeConstProp afterConstProp}, default=beforeConstProp
+-clkSrcPath true                           # bool, default=true, user setting
+-clockGatingCheck true                     # bool, default=true, user setting
+-clockPropagation sdcControl               # enums={sdcControl forcedIdeal autoDetectClockTree}, default=sdcControl, user setting
+-cppr both                                 # enums={both none setup hold}, default=none, user setting
+-honorActiveLogicView false                # bool, default=false
+-honorClockDomains false                   # bool, default=false
+-log true                                  # bool, default=true, user setting
+-multi_input_switching_mode 0              # int, default=0, min=0, max=2
+-propSlew true                             # bool, default=true
+-sequentialConstProp true                  # bool, default=false, user setting
+-skew true                                 # bool, default=true, user setting
+-socv false                                # bool, default=false
+-timeBorrowing true                        # bool, default=true, user setting
+-timingEngine static                       # enums={statistical static rql}, default=static
+-timingSelfLoopsNoSkew false               # bool, default=false, user setting
+-usefulSkew true                           # bool, default=false, user setting
+-useOutputPinCap true                      # bool, default=true, user setting
+-warn true                                 # bool, default=true, user setting
+
+<CMD> report_clocks
+      --------------------------------------------------------------------------------  
+                                           Clock Descriptions                                        
+      --------------------------------------------------------------------------------  
+                                                                     Attributes          
+      --------------------------------------------------------------------------------  
+       Clock   Source      View      Period    Lead    Trail   Generated   Propagated   
+        Name                                                                            
+      --------------------------------------------------------------------------------  
+      clk     clk     VIEW_SETUP   20.000   0.000   10.000       n           y        
+      --------------------------------------------------------------------------------  
+<CMD> timeDesign -postCTS
+*** timeDesign #1 [begin] : totSession cpu/real = 0:00:33.3/0:01:13.9 (0.5), mem = 1797.4M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=1797.4M)
+Extraction called for design 'top' of instances=18304 and nets=21138 using extraction engine 'preRoute' .
+PreRoute RC Extraction called for design top.
+RC Extraction called in multi-corner(2) mode.
+RCMode: PreRoute
+      RC Corner Indexes            0       1   
+Capacitance Scaling Factor   : 1.00000 1.00000 
+Resistance Scaling Factor    : 1.00000 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 1.00000 
+Clock Res. Scaling Factor    : 1.00000 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Using Quantus QRC technology file ...
+Skipped RC grid update for preRoute extraction.
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.3  Real Time: 0:00:00.0  MEM: 1799.055M)
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=1890.67)
+Total number of fetched objects 19341
+End delay calculation. (MEM=2032.29 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=1995.67 CPU=0:00:03.9 REAL=0:00:04.0)
+*** Done Building Timing Graph (cpu=0:00:05.7 real=0:00:06.0 totSessionCpu=0:00:39.5 mem=2003.7M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Setup views included:
+ VIEW_SETUP 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):| 12.699  | 12.699  | 12.955  | 17.038  |   N/A   | 14.014  | 18.643  | 16.800  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      2 (4)       |   -0.158   |      2 (4)       |
+|   max_fanout   |      0 (0)       |     0      |      0 (0)       |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 71.824%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./timingReports
+Total CPU time: 7.66 sec
+Total Real time: 9.0 sec
+Total Memory Usage: 1996.882812 Mbytes
+*** timeDesign #1 [finish] : cpu/real = 0:00:07.6/0:00:09.1 (0.8), totSession cpu/real = 0:00:40.9/0:01:23.0 (0.5), mem = 1996.9M
+<CMD> timeDesign -postCTS -hold
+*** timeDesign #2 [begin] : totSession cpu/real = 0:00:42.4/0:01:43.0 (0.4), mem = 1996.9M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=1948.2M)
+OPTC: user 20.0
+Starting delay calculation for Hold views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=1971.75)
+*** Calculating scaling factor for LIB_FAST libraries using the default operating condition of each library.
+Total number of fetched objects 19341
+End delay calculation. (MEM=2019.19 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2019.19 CPU=0:00:03.7 REAL=0:00:04.0)
+*** Done Building Timing Graph (cpu=0:00:05.3 real=0:00:05.0 totSessionCpu=0:00:48.0 mem=2027.2M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Hold views included:
+ VIEW_HOLD 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Hold mode      |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):| -0.000  | -0.000  |  0.270  |  0.033  |   N/A   |  0.181  |  1.161  |  0.002  |
+|           TNS (ns):| -0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    1    |    1    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Density: 71.824%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./timingReports
+Total CPU time: 6.51 sec
+Total Real time: 6.0 sec
+Total Memory Usage: 1939.511719 Mbytes
+*** timeDesign #2 [finish] : cpu/real = 0:00:06.5/0:00:06.5 (1.0), totSession cpu/real = 0:00:48.9/0:01:49.5 (0.4), mem = 1939.5M
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+<CMD> getAnalysisMode
+-analysisType onChipVariation              # enums={single bcwc onChipVariation}, default=bcwc, user setting
+-aocv false                                # bool, default=false
+-asyncChecks async                         # enums={async noAsync asyncOnly}, default=async
+-caseAnalysis true                         # bool, default=true
+-checkType setup                           # enums={setup hold}, default=setup, user setting
+-clkNetsMarking beforeConstProp            # enums={beforeConstProp afterConstProp}, default=beforeConstProp
+-clkSrcPath true                           # bool, default=true, user setting
+-clockGatingCheck true                     # bool, default=true, user setting
+-clockPropagation sdcControl               # enums={sdcControl forcedIdeal autoDetectClockTree}, default=sdcControl, user setting
+-cppr both                                 # enums={both none setup hold}, default=none, user setting
+-honorActiveLogicView false                # bool, default=false
+-honorClockDomains false                   # bool, default=false
+-log true                                  # bool, default=true, user setting
+-multi_input_switching_mode 0              # int, default=0, min=0, max=2
+-propSlew true                             # bool, default=true
+-sequentialConstProp true                  # bool, default=false, user setting
+-skew true                                 # bool, default=true, user setting
+-socv false                                # bool, default=false
+-timeBorrowing true                        # bool, default=true, user setting
+-timingEngine static                       # enums={statistical static rql}, default=static
+-timingSelfLoopsNoSkew false               # bool, default=false, user setting
+-usefulSkew true                           # bool, default=false, user setting
+-useOutputPinCap true                      # bool, default=true, user setting
+-warn true                                 # bool, default=true, user setting
+
+<CMD> ecoChangeCell -inst u_cpu/g177037__6260 -cell NAND4X2
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=1971.96)
+*** Calculating scaling factor for LIB_SLOW libraries using the default operating condition of each library.
+Total number of fetched objects 19341
+End delay calculation. (MEM=2026.19 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2026.19 CPU=0:00:03.6 REAL=0:00:03.0)
+   _____________________________________________________________
+  /  Design State
+ +--------------------------------------------------------------
+ | signal nets: 
+ |    routed nets:     3505 (18.2% routed)
+ |     total nets:    19221
+ | clock nets: 
+ |    routed nets:      120 (100.0% routed)
+ |     total nets:      120
+ +--------------------------------------------------------------
+**INFO: Design is not detail routed
+*** Starting refinePlace (0:01:01 mem=2050.2M) ***
+Total net bbox length = 3.189e+05 (1.618e+05 1.571e+05) (ext = 4.080e+03)
+Move report: Detail placement moves 2 insts, mean move: 2.25 um, max move: 2.60 um 
+	Max move on inst (u_cpu/g177148__5107): (279.60, 269.99) --> (277.00, 269.99)
+	Runtime: CPU: 0:00:00.8 REAL: 0:00:01.0 MEM: 2034.2MB
+Summary Report:
+Instances move: 2 (out of 18184 movable)
+Instances flipped: 0
+Mean displacement: 2.25 um
+Max displacement: 2.60 um (Instance: u_cpu/g177148__5107) (279.6, 269.99) -> (277, 269.99)
+	Length: 6 sites, height: 1 rows, site name: CoreSite, cell type: AOI22XL
+Total net bbox length = 3.189e+05 (1.619e+05 1.571e+05) (ext = 4.080e+03)
+Runtime: CPU: 0:00:00.8 REAL: 0:00:01.0 MEM: 2034.2MB
+*** Finished refinePlace (0:01:02 mem=2034.2M) ***
+Resize u_cpu/g177037__6260 (NAND4XL) to NAND4X2.
+<CMD> ecoChangeCell -inst u_cpu/g176920__2398 -cell NAND4X2
+   _____________________________________________________________
+  /  Design State
+ +--------------------------------------------------------------
+ | signal nets: 
+ |    routed nets:     3505 (18.2% routed)
+ |     total nets:    19221
+ | clock nets: 
+ |    routed nets:      120 (100.0% routed)
+ |     total nets:      120
+ +--------------------------------------------------------------
+**INFO: Design is not detail routed
+*** Starting refinePlace (0:01:03 mem=2075.4M) ***
+Total net bbox length = 3.189e+05 (1.619e+05 1.571e+05) (ext = 4.080e+03)
+Move report: Detail placement moves 3 insts, mean move: 2.24 um, max move: 3.62 um 
+	Max move on inst (u_cpu/fnpj_postCTS_holdFE_PHC991_cpuregs_16__6): (276.60, 266.57) --> (276.40, 263.15)
+	Runtime: CPU: 0:00:00.7 REAL: 0:00:01.0 MEM: 2059.4MB
+Summary Report:
+Instances move: 3 (out of 18184 movable)
+Instances flipped: 0
+Mean displacement: 2.24 um
+Max displacement: 3.62 um (Instance: u_cpu/fnpj_postCTS_holdFE_PHC991_cpuregs_16__6) (276.6, 266.57) -> (276.4, 263.15)
+	Length: 5 sites, height: 1 rows, site name: CoreSite, cell type: CLKBUFX2
+Total net bbox length = 3.190e+05 (1.618e+05 1.571e+05) (ext = 4.080e+03)
+Runtime: CPU: 0:00:00.8 REAL: 0:00:01.0 MEM: 2059.4MB
+*** Finished refinePlace (0:01:03 mem=2059.4M) ***
+Resize u_cpu/g176920__2398 (NAND4XL) to NAND4X2.
+<CMD> checkPlace
+Begin checking placement ... (start mem=2079.7M, init mem=2079.7M)
+*info: Placed = 18304          (Fixed = 120)
+*info: Unplaced = 0           
+Placement Density:71.83%(54540/75931)
+Placement Density (including fixed std cells):71.83%(54540/75931)
+Finished checkPlace (total: cpu=0:00:00.5, real=0:00:00.0; vio checks: cpu=0:00:00.5, real=0:00:00.0; mem=2079.7M)
+<CMD> checkPlace
+Begin checking placement ... (start mem=2079.7M, init mem=2079.7M)
+*info: Placed = 18304          (Fixed = 120)
+*info: Unplaced = 0           
+Placement Density:71.83%(54540/75931)
+Placement Density (including fixed std cells):71.83%(54540/75931)
+Finished checkPlace (total: cpu=0:00:00.6, real=0:00:01.0; vio checks: cpu=0:00:00.5, real=0:00:01.0; mem=2079.7M)
+<CMD> report_constraint -drv_violation_type max_transition -all_violators
+
+Check type : max_transition
+---------------------------
+ No Violations found
+<CMD> timeDesign -postCTS
+*** timeDesign #3 [begin] : totSession cpu/real = 0:01:07.9/0:04:19.6 (0.3), mem = 2079.7M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=2022.7M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Setup views included:
+ VIEW_SETUP 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):| 12.699  | 12.699  | 12.955  | 17.038  |   N/A   | 14.014  | 18.643  | 16.800  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      0 (0)       |     0      |      0 (0)       |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 71.829%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./timingReports
+Total CPU time: 1.62 sec
+Total Real time: 4.0 sec
+Total Memory Usage: 2022.882812 Mbytes
+*** timeDesign #3 [finish] : cpu/real = 0:00:01.6/0:00:03.2 (0.5), totSession cpu/real = 0:01:09.6/0:04:22.8 (0.3), mem = 2022.9M
+<CMD> timeDesign -postCTS -hold
+*** timeDesign #4 [begin] : totSession cpu/real = 0:01:10.4/0:04:33.3 (0.3), mem = 2022.9M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=1980.2M)
+OPTC: user 20.0
+Starting delay calculation for Hold views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+AAE_INFO: 1 threads acquired from CTE.
+Start delay calculation (fullDC) (1 T). (MEM=1995.7)
+*** Calculating scaling factor for LIB_FAST libraries using the default operating condition of each library.
+Total number of fetched objects 19341
+End delay calculation. (MEM=2040.12 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2040.12 CPU=0:00:03.6 REAL=0:00:04.0)
+*** Done Building Timing Graph (cpu=0:00:05.3 real=0:00:06.0 totSessionCpu=0:01:16 mem=2048.1M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Hold views included:
+ VIEW_HOLD 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Hold mode      |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):| -0.000  | -0.000  |  0.270  |  0.033  |   N/A   |  0.181  |  1.161  |  0.002  |
+|           TNS (ns):| -0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    1    |    1    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Density: 71.829%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./timingReports
+Total CPU time: 6.46 sec
+Total Real time: 7.0 sec
+Total Memory Usage: 1963.449219 Mbytes
+*** timeDesign #4 [finish] : cpu/real = 0:00:06.5/0:00:06.5 (1.0), totSession cpu/real = 0:01:16.8/0:04:39.7 (0.3), mem = 1963.4M
+<CMD> report_timing -early -path_group reg2reg -max_paths 1 -path_type full_clock
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=1980.75)
+*** Calculating scaling factor for LIB_SLOW libraries using the default operating condition of each library.
+Total number of fetched objects 19341
+End delay calculation. (MEM=2041.18 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2041.18 CPU=0:00:03.7 REAL=0:00:03.0)
+Path 1: VIOLATED Hold Check with Pin m_axi_bready_reg/CK 
+Endpoint:   m_axi_bready_reg/D (v) checked with  leading edge of 'clk'
+Beginpoint: m_axi_bready_reg/Q (v) triggered by  leading edge of 'clk'
+Path Groups: {reg2reg}
+Analysis View: VIEW_HOLD
+Other End Arrival Time          0.088
++ Hold                         -0.012
++ Phase Shift                   0.000
+- CPPR Adjustment               0.088
++ Uncertainty                   0.080
+= Required Time                 0.068
+  Arrival Time                  0.068
+  Slack Time                   -0.000
+     Clock Rise Edge                      0.000
+     + Source Insertion Delay            -0.088
+     = Beginpoint Arrival Time           -0.088
+     Timing Path:
+      ----------------------------------------------------------------------------------------
+      Pin                    Cell       Fanout  Load   Slew   Delay  Arrival  Pin  
+                                                                     Time     Location  
+      ----------------------------------------------------------------------------------------
+      clk                    -          4       0.041  0.004  -      -0.088   (0.00, 0.10)  
+      CTS_ccl_a_buf_00118/Y  CLKBUFX16  31      0.061  0.035  0.041  -0.047   (86.83, 175.31)  
+      CTS_ccl_a_buf_00004/Y  CLKBUFX4   32      0.019  0.038  0.045  -0.001   (76.36, 175.46)  
+      m_axi_bready_reg/Q     SDFFRHQX1  6       0.004  0.026  0.069  0.068    (102.38, 180.77)  
+      m_axi_bready_reg/D     SDFFRHQX1  -       0.004  0.026  0.000  0.068    (105.90, 180.03)  
+      ----------------------------------------------------------------------------------------
+     Clock Rise Edge                      0.000
+     = Beginpoint Arrival Time            0.000
+     Other End Path:
+      ----------------------------------------------------------------------------------------
+      Pin                    Cell       Fanout  Load   Slew   Delay  Arrival  Pin  
+                                                                     Time     Location  
+      ----------------------------------------------------------------------------------------
+      clk                    -          4       0.042  0.004  -      0.000    (0.00, 0.10)  
+      CTS_ccl_a_buf_00118/Y  CLKBUFX16  31      0.062  0.035  0.041  0.041    (86.83, 175.31)  
+      CTS_ccl_a_buf_00004/Y  CLKBUFX4   32      0.020  0.039  0.046  0.088    (76.36, 175.46)  
+      m_axi_bready_reg/CK    SDFFRHQX1  -       0.020  0.039  0.001  0.088    (102.50, 180.22)  
+      ----------------------------------------------------------------------------------------
+
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+<CMD> ecoAddRepeater -term m_axi_bready_reg/D -cell CLKBUFX2
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2041.18)
+Total number of fetched objects 19341
+End delay calculation. (MEM=2045.7 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2045.7 CPU=0:00:03.6 REAL=0:00:03.0)
+   _____________________________________________________________
+  /  Design State
+ +--------------------------------------------------------------
+ | signal nets: 
+ |    routed nets:     3505 (18.2% routed)
+ |     total nets:    19221
+ | clock nets: 
+ |    routed nets:      120 (100.0% routed)
+ |     total nets:      120
+ +--------------------------------------------------------------
+**INFO: Design is not detail routed
+**WARN: (IMPOPT-3706):	RC data of net 'm_axi_bready' has been disabled because it could not be updated as part of this buffer insertion. Timing results for this net may be inaccurate and may require re-extraction.
+Add inst fnpj_postCTS_holdFE_ECOC0_m_axi_bready (CLKBUFX2) to drive load m_axi_bready_reg/D 
+*** Starting refinePlace (0:01:38 mem=2165.3M) ***
+Total net bbox length = 3.190e+05 (1.619e+05 1.571e+05) (ext = 4.080e+03)
+Move report: Detail placement moves 2 insts, mean move: 1.16 um, max move: 1.71 um 
+	Max move on inst (fnpj_postCTS_holdFE_ECOC0_m_axi_bready): (105.80, 179.36) --> (105.80, 177.65)
+	Runtime: CPU: 0:00:00.9 REAL: 0:00:01.0 MEM: 2149.3MB
+Summary Report:
+Instances move: 2 (out of 18185 movable)
+Instances flipped: 0
+Mean displacement: 1.16 um
+Max displacement: 1.71 um (Instance: fnpj_postCTS_holdFE_ECOC0_m_axi_bready) (105.8, 179.36) -> (105.8, 177.65)
+	Length: 5 sites, height: 1 rows, site name: CoreSite, cell type: CLKBUFX2
+Total net bbox length = 3.190e+05 (1.618e+05 1.571e+05) (ext = 4.080e+03)
+Runtime: CPU: 0:00:00.9 REAL: 0:00:01.0 MEM: 2149.3MB
+*** Finished refinePlace (0:01:39 mem=2149.3M) ***
+<CMD> checkPlace
+Begin checking placement ... (start mem=2080.3M, init mem=2080.3M)
+*info: Placed = 18305          (Fixed = 120)
+*info: Unplaced = 0           
+Placement Density:71.83%(54542/75931)
+Placement Density (including fixed std cells):71.83%(54542/75931)
+Finished checkPlace (total: cpu=0:00:00.6, real=0:00:00.0; vio checks: cpu=0:00:00.5, real=0:00:00.0; mem=2080.3M)
+<CMD> timeDesign -postCTS
+*** timeDesign #5 [begin] : totSession cpu/real = 0:01:40.3/0:07:08.5 (0.2), mem = 2080.3M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=2080.3M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Setup views included:
+ VIEW_SETUP 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):| 12.699  | 12.699  | 12.955  | 17.038  |   N/A   | 14.014  | 18.643  | 16.800  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      0 (0)       |     0      |      0 (0)       |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 71.831%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./timingReports
+Total CPU time: 1.68 sec
+Total Real time: 4.0 sec
+Total Memory Usage: 2096.5625 Mbytes
+*** timeDesign #5 [finish] : cpu/real = 0:00:01.7/0:00:03.3 (0.5), totSession cpu/real = 0:01:42.0/0:07:11.8 (0.2), mem = 2096.6M
+<CMD> timeDesign -postCTS -hold
+*** timeDesign #6 [begin] : totSession cpu/real = 0:01:42.3/0:07:15.9 (0.2), mem = 2096.6M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=2058.8M)
+OPTC: user 20.0
+Starting delay calculation for Hold views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+AAE_INFO: 1 threads acquired from CTE.
+Start delay calculation (fullDC) (1 T). (MEM=2074.38)
+*** Calculating scaling factor for LIB_FAST libraries using the default operating condition of each library.
+Total number of fetched objects 19342
+End delay calculation. (MEM=2119.81 CPU=0:00:03.0 REAL=0:00:02.0)
+End delay calculation (fullDC). (MEM=2119.81 CPU=0:00:03.6 REAL=0:00:03.0)
+*** Done Building Timing Graph (cpu=0:00:05.3 real=0:00:05.0 totSessionCpu=0:01:48 mem=2127.8M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Hold views included:
+ VIEW_HOLD 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Hold mode      |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):|  0.000  |  0.000  |  0.270  |  0.033  |   N/A   |  0.181  |  1.161  |  0.002  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Density: 71.831%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./timingReports
+Total CPU time: 6.43 sec
+Total Real time: 6.0 sec
+Total Memory Usage: 2045.136719 Mbytes
+*** timeDesign #6 [finish] : cpu/real = 0:00:06.4/0:00:06.4 (1.0), totSession cpu/real = 0:01:48.7/0:07:22.3 (0.2), mem = 2045.1M
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+<CMD> report_timing -early \
+    -from [get_pins m_axi_bready_reg/Q] \
+    -to [get_pins m_axi_bready_reg/D] \
+    -path_type full_clock
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2060.68)
+*** Calculating scaling factor for LIB_SLOW libraries using the default operating condition of each library.
+Total number of fetched objects 19342
+End delay calculation. (MEM=2129.11 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2129.11 CPU=0:00:03.7 REAL=0:00:03.0)
+Path 1: MET Hold Check with Pin m_axi_bready_reg/CK 
+Endpoint:   m_axi_bready_reg/D (v) checked with  leading edge of 'clk'
+Beginpoint: m_axi_bready_reg/Q (v) triggered by  leading edge of 'clk'
+Path Groups: {reg2reg}
+Analysis View: VIEW_HOLD
+Other End Arrival Time          0.088
++ Hold                         -0.009
++ Phase Shift                   0.000
+- CPPR Adjustment               0.088
++ Uncertainty                   0.080
+= Required Time                 0.072
+  Arrival Time                  0.092
+  Slack Time                    0.020
+     Clock Rise Edge                      0.000
+     + Source Insertion Delay            -0.088
+     = Beginpoint Arrival Time           -0.088
+     Timing Path:
+      -----------------------------------------------------------------------------------------------------------
+      Pin                                       Cell       Fanout  Load   Slew   Delay  Arrival  Pin  
+                                                                                        Time     Location  
+      -----------------------------------------------------------------------------------------------------------
+      clk                                       -          4       0.041  0.004  -      -0.088   (0.00, 0.10)  
+      CTS_ccl_a_buf_00118/Y                     CLKBUFX16  31      0.061  0.035  0.041  -0.047   (86.83, 175.31)  
+      CTS_ccl_a_buf_00004/Y                     CLKBUFX4   32      0.019  0.038  0.045  -0.001   (76.36, 175.46)  
+      m_axi_bready_reg/Q ->                     SDFFRHQX1  6       0.003  0.025  0.069  0.067    (102.38, 180.77)  
+      fnpj_postCTS_holdFE_ECOC0_m_axi_bready/Y  CLKBUFX2   1       0.000  0.006  0.024  0.092    (106.21, 178.75)  
+      m_axi_bready_reg/D ->                     SDFFRHQX1  -       0.000  0.006  0.000  0.092    (105.90, 180.03)  
+      -----------------------------------------------------------------------------------------------------------
+     Clock Rise Edge                      0.000
+     = Beginpoint Arrival Time            0.000
+     Other End Path:
+      ----------------------------------------------------------------------------------------
+      Pin                    Cell       Fanout  Load   Slew   Delay  Arrival  Pin  
+                                                                     Time     Location  
+      ----------------------------------------------------------------------------------------
+      clk                    -          4       0.042  0.004  -      0.000    (0.00, 0.10)  
+      CTS_ccl_a_buf_00118/Y  CLKBUFX16  31      0.062  0.035  0.041  0.041    (86.83, 175.31)  
+      CTS_ccl_a_buf_00004/Y  CLKBUFX4   32      0.020  0.039  0.046  0.088    (76.36, 175.46)  
+      m_axi_bready_reg/CK    SDFFRHQX1  -       0.020  0.039  0.001  0.088    (102.50, 180.22)  
+      ----------------------------------------------------------------------------------------
+
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+<CMD> saveDesign DBS/04_CTS_opt.invs
+#% Begin save design ... (date=12/15 14:18:10, mem=1481.3M)
+% Begin Save ccopt configuration ... (date=12/15 14:18:10, mem=1481.3M)
+% End Save ccopt configuration ... (date=12/15 14:18:10, total cpu=0:00:00.2, real=0:00:00.0, peak res=1483.2M, current mem=1483.2M)
+% Begin Save netlist data ... (date=12/15 14:18:10, mem=1483.2M)
+Writing Binary DB to DBS/04_CTS_opt.invs.dat.tmp/top.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/15 14:18:10, total cpu=0:00:00.1, real=0:00:01.0, peak res=1483.2M, current mem=1483.2M)
+Saving symbol-table file ...
+Saving congestion map file DBS/04_CTS_opt.invs.dat.tmp/top.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/15 14:18:11, mem=1483.9M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/15 14:18:11, total cpu=0:00:00.0, real=0:00:00.0, peak res=1483.9M, current mem=1483.9M)
+Saving preference file DBS/04_CTS_opt.invs.dat.tmp/gui.pref.tcl ...
+Saving mode setting ...
+Saving global file ...
+% Begin Save floorplan data ... (date=12/15 14:18:12, mem=1484.2M)
+Saving floorplan file ...
+Convert 0 swires and 0 svias from compressed groups
+% End Save floorplan data ... (date=12/15 14:18:12, total cpu=0:00:00.1, real=0:00:00.0, peak res=1484.7M, current mem=1484.7M)
+Saving PG file DBS/04_CTS_opt.invs.dat.tmp/top.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on Tue Dec 15 14:18:12 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2096.7M) ***
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/15 14:18:12, mem=1484.7M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/15 14:18:12, total cpu=0:00:00.0, real=0:00:00.0, peak res=1484.8M, current mem=1484.8M)
+% Begin Save routing data ... (date=12/15 14:18:12, mem=1484.8M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.1 real=0:00:01.0 mem=2096.7M) ***
+% End Save routing data ... (date=12/15 14:18:13, total cpu=0:00:00.2, real=0:00:01.0, peak res=1485.0M, current mem=1485.0M)
+Saving property file DBS/04_CTS_opt.invs.dat.tmp/top.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2099.7M) ***
+#Saving pin access data to file DBS/04_CTS_opt.invs.dat.tmp/top.apa ...
+Saving rc congestion map DBS/04_CTS_opt.invs.dat.tmp/top.congmap.gz ...
+Saving preRoute extracted patterns in file 'DBS/04_CTS_opt.invs.dat.tmp/top.techData.gz' ...
+Saving preRoute extraction data in directory 'DBS/04_CTS_opt.invs.dat.tmp/extraction/' ...
+% Begin Save power constraints data ... (date=12/15 14:18:13, mem=1488.4M)
+% End Save power constraints data ... (date=12/15 14:18:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=1488.5M, current mem=1488.5M)
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+Generated self-contained design 04_CTS_opt.invs.dat.tmp
+#% End save design ... (date=12/15 14:18:14, total cpu=0:00:01.7, real=0:00:04.0, peak res=1516.0M, current mem=1490.8M)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+<CMD> reset_parasitics
+<CMD> setExtractRCMode -engine preRoute
+<CMD> timeDesign -postCTS
+*** timeDesign #7 [begin] : totSession cpu/real = 0:02:22.2/0:13:02.9 (0.2), mem = 2173.0M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=2136.3M)
+Extraction called for design 'top' of instances=18305 and nets=21139 using extraction engine 'preRoute' .
+PreRoute RC Extraction called for design top.
+RC Extraction called in multi-corner(2) mode.
+RCMode: PreRoute
+      RC Corner Indexes            0       1   
+Capacitance Scaling Factor   : 1.00000 1.00000 
+Resistance Scaling Factor    : 1.00000 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 1.00000 
+Clock Res. Scaling Factor    : 1.00000 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Using Quantus QRC technology file ...
+Skipped RC grid update for preRoute extraction.
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.3  Real Time: 0:00:00.0  MEM: 2138.004M)
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2163.52)
+Total number of fetched objects 19342
+End delay calculation. (MEM=2179.2 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2179.2 CPU=0:00:03.7 REAL=0:00:04.0)
+*** Done Building Timing Graph (cpu=0:00:05.3 real=0:00:06.0 totSessionCpu=0:02:28 mem=2187.2M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Setup views included:
+ VIEW_SETUP 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):| 12.699  | 12.699  | 12.955  | 17.038  |   N/A   | 14.014  | 18.643  | 16.800  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      0 (0)       |     0      |      0 (0)       |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 71.831%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./timingReports
+Total CPU time: 7.53 sec
+Total Real time: 9.0 sec
+Total Memory Usage: 2161.40625 Mbytes
+*** timeDesign #7 [finish] : cpu/real = 0:00:07.5/0:00:09.0 (0.8), totSession cpu/real = 0:02:29.7/0:13:11.9 (0.2), mem = 2161.4M
+<CMD> timeDesign -postCTS -hold
+*** timeDesign #8 [begin] : totSession cpu/real = 0:02:30.0/0:13:16.4 (0.2), mem = 2161.4M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=2124.7M)
+OPTC: user 20.0
+Starting delay calculation for Hold views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2140.22)
+*** Calculating scaling factor for LIB_FAST libraries using the default operating condition of each library.
+Total number of fetched objects 19342
+End delay calculation. (MEM=2184.65 CPU=0:00:03.1 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2184.65 CPU=0:00:03.7 REAL=0:00:04.0)
+*** Done Building Timing Graph (cpu=0:00:05.6 real=0:00:05.0 totSessionCpu=0:02:36 mem=2192.6M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Hold views included:
+ VIEW_HOLD 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Hold mode      |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):|  0.000  |  0.000  |  0.270  |  0.033  |   N/A   |  0.181  |  1.161  |  0.002  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Density: 71.831%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./timingReports
+Total CPU time: 6.8 sec
+Total Real time: 7.0 sec
+Total Memory Usage: 2111.972656 Mbytes
+*** timeDesign #8 [finish] : cpu/real = 0:00:06.8/0:00:06.8 (1.0), totSession cpu/real = 0:02:36.8/0:13:23.2 (0.2), mem = 2112.0M
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+<CMD> report_timing -early \
+    -from [get_pins m_axi_bready_reg/Q] \
+    -to [get_pins m_axi_bready_reg/D] \
+    -path_type full_clock
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2127.51)
+*** Calculating scaling factor for LIB_SLOW libraries using the default operating condition of each library.
+Total number of fetched objects 19342
+End delay calculation. (MEM=2187.94 CPU=0:00:03.1 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2187.94 CPU=0:00:03.8 REAL=0:00:04.0)
+Path 1: MET Hold Check with Pin m_axi_bready_reg/CK 
+Endpoint:   m_axi_bready_reg/D (v) checked with  leading edge of 'clk'
+Beginpoint: m_axi_bready_reg/Q (v) triggered by  leading edge of 'clk'
+Path Groups: {reg2reg}
+Analysis View: VIEW_HOLD
+Other End Arrival Time          0.088
++ Hold                         -0.009
++ Phase Shift                   0.000
+- CPPR Adjustment               0.088
++ Uncertainty                   0.080
+= Required Time                 0.072
+  Arrival Time                  0.092
+  Slack Time                    0.020
+     Clock Rise Edge                      0.000
+     + Source Insertion Delay            -0.088
+     = Beginpoint Arrival Time           -0.088
+     Timing Path:
+      -----------------------------------------------------------------------------------------------------------
+      Pin                                       Cell       Fanout  Load   Slew   Delay  Arrival  Pin  
+                                                                                        Time     Location  
+      -----------------------------------------------------------------------------------------------------------
+      clk                                       -          4       0.041  0.004  -      -0.088   (0.00, 0.10)  
+      CTS_ccl_a_buf_00118/Y                     CLKBUFX16  31      0.061  0.035  0.041  -0.047   (86.83, 175.31)  
+      CTS_ccl_a_buf_00004/Y                     CLKBUFX4   32      0.019  0.038  0.045  -0.001   (76.36, 175.46)  
+      m_axi_bready_reg/Q ->                     SDFFRHQX1  6       0.003  0.025  0.069  0.067    (102.38, 180.77)  
+      fnpj_postCTS_holdFE_ECOC0_m_axi_bready/Y  CLKBUFX2   1       0.000  0.006  0.024  0.092    (106.21, 178.75)  
+      m_axi_bready_reg/D ->                     SDFFRHQX1  -       0.000  0.006  0.000  0.092    (105.90, 180.03)  
+      -----------------------------------------------------------------------------------------------------------
+     Clock Rise Edge                      0.000
+     = Beginpoint Arrival Time            0.000
+     Other End Path:
+      ----------------------------------------------------------------------------------------
+      Pin                    Cell       Fanout  Load   Slew   Delay  Arrival  Pin  
+                                                                     Time     Location  
+      ----------------------------------------------------------------------------------------
+      clk                    -          4       0.042  0.004  -      0.000    (0.00, 0.10)  
+      CTS_ccl_a_buf_00118/Y  CLKBUFX16  31      0.062  0.035  0.041  0.041    (86.83, 175.31)  
+      CTS_ccl_a_buf_00004/Y  CLKBUFX4   32      0.020  0.039  0.046  0.088    (76.36, 175.46)  
+      m_axi_bready_reg/CK    SDFFRHQX1  -       0.020  0.039  0.001  0.088    (102.50, 180.22)  
+      ----------------------------------------------------------------------------------------
+
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+<CMD> saveDesign /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs
+#% Begin save design ... (date=12/15 14:21:38, mem=1496.0M)
+% Begin Save ccopt configuration ... (date=12/15 14:21:38, mem=1496.0M)
+% End Save ccopt configuration ... (date=12/15 14:21:38, total cpu=0:00:00.1, real=0:00:00.0, peak res=1496.4M, current mem=1496.4M)
+% Begin Save netlist data ... (date=12/15 14:21:38, mem=1496.4M)
+Writing Binary DB to /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/15 14:21:38, total cpu=0:00:00.1, real=0:00:00.0, peak res=1496.4M, current mem=1496.4M)
+Saving symbol-table file ...
+Saving congestion map file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/15 14:21:39, mem=1496.7M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/15 14:21:39, total cpu=0:00:00.0, real=0:00:00.0, peak res=1496.7M, current mem=1496.7M)
+Saving preference file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/gui.pref.tcl ...
+Saving mode setting ...
+Saving global file ...
+% Begin Save floorplan data ... (date=12/15 14:21:39, mem=1497.0M)
+Saving floorplan file ...
+Convert 0 swires and 0 svias from compressed groups
+% End Save floorplan data ... (date=12/15 14:21:40, total cpu=0:00:00.1, real=0:00:01.0, peak res=1497.0M, current mem=1497.0M)
+Saving PG file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on Tue Dec 15 14:21:40 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2154.5M) ***
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/15 14:21:40, mem=1497.0M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/15 14:21:40, total cpu=0:00:00.0, real=0:00:00.0, peak res=1497.0M, current mem=1497.0M)
+% Begin Save routing data ... (date=12/15 14:21:40, mem=1497.0M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.1 real=0:00:00.0 mem=2154.5M) ***
+% End Save routing data ... (date=12/15 14:21:40, total cpu=0:00:00.2, real=0:00:00.0, peak res=1497.2M, current mem=1497.2M)
+Saving property file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2157.5M) ***
+#Saving pin access data to file /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.apa ...
+Saving rc congestion map /home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.congmap.gz ...
+Saving preRoute extracted patterns in file '/home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.techData.gz' ...
+Saving preRoute extraction data in directory '/home/s23521402/FNPJ/work_pnr/DBS/04_CTS_opt.invs.dat.tmp/extraction/' ...
+% Begin Save power constraints data ... (date=12/15 14:21:41, mem=1500.0M)
+% End Save power constraints data ... (date=12/15 14:21:41, total cpu=0:00:00.0, real=0:00:00.0, peak res=1500.0M, current mem=1500.0M)
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+Generated self-contained design 04_CTS_opt.invs.dat.tmp
+#% End save design ... (date=12/15 14:21:41, total cpu=0:00:01.7, real=0:00:04.0, peak res=1527.8M, current mem=1500.4M)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+<CMD> checkPlace
+Begin checking placement ... (start mem=2200.6M, init mem=2200.6M)
+*info: Placed = 18305          (Fixed = 120)
+*info: Unplaced = 0           
+Placement Density:71.83%(54542/75931)
+Placement Density (including fixed std cells):71.83%(54542/75931)
+Finished checkPlace (total: cpu=0:00:00.6, real=0:00:01.0; vio checks: cpu=0:00:00.5, real=0:00:01.0; mem=2201.6M)
+<CMD> report_clocks 
+      --------------------------------------------------------------------------------  
+                                           Clock Descriptions                                        
+      --------------------------------------------------------------------------------  
+                                                                     Attributes          
+      --------------------------------------------------------------------------------  
+       Clock   Source      View      Period    Lead    Trail   Generated   Propagated   
+        Name                                                                            
+      --------------------------------------------------------------------------------  
+      clk     clk     VIEW_SETUP   20.000   0.000   10.000       n           y        
+      --------------------------------------------------------------------------------  
+ambiguous command name "report_ccopt_clock_tree": report_ccopt_clock_tree_convergence report_ccopt_clock_tree_structure report_ccopt_clock_trees
+<CMD> report_ccopt_clock_trees
+Ignoring AAE DB Resetting ...
+Updating timing graph...
+  
+  Leaving CCOpt scope - BuildTimeGraph...
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2193.63)
+Total number of fetched objects 19342
+End delay calculation. (MEM=2213.83 CPU=0:00:03.1 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2213.83 CPU=0:00:03.8 REAL=0:00:04.0)
+  Leaving CCOpt scope - BuildTimeGraph done. (took cpu=0:00:04.7 real=0:00:04.6)
+Updating timing graph done.
+Updating latch analysis...
+  Leaving CCOpt scope - Updating latch analysis...
+  Leaving CCOpt scope - Updating latch analysis done. (took cpu=0:00:00.8 real=0:00:00.8)
+Updating latch analysis done.
+Clock tree timing engine global stage delay update for DC_SLOW:setup.early...
+Clock tree timing engine global stage delay update for DC_SLOW:setup.early done. (took cpu=0:00:00.2 real=0:00:00.2)
+Clock tree timing engine global stage delay update for DC_SLOW:setup.late...
+Clock tree timing engine global stage delay update for DC_SLOW:setup.late done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for DC_FAST:hold.early...
+Clock tree timing engine global stage delay update for DC_FAST:hold.early done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for DC_FAST:hold.late...
+Clock tree timing engine global stage delay update for DC_FAST:hold.late done. (took cpu=0:00:00.1 real=0:00:00.1)
+
+Clock DAG stats:
+================
+
+---------------------------------------------------------
+Cell type                 Count    Area       Capacitance
+---------------------------------------------------------
+Buffers                    119     304.038       0.052
+Inverters                    0       0.000       0.000
+Integrated Clock Gates       0       0.000       0.000
+Discrete Clock Gates         0       0.000       0.000
+Clock Logic                  0       0.000       0.000
+All                        119     304.038       0.052
+---------------------------------------------------------
+
+
+Clock DAG sink counts:
+======================
+
+-------------------------
+Sink type           Count
+-------------------------
+Regular             3663
+Enable Latch           0
+Load Capacitance       0
+Antenna Diode          0
+Node Sink              0
+Total               3663
+-------------------------
+
+
+Clock DAG wire lengths:
+=======================
+
+--------------------
+Type     Wire Length
+--------------------
+Top           0.000
+Trunk      2277.150
+Leaf      14292.370
+Total     16569.520
+--------------------
+
+
+Clock DAG hp wire lengths:
+==========================
+
+-----------------------
+Type     hp Wire Length
+-----------------------
+Top            0.000
+Trunk        985.550
+Leaf        5938.815
+Total       6924.365
+-----------------------
+
+
+Clock DAG capacitances:
+=======================
+
+--------------------------------
+Type     Gate     Wire     Total
+--------------------------------
+Top      0.000    0.000    0.000
+Trunk    0.052    0.201    0.252
+Leaf     0.791    1.328    2.119
+Total    0.842    1.529    2.371
+--------------------------------
+
+
+Clock DAG sink capacitances:
+============================
+
+-----------------------------------------------
+Total    Average    Std. Dev.    Min      Max
+-----------------------------------------------
+0.791     0.000       0.000      0.000    0.020
+-----------------------------------------------
+
+
+Clock DAG net violations:
+=========================
+
+None
+
+
+Clock DAG primary half-corner transition distribution:
+======================================================
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Net Type    Target    Count    Average    Std. Dev.    Min      Max      Distribution                                                                Over Target
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Trunk       0.200        5      0.091       0.048      0.006    0.121    {4 <= 0.120ns, 1 <= 0.160ns, 0 <= 0.180ns, 0 <= 0.190ns, 0 <= 0.200ns}           -
+Leaf        0.200      115      0.132       0.008      0.118    0.167    {2 <= 0.120ns, 111 <= 0.160ns, 2 <= 0.180ns, 0 <= 0.190ns, 0 <= 0.200ns}         -
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Clock DAG library cell distribution:
+====================================
+
+------------------------------------------
+Name         Type      Inst     Inst Area 
+                       Count    (um^2)
+------------------------------------------
+CLKBUFX16    buffer       4       27.360
+CLKBUFX8     buffer       1        3.762
+CLKBUFX4     buffer     114      272.916
+------------------------------------------
+
+
+
+Please note that the following tables reflect only the defined clock trees, so the flop counts might not include all flops in your design.
+
+Clock Tree Summary:
+===================
+
+---------------------------------------------------------------------------------------------------------------------
+Clock Tree  Clock  Bufs  Invs  Other  Max       Max     Max     Max          Standard   Wire   Gate   Clock Tree Root
+Name        Gates              Clock  Non-leaf  Leaf    Length  Source-sink  cell area  cap    cap    
+                               Cells  Fanout    Fanout  (um)    Resistance   (um^2)     (pF)   (pF)   
+                                                                (Ohms)                                
+---------------------------------------------------------------------------------------------------------------------
+clk           0    119    0      0       31       32    389.19    1642.38     304.038   1.529  0.842  clk
+---------------------------------------------------------------------------------------------------------------------
+
+Clock Sink Summary:
+===================
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+Clock Tree  Explicit      Implicit      Explicit     Implicit     Explicit   Implicit   Posedge  Negedge  Memory  Enable  Non enable  Other
+Name        exclude pins  exclude pins  ignore pins  ignore pins  stop pins  stop pins  Flops    Flops    Clock   Latch   Latch       Sinks
+                                                                                                          Pins    Sinks   Sinks       
+-------------------------------------------------------------------------------------------------------------------------------------------
+clk              0             0             0            0           0          0       3662       0       0       0         0         1
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+Summary across all clock trees:
+===============================
+
+------------------------------------------------------------------------------------------------------------
+Clock  Bufs  Invs  Other  Max       Average   Max     Average  Max      Max          Standard   Wire   Gate
+Gates              Clock  Non-leaf  Non-leaf  Leaf    Leaf     Length   Source-sink  cell area  cap    cap
+                   Cells  Fanout    Fanout    Fanout  Fanout   (um)     Resistance   (um^2)     (pF)   (pF)
+                                                                        (Ohms)                         
+------------------------------------------------------------------------------------------------------------
+  0    119    0      0       31       23.8      32    31.8522  389.190    164.238     304.038   1.529  0.842
+------------------------------------------------------------------------------------------------------------
+
+Clock Sink Summary across all clock trees:
+==========================================
+
+-------------------------------------------------------------------------------------------------------------------------------
+Explicit      Implicit      Explicit     Implicit     Explicit   Implicit   Posedge  Negedge  Memory  Enable  Non enable  Other
+exclude pins  exclude pins  ignore pins  ignore pins  stop pins  stop pins  Flops    Flops    Clock   Latch   Latch       Sinks
+                                                                                              Pins    Sinks   Sinks       
+-------------------------------------------------------------------------------------------------------------------------------
+     0             0             0            0           0          0       3662       0       0       0         0         1
+-------------------------------------------------------------------------------------------------------------------------------
+
+Physical metrics across all clock trees:
+========================================
+
+-----------------------------------------------------------------------
+Metric                               Minimum  Average  Maximum  Std.dev
+-----------------------------------------------------------------------
+Source-sink routed net length (um)   17.860   50.684   389.190  47.574
+Source-sink manhattan distance (um)  18.325   48.663   389.290  46.326
+Source-sink resistance (Ohm)         45.395   73.748   164.238  20.238
+-----------------------------------------------------------------------
+
+Transition distribution for half-corner DC_SLOW:setup.late:
+===========================================================
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Net Type    Target    Count    Average    Std. Dev.    Min      Max      Distribution                                                                Over Target
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Trunk       0.200        5      0.091       0.048      0.006    0.121    {4 <= 0.120ns, 1 <= 0.160ns, 0 <= 0.180ns, 0 <= 0.190ns, 0 <= 0.200ns}           -
+Leaf        0.200      115      0.132       0.008      0.118    0.167    {2 <= 0.120ns, 111 <= 0.160ns, 2 <= 0.180ns, 0 <= 0.190ns, 0 <= 0.200ns}         -
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Count of violations across all clock trees:
+===========================================
+
+---------------------------------------------------------------------------------------
+Clock Tree  # Max capacitance  # Max resistance  # Max length  # Max fanout  # Slew
+Name        violations         violations        violations    violations    violations
+---------------------------------------------------------------------------------------
+clk                 0                 0               0             0            0
+---------------------------------------------------------------------------------------
+Total               0                 0               0             0            0
+---------------------------------------------------------------------------------------
+
+Note the above table per clock tree is based on CCOpt clock tree view. The violations are counted across half corners.
+
+Found a total of 0 clock tree pins with max capacitance violations.
+Found a total of 0 clock tree nets with max resistance violations.
+Found a total of 0 clock tree nets with max length violations.
+Found a total of 0 clock tree nets with max fanout violations.
+Found a total of 0 clock tree pins with a slew violation.
+
+Report for clock tree: clk:
+===========================
+
+Clock Tree Gating Structure (Logical):
+
+# Full cycle clock gates   : 0
+Minimum clock gating depth : 0
+Maximum clock gating depth : 0
+Clock gate area (um^2)     : 0.000
+
+Clock Tree Buffering Structure (Logical):
+
+# Buffers             : 119
+# Inverters           :   0
+  Total               : 119
+Minimum depth         :   2
+Maximum depth         :   2
+Buffering area (um^2) : 304.038
+
+Clock Tree Level Structure (Logical):
+
+-----------------------------------------------------------------
+Level  Full   Posedge  Negedge  Memory  Enable  Non enable  Other
+       Cycle  Flops    Flops    Clock   Latch   Latch       Sinks
+                                Pins    Sinks   Sinks       
+-----------------------------------------------------------------
+root     0     3662       0       0       0         0         1
+-----------------------------------------------------------------
+Total    0     3662       0       0       0         0         1
+-----------------------------------------------------------------
+
+Target and measured clock slews (in ns):
+
+------------------------------------------------------------------------------------------------------------------------------
+Timing Corner        Worst Rising  Worst Falling  Worst Rising  Worst Falling  Leaf Slew    Leaf Slew  Trunk Slew   Trunk Slew
+                     Leaf Slew     Leaf Slew      Trunk Slew    Trunk Slew     Target Type  Target     Target Type  Target
+------------------------------------------------------------------------------------------------------------------------------
+DC_FAST:hold.early      0.050          0.052         0.035          0.037      ignored          -      ignored          -
+DC_FAST:hold.late       0.051          0.052         0.036          0.038      ignored          -      ignored          -
+DC_SLOW:setup.early     0.137          0.166         0.097          0.121      ignored          -      ignored          -
+DC_SLOW:setup.late      0.138          0.167         0.097          0.121      explicit      0.200     explicit      0.200
+------------------------------------------------------------------------------------------------------------------------------
+
+* - indicates that target was not met.
+
+auto extracted - target was extracted from SDC.
+auto computed - target was computed when balancing trees.
+
+
+<CMD> report_ccopt_skew_groups
+Clock tree timing engine global stage delay update for DC_SLOW:setup.early...
+Clock tree timing engine global stage delay update for DC_SLOW:setup.early done. (took cpu=0:00:00.2 real=0:00:00.2)
+Clock tree timing engine global stage delay update for DC_SLOW:setup.late...
+Clock tree timing engine global stage delay update for DC_SLOW:setup.late done. (took cpu=0:00:00.1 real=0:00:00.1)
+Clock tree timing engine global stage delay update for DC_FAST:hold.early...
+Clock tree timing engine global stage delay update for DC_FAST:hold.early done. (took cpu=0:00:00.1 real=0:00:00.1)
+Clock tree timing engine global stage delay update for DC_FAST:hold.late...
+Clock tree timing engine global stage delay update for DC_FAST:hold.late done. (took cpu=0:00:00.1 real=0:00:00.1)
+
+Skew Group Structure:
+=====================
+
+------------------------------------------------------------------
+Skew Group     Sources    Constrained Sinks    Unconstrained Sinks
+------------------------------------------------------------------
+clk/CM_FUNC       1             3663                    0
+------------------------------------------------------------------
+
+Skew Group Summary:
+===================
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Timing Corner          Skew Group     ID Target    Min ID    Max ID    Avg ID    Std.Dev. ID    Skew Target Type    Skew Target    Skew     Skew window occupancy
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+DC_SLOW:setup.early    clk/CM_FUNC        -        0.269     0.298     0.281        0.007       ignored                  -         0.029              -
+DC_SLOW:setup.late     clk/CM_FUNC    none         0.270     0.299     0.282        0.007       explicit             0.250         0.029    100% {0.270, 0.299}
+DC_FAST:hold.early     clk/CM_FUNC        -        0.083     0.093     0.087        0.002       ignored                  -         0.009              -
+DC_FAST:hold.late      clk/CM_FUNC        -        0.084     0.094     0.088        0.002       ignored                  -         0.010              -
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+* - indicates that target was not met.
+
+Skew Group Min/Max path pins:
+=============================
+
+--------------------------------------------------------------------------
+Timing Corner          Skew Group     Min ID    PathID    Max ID    PathID
+--------------------------------------------------------------------------
+DC_SLOW:setup.early    clk/CM_FUNC    0.269       1       0.298       2
+-    min u_sha256/s_axi_rdata_reg_23_/CK
+-    max u_cpu/reg_op2_reg_29_/CK
+DC_SLOW:setup.late     clk/CM_FUNC    0.270       3       0.299       4
+-    min u_sha256/s_axi_rdata_reg_23_/CK
+-    max u_cpu/reg_op2_reg_29_/CK
+DC_FAST:hold.early     clk/CM_FUNC    0.083       5       0.093       6
+-    min u_uart/tx_data_reg_7_/CK
+-    max u_cpu/reg_op2_reg_29_/CK
+DC_FAST:hold.late      clk/CM_FUNC    0.084       7       0.094       8
+-    min u_uart/tx_data_reg_7_/CK
+-    max u_cpu/latched_branch_reg/CK
+--------------------------------------------------------------------------
+
+Timing for timing corner DC_SLOW:setup.early, min clock_path:
+=============================================================
+
+PathID    : 1
+Path type : skew group clk/CM_FUNC (path 1 of 1)
+Start     : clk
+End       : u_sha256/s_axi_rdata_reg_23_/CK
+Delay     : 0.269
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.041  (0.000,0.095)      -            4    
+CTS_ccl_a_buf_00116/A
+-     CLKBUFX16  rise   0.002   0.002   0.006  -      (125.100,34.865)   159.870   -       
+CTS_ccl_a_buf_00116/Y
+-     CLKBUFX16  rise   0.109   0.112   0.086  0.049  (124.625,35.090)     0.700     26    
+u_sha256/CTS_ccl_a_buf_00059/A
+-     CLKBUFX4   rise   0.002   0.114   0.086  -      (166.230,139.180)  145.695   -       
+u_sha256/CTS_ccl_a_buf_00059/Y
+-     CLKBUFX4   rise   0.156   0.269   0.100  0.016  (165.960,138.800)    0.650     32    
+u_sha256/s_axi_rdata_reg_23_/CK
+-     DFFRHQX1   rise   0.000   0.269   0.100  -      (166.700,135.755)    3.785   -       
+-------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_SLOW:setup.early, max clock_path:
+=============================================================
+
+PathID    : 2
+Path type : skew group clk/CM_FUNC (path 1 of 1)
+Start     : clk
+End       : u_cpu/alu_out_q_reg_15_/CK
+Delay     : 0.298
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.041  (0.000,0.095)      -            4    
+CTS_ccl_a_buf_00118/A
+-     CLKBUFX16  rise   0.003   0.003   0.006  -      (87.300,175.085)   262.290   -       
+CTS_ccl_a_buf_00118/Y
+-     CLKBUFX16  rise   0.116   0.119   0.097  0.058  (86.825,175.310)     0.700     31    
+u_cpu/CTS_ccl_a_buf_00080/A
+-     CLKBUFX4   rise   0.002   0.121   0.097  -      (130.630,255.460)  123.955   -       
+u_cpu/CTS_ccl_a_buf_00080/Y
+-     CLKBUFX4   rise   0.177   0.297   0.128  0.022  (130.360,255.080)    0.650     32    
+u_cpu/alu_out_q_reg_15_/CK
+-     DFFQXL     rise   0.001   0.298   0.128  -      (144.885,236.315)   33.290   -       
+-------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_SLOW:setup.late, min clock_path:
+============================================================
+
+PathID    : 3
+Path type : skew group clk/CM_FUNC (path 1 of 1)
+Start     : clk
+End       : u_sha256/s_axi_rdata_reg_23_/CK
+Delay     : 0.270
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.041  (0.000,0.095)      -            4    
+CTS_ccl_a_buf_00116/A
+-     CLKBUFX16  rise   0.002   0.002   0.006  -      (125.100,34.865)   159.870   -       
+CTS_ccl_a_buf_00116/Y
+-     CLKBUFX16  rise   0.109   0.112   0.086  0.049  (124.625,35.090)     0.700     26    
+u_sha256/CTS_ccl_a_buf_00059/A
+-     CLKBUFX4   rise   0.002   0.114   0.086  -      (166.230,139.180)  145.695   -       
+u_sha256/CTS_ccl_a_buf_00059/Y
+-     CLKBUFX4   rise   0.156   0.270   0.100  0.016  (165.960,138.800)    0.650     32    
+u_sha256/s_axi_rdata_reg_23_/CK
+-     DFFRHQX1   rise   0.000   0.270   0.100  -      (166.700,135.755)    3.785   -       
+-------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_SLOW:setup.late, max clock_path:
+============================================================
+
+PathID    : 4
+Path type : skew group clk/CM_FUNC (path 1 of 1)
+Start     : clk
+End       : u_cpu/alu_out_q_reg_15_/CK
+Delay     : 0.299
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.041  (0.000,0.095)      -            4    
+CTS_ccl_a_buf_00118/A
+-     CLKBUFX16  rise   0.003   0.003   0.006  -      (87.300,175.085)   262.290   -       
+CTS_ccl_a_buf_00118/Y
+-     CLKBUFX16  rise   0.116   0.119   0.097  0.058  (86.825,175.310)     0.700     31    
+u_cpu/CTS_ccl_a_buf_00080/A
+-     CLKBUFX4   rise   0.002   0.121   0.097  -      (130.630,255.460)  123.955   -       
+u_cpu/CTS_ccl_a_buf_00080/Y
+-     CLKBUFX4   rise   0.177   0.298   0.128  0.022  (130.360,255.080)    0.650     32    
+u_cpu/alu_out_q_reg_15_/CK
+-     DFFQXL     rise   0.001   0.299   0.128  -      (144.885,236.315)   33.290   -       
+-------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_FAST:hold.early, min clock_path:
+============================================================
+
+PathID    : 5
+Path type : skew group clk/CM_FUNC (path 1 of 1)
+Start     : clk
+End       : u_uart/tx_data_reg_7_/CK
+Delay     : 0.083
+
+------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace -----------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.042  (0.000,0.095)     -            4    
+CTS_ccl_a_buf_00116/A
+-     CLKBUFX16  rise   0.002   0.002   0.006  -      (125.100,34.865)  159.870   -       
+CTS_ccl_a_buf_00116/Y
+-     CLKBUFX16  rise   0.036   0.038   0.031  0.052  (124.625,35.090)    0.700     26    
+CTS_ccl_a_buf_00013/A
+-     CLKBUFX4   rise   0.002   0.040   0.031  -      (122.430,77.620)   44.725   -       
+CTS_ccl_a_buf_00013/Y
+-     CLKBUFX4   rise   0.043   0.083   0.037  0.019  (122.160,77.240)    0.650     32    
+u_uart/tx_data_reg_7_/CK
+-     SDFFRHQX1  rise   0.000   0.083   0.037  -      (121.700,79.325)    2.545   -       
+------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_FAST:hold.early, max clock_path:
+============================================================
+
+PathID    : 6
+Path type : skew group clk/CM_FUNC (path 1 of 1)
+Start     : clk
+End       : u_cpu/cpu_state_reg_2_/CK
+Delay     : 0.093
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.042  (0.000,0.095)      -            4    
+CTS_ccl_a_buf_00118/A
+-     CLKBUFX16  rise   0.003   0.003   0.006  -      (87.300,175.085)   262.290   -       
+CTS_ccl_a_buf_00118/Y
+-     CLKBUFX16  rise   0.038   0.041   0.035  0.062  (86.825,175.310)     0.700     31    
+u_cpu/CTS_ccl_a_buf_00082/A
+-     CLKBUFX4   rise   0.003   0.044   0.035  -      (155.630,284.520)  178.015   -       
+u_cpu/CTS_ccl_a_buf_00082/Y
+-     CLKBUFX4   rise   0.048   0.092   0.044  0.023  (155.360,284.900)    0.650     32    
+u_cpu/cpu_state_reg_2_/CK
+-     DFFHQX1    rise   0.001   0.093   0.044  -      (130.675,307.010)   46.795   -       
+-------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_FAST:hold.late, min clock_path:
+===========================================================
+
+PathID    : 7
+Path type : skew group clk/CM_FUNC (path 1 of 1)
+Start     : clk
+End       : u_uart/tx_data_reg_7_/CK
+Delay     : 0.084
+
+------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace -----------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.042  (0.000,0.095)     -            4    
+CTS_ccl_a_buf_00116/A
+-     CLKBUFX16  rise   0.002   0.002   0.006  -      (125.100,34.865)  159.870   -       
+CTS_ccl_a_buf_00116/Y
+-     CLKBUFX16  rise   0.036   0.038   0.031  0.052  (124.625,35.090)    0.700     26    
+CTS_ccl_a_buf_00013/A
+-     CLKBUFX4   rise   0.002   0.040   0.031  -      (122.430,77.620)   44.725   -       
+CTS_ccl_a_buf_00013/Y
+-     CLKBUFX4   rise   0.044   0.084   0.038  0.019  (122.160,77.240)    0.650     32    
+u_uart/tx_data_reg_7_/CK
+-     SDFFRHQX1  rise   0.000   0.084   0.038  -      (121.700,79.325)    2.545   -       
+------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_FAST:hold.late, max clock_path:
+===========================================================
+
+PathID    : 8
+Path type : skew group clk/CM_FUNC (path 1 of 1)
+Start     : clk
+End       : u_cpu/cpu_state_reg_2_/CK
+Delay     : 0.094
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.042  (0.000,0.095)      -            4    
+CTS_ccl_a_buf_00118/A
+-     CLKBUFX16  rise   0.003   0.003   0.006  -      (87.300,175.085)   262.290   -       
+CTS_ccl_a_buf_00118/Y
+-     CLKBUFX16  rise   0.038   0.041   0.035  0.062  (86.825,175.310)     0.700     31    
+u_cpu/CTS_ccl_a_buf_00082/A
+-     CLKBUFX4   rise   0.003   0.044   0.036  -      (155.630,284.520)  178.015   -       
+u_cpu/CTS_ccl_a_buf_00082/Y
+-     CLKBUFX4   rise   0.049   0.093   0.045  0.023  (155.360,284.900)    0.650     32    
+u_cpu/cpu_state_reg_2_/CK
+-     DFFHQX1    rise   0.001   0.094   0.045  -      (130.675,307.010)   46.795   -       
+-------------------------------------------------------------------------------------------------
+
+
+<CMD> verify_connectivity -net {VDD VSS} -type special
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Tue Dec 15 14:23:21 2026
+
+Design Name: top
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (316.0000, 317.6800)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+*** Checking Net VDD
+*** Checking Net VSS
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Tue Dec 15 14:23:22 2026
+Time Elapsed: 0:00:01.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.3  MEM: 0.000M)
+
+<CMD> verify_power_via
+
+******** Start: VERIFY POWER VIA ********
+Start Time: Tue Dec 15 14:23:22 2026
+
+Check all 2 Power/Ground nets
+*** Checking Net VDD
+*** Checking Net VSS
+Actually Checked 2 Power/Ground nets with physical connectivity
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Tue Dec 15 14:23:22 2026
+******** End: VERIFY POWER VIA ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.2  MEM: 0.004M)
+
+<CMD> checkDesign -powerGround
+Design check done.
+Report saved in file checkDesign/top.main.htm.ascii
+*** Message Summary: 0 warning(s), 0 error(s)
+
+<CMD> verify_drc
+#-check_same_via_cell true               # bool, default=false, user setting
+ *** Starting Verify DRC (MEM: 2221.8) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+**WARN: (IMPVFG-1103):	VERIFY DRC did not complete: Number of violations exceeds the Error Limit [1000]
+
+  Verification Complete : 1000 Viols.
+
+**WARN: (IMPTCM-70):	Option "-droute_vio_display_type_num" for command getNanoRouteMode is obsolete and has been replaced by "-drouteVioDisplayTypeNum". The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, update your script to use "-drouteVioDisplayTypeNum".
+ Violation Summary By Layer and Type:
+
+	            Mar    Short   MetSpc   MinCut   EOLSpc   AdjCut   CShort   Others   Totals
+	Metal1        5        0       92        0       42        0        0        2      141
+	Metal2      426        7        1        0        0        0        0        0      434
+	Via2          0        0        0        0        0        4        1        0        5
+	Metal3       65       58       12        2        0        0        0        2      139
+	Via3          0        0        0        0        0        0        1        1        2
+	Metal4       36      152        9       39        0        0        0        0      236
+	Via4          0        0        0        0        0       10        4        3       17
+	Metal5        3       17        4        2        0        0        0        0       26
+	Totals      535      234      118       43       42       14        6        8     1000
+
+ *** End Verify DRC (CPU: 0:00:00.6  ELAPSED TIME: 1.00  MEM: 289.1M) ***
+
+<CMD> verify_drc -check_only special
+#-check_only special                     # enums={all regular special selected_net selected cell default}, default=regular+special, user setting
+#-check_same_via_cell true               # bool, default=false, user setting
+ *** Starting Verify DRC (MEM: 2506.9) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+
+  Verification Complete : 984 Viols.
+
+**WARN: (IMPTCM-70):	Option "-droute_vio_display_type_num" for command getNanoRouteMode is obsolete and has been replaced by "-drouteVioDisplayTypeNum". The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, update your script to use "-drouteVioDisplayTypeNum".
+ Violation Summary By Layer and Type:
+
+	          Short   MetSpc   MinCut   AdjCut   CutSpc   CShort   Totals
+	Metal1        4        0        0        0        0        0        4
+	Metal2      493       99        0        0        0        0      592
+	Via2          0        0        0       19       20        0       39
+	Metal3       14        6        0        0        0        0       20
+	Metal4       41       11        0        0        0        0       52
+	Via4          0        0        0        8        0        4       12
+	Metal5      118       28      119        0        0        0      265
+	Totals      670      144      119       27       20        4      984
+
+ *** End Verify DRC (CPU: 0:00:08.7  ELAPSED TIME: 8.00  MEM: 35.0M) ***
+
+<CMD> verifyTieCell
+
+******** Start: VERIFY TIE CELL ********
+Start Time: Tue Dec 15 14:24:08 2026
+
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Tue Dec 15 14:24:08 2026
+******** End: VERIFY TIE CELL ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.004M)
+
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+<CMD> timeDesign -postCTS -pathReports -slackReports -numPaths 1000 -prefix fnpj_postCTS -outDir ./rpt/pnr/04_CTS_opt/04_CTS_opt_Opt_setup
+*** timeDesign #9 [begin] : totSession cpu/real = 0:10:43.7/1:51:42.4 (0.1), mem = 2541.9M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=2286.9M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Setup views included:
+ VIEW_SETUP 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):| 12.699  | 12.699  | 12.955  | 17.038  |   N/A   | 14.014  | 18.643  | 16.800  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      0 (0)       |     0      |      0 (0)       |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 71.831%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./rpt/pnr/04_CTS_opt/04_CTS_opt_Opt_setup
+Total CPU time: 3.2 sec
+Total Real time: 3.0 sec
+Total Memory Usage: 2304.140625 Mbytes
+*** timeDesign #9 [finish] : cpu/real = 0:00:03.2/0:00:03.2 (1.0), totSession cpu/real = 0:10:46.9/1:51:45.6 (0.1), mem = 2304.1M
+<CMD> timeDesign -postCTS -hold -pathReports -slackReports -numPaths 1000 -prefix fnpj_postCTS -outDir ./rpt/pnr/04_CTS_opt/04_CTS_opt_Opt_hold
+*** timeDesign #10 [begin] : totSession cpu/real = 0:10:47.2/1:51:49.0 (0.1), mem = 2304.1M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=2268.4M)
+OPTC: user 20.0
+Starting delay calculation for Hold views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2283.96)
+*** Calculating scaling factor for LIB_FAST libraries using the default operating condition of each library.
+Total number of fetched objects 19342
+End delay calculation. (MEM=2328.38 CPU=0:00:03.0 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2328.38 CPU=0:00:03.8 REAL=0:00:04.0)
+*** Done Building Timing Graph (cpu=0:00:05.4 real=0:00:05.0 totSessionCpu=0:10:53 mem=2336.4M)
+
+------------------------------------------------------------------
+          timeDesign Summary
+------------------------------------------------------------------
+
+Hold views included:
+ VIEW_HOLD 
+
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|     Hold mode      |   all   | reg2reg | in2reg  | reg2out | in2out  | default | mem2reg | reg2mem |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+|           WNS (ns):|  0.000  |  0.000  |  0.270  |  0.033  |   N/A   |  0.181  |  1.161  |  0.002  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |  0.000  |   N/A   |  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |    0    |   N/A   |    0    |    0    |    0    |
+|          All Paths:|  9551   |  7319   |  3822   |   16    |   N/A   |   43    |   32    |   44    |
++--------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Density: 71.831%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+Reported timing to dir ./rpt/pnr/04_CTS_opt/04_CTS_opt_Opt_hold
+Total CPU time: 7.84 sec
+Total Real time: 8.0 sec
+Total Memory Usage: 2257.707031 Mbytes
+*** timeDesign #10 [finish] : cpu/real = 0:00:07.9/0:00:07.8 (1.0), totSession cpu/real = 0:10:55.0/1:51:56.8 (0.1), mem = 2257.7M
+<CMD> checkFPlan -reportUtil > rpt/pnr/04_CTS_opt/check_util.rpt
+Checking routing tracks.....
+Checking other grids.....
+Checking FINFET Grid is on Manufacture Grid.....
+Checking core/die box is on Grid.....
+Checking snap rule ......
+Checking Row is on grid......
+Checking AreaIO row.....
+Checking row out of die ...
+Checking routing blockage.....
+Checking components.....
+**WARN: (IMPFP-10013):	Halo should be created around block u_sram/u_macro and snapping rules are not checked since it's height is not multiple of default tech site's height.
+Checking IO Pads out of die...
+Checking constraints (guide/region/fence).....
+
+Checking Preroutes.....
+No. of regular pre-routes not on tracks : 0 
+
+Reporting Utilizations.....
+
+Core utilization  = 75.554411
+Effective Utilizations
+Average module density = 0.718.
+Density for the design = 0.718.
+       = stdcell_area 159480 sites (54542 um^2) / alloc_area 222020 sites (75931 um^2).
+Pin Density = 0.2734.
+            = total # of pins 70407 / total area 257520.
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPFP-10013          1  Halo should be created around block %s a...
+*** Message Summary: 1 warning(s), 0 error(s)
+
+<CMD> checkDesign -all > rpt/pnr/04_CTS_opt/check_design.rpt
+**WARN: (IMPREPO-205):	There are 2 Cells with missing PG PIN.
+**WARN: (IMPREPO-207):	There are 1 Cells dimensions not multiple integer of site.
+Begin checking placement ... (start mem=2257.7M, init mem=2257.7M)
+*info: Recommended don't use cell = 0           
+*info: Placed = 18305          (Fixed = 120)
+*info: Unplaced = 0           
+Placement Density:71.83%(54542/75931)
+Placement Density (including fixed std cells):71.83%(54542/75931)
+Finished checkPlace (total: cpu=0:00:00.6, real=0:00:01.0; vio checks: cpu=0:00:00.5, real=0:00:00.0; mem=2257.7M)
+Design: top
+
+------ Design Summary:
+Total Standard Cell Number   (cells) : 18304
+Total Block Cell Number      (cells) : 1
+Total I/O Pad Cell Number    (cells) : 0
+Total Standard Cell Area     ( um^2) : 54542.16
+Total Block Cell Area        ( um^2) : 8000.00
+Total I/O Pad Cell Area      ( um^2) : 0.00
+
+------ Design Statistics:
+
+Number of Instances            : 18305
+Number of Non-uniquified Insts : 18291
+Number of Nets                 : 21139
+Average number of Pins per Net : 3.33
+Maximum number of Pins in Net  : 33
+
+------ I/O Port summary
+
+Number of Primary I/O Ports    : 28
+Number of Input Ports          : 11
+Number of Output Ports         : 17
+Number of Bidirectional Ports  : 0
+Number of Power/Ground Ports   : 0
+Number of Floating Ports                     *: 0
+Number of Ports Connected to Multiple Pads   *: 0
+Number of Ports Connected to Core Instances   : 28
+**WARN: (IMPREPO-202):	There are 28 Ports connected to core instances.
+
+------ Design Rule Checking:
+
+Number of Output Pins connect to Power/Ground *: 0
+Number of Insts with Input Pins tied together ?: 0
+Number of TieHi/Lo term nets not connected to instance's PG terms ?: 0
+Number of Input/InOut Floating Pins            : 0
+Number of Output Floating Pins                 : 0
+Number of Output Term Marked TieHi/Lo         *: 0
+
+Number of nets with tri-state drivers          : 0
+Number of nets with parallel drivers           : 0
+Number of nets with multiple drivers           : 0
+Number of nets with no driver (No FanIn)       : 0
+Number of Output Floating nets (No FanOut)     : 1795
+Number of High Fanout nets (>50)               : 0
+**WARN: (IMPREPO-213):	There are 28 I/O Pins connected to Non-IO Insts.
+Checking for any assigns in the netlist...
+  No assigns found.
+Checking routing tracks.....
+Checking other grids.....
+Checking routing blockage.....
+Checking components.....
+Checking constraints (guide/region/fence).....
+Checking groups.....
+Checking Ptn Core Box.....
+
+Checking Preroutes.....
+No. of regular pre-routes not on tracks : 0 
+ Design check done.
+Report saved in file checkDesign/top.main.htm.ascii
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPREPO-202          1  There are %d Ports connected to core ins...
+WARNING   IMPREPO-205          1  There are %d Cells with missing PG PIN.  
+WARNING   IMPREPO-207          1  There are %d Cells dimensions not multip...
+WARNING   IMPREPO-213          1  There are %d I/O Pins connected to Non-I...
+*** Message Summary: 4 warning(s), 0 error(s)
+
+<CMD> checkPlace > rpt/pnr/04_CTS_opt/checkPlace.rpt
+Begin checking placement ... (start mem=2257.7M, init mem=2257.7M)
+*info: Placed = 18305          (Fixed = 120)
+*info: Unplaced = 0           
+Placement Density:71.83%(54542/75931)
+Placement Density (including fixed std cells):71.83%(54542/75931)
+Finished checkPlace (total: cpu=0:00:00.6, real=0:00:01.0; vio checks: cpu=0:00:00.5, real=0:00:01.0; mem=2257.7M)
+<CMD> reportCongestion -overflow -includeBlockage -hotSpot > rpt/pnr/04_CTS_opt/reportCongestion.rpt
+Usage: (24.5%H 18.5%V) = (2.181e+05um 2.462e+05um) = (127572 144002)
+Overflow: 0 = 0 (0.00% H) + 0 (0.00% V)
+
+Congestion distribution:
+
+Remain	cntH		cntV
+--------------------------------------
+--------------------------------------
+  0:	6	 0.02%	1	 0.00%
+  1:	84	 0.25%	28	 0.08%
+  2:	192	 0.57%	25	 0.07%
+  3:	313	 0.92%	48	 0.14%
+  4:	528	 1.55%	38	 0.11%
+  5:	32856	96.70%	33900	99.59%
+[hotspot] +------------+---------------+---------------+
+[hotspot] |            |   max hotspot | total hotspot |
+[hotspot] +------------+---------------+---------------+
+[hotspot] | normalized |          0.00 |          0.00 |
+[hotspot] +------------+---------------+---------------+
+Local HotSpot Analysis (blockage included): normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+<CMD> saveDesign work_pnr/DBS/04_CTS_opt.invs
+#% Begin save design ... (date=12/15 15:58:19, mem=1567.5M)
+% Begin Save ccopt configuration ... (date=12/15 15:58:19, mem=1567.5M)
+% End Save ccopt configuration ... (date=12/15 15:58:19, total cpu=0:00:00.2, real=0:00:00.0, peak res=1568.1M, current mem=1568.1M)
+% Begin Save netlist data ... (date=12/15 15:58:19, mem=1568.1M)
+Writing Binary DB to work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/15 15:58:19, total cpu=0:00:00.1, real=0:00:00.0, peak res=1568.1M, current mem=1568.1M)
+Saving symbol-table file ...
+Saving congestion map file work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/15 15:58:20, mem=1568.2M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/15 15:58:20, total cpu=0:00:00.0, real=0:00:00.0, peak res=1568.2M, current mem=1568.2M)
+Saving preference file work_pnr/DBS/04_CTS_opt.invs.dat.tmp/gui.pref.tcl ...
+Saving mode setting ...
+Saving global file ...
+% Begin Save floorplan data ... (date=12/15 15:58:20, mem=1568.5M)
+Saving floorplan file ...
+Convert 0 swires and 0 svias from compressed groups
+% End Save floorplan data ... (date=12/15 15:58:21, total cpu=0:00:00.1, real=0:00:01.0, peak res=1568.5M, current mem=1568.5M)
+Saving PG file work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on Tue Dec 15 15:58:21 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2274.2M) ***
+Saving Drc markers ...
+... 984 markers are saved ...
+... 984 geometry drc markers are saved ...
+... 0 antenna drc markers are saved ...
+% Begin Save placement data ... (date=12/15 15:58:21, mem=1568.5M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/15 15:58:21, total cpu=0:00:00.0, real=0:00:00.0, peak res=1568.5M, current mem=1568.5M)
+% Begin Save routing data ... (date=12/15 15:58:21, mem=1568.5M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.1 real=0:00:01.0 mem=2274.2M) ***
+% End Save routing data ... (date=12/15 15:58:22, total cpu=0:00:00.2, real=0:00:01.0, peak res=1568.7M, current mem=1568.7M)
+Saving property file work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2277.2M) ***
+#Saving pin access data to file work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.apa ...
+Saving rc congestion map work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.congmap.gz ...
+Saving preRoute extracted patterns in file 'work_pnr/DBS/04_CTS_opt.invs.dat.tmp/top.techData.gz' ...
+Saving preRoute extraction data in directory 'work_pnr/DBS/04_CTS_opt.invs.dat.tmp/extraction/' ...
+% Begin Save power constraints data ... (date=12/15 15:58:22, mem=1570.2M)
+% End Save power constraints data ... (date=12/15 15:58:22, total cpu=0:00:00.0, real=0:00:00.0, peak res=1570.2M, current mem=1570.2M)
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+RC_SLOW RC_FAST
+Generated self-contained design 04_CTS_opt.invs.dat.tmp
+#% End save design ... (date=12/15 15:58:23, total cpu=0:00:01.7, real=0:00:04.0, peak res=1570.2M, current mem=1568.5M)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+
+*** Memory Usage v#1 (Current mem = 2276.258M, initial mem = 486.109M) ***
+*** Message Summary: 25 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:11:03, real=1:53:12, mem=2276.3M) ---

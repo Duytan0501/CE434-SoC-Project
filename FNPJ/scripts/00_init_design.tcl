@@ -1,143 +1,221 @@
 ##############################
 # Setup
 ##############################
-set STAGE 00_init_design
-#
-setMultiCpuUsage -localCpu 2
-# limitations under the License.
-setPreference ConstraintUserXGrid 0.1
-setPreference ConstraintUserXOffset 0.1
-setPreference ConstraintUserYGrid 0.1
-setPreference ConstraintUserYOffset 0.1
-setPreference SnapAllCorners 1
 
+set ROOT /home/s23521402/FNPJ
+set STAGE 00_init_design
+set DBS_DIR "$ROOT/work_pnr/DBS"
+set RPT_DIR "$ROOT/rpt/pnr/$STAGE"
+
+cd $ROOT
+
+setMultiCpuUsage -localCpu 2
 
 ##############################
-source /ictc/student_data/ngoctam_2701/Desktop/fn_prj_here/input_data/lef/all_lef_file.tcl
+# Initialize Design
+##############################
 
-set init_verilog /ictc/student_data/ngoctam_2701/Desktop/fn_prj_here/input_data/netlist/croc_chip_yosys.v
+source "$ROOT/input_data/lef/all_lef_file.tcl"
+
+set init_verilog "$ROOT/output/synthesis/soc_netlist.v"
 set init_design_uniquify 1
 set init_design_settop 1
-set init_top_cell croc_chip
+set init_top_cell top
 set init_lef_file $init_lef_files
-set init_mmmc_file /ictc/student_data/share/pd/data/user_setting/backup/croc_mmmc.view
+set init_mmmc_file "$ROOT/data/scripts/mmmc.view"
 set init_pwr_net {VDD}
 set init_gnd_net {VSS}
 
 init_design
+setDesignMode -process 45
 
+puts "Done init design."
+puts "REQUEST: Target utilization is 58%!"
 
-puts "Done init design. Please check log file if any errors during init design"
+saveDesign "$DBS_DIR/${STAGE}_init.invs"
 
-puts "REQUEST: Target utilization is 58%! Please adjust core area to achieve this utilization and continue!"
+##############################
+# Check Library
+##############################
 
-#return
+check_library -all_lib_cell -place \
+    > "$RPT_DIR/check_library.rpt"
 
+##############################
+# Update Name
+##############################
 
-# save design
-saveDesign SAVED/${STAGE}_init.invs
-#
-#
-# check library usage
-check_library -all_lib_cell -place > rpt/${STAGE}/check_library.rpt
+source "$ROOT/data/scripts/common/update_names_format.tcl"
+puts "Ports after updating names:"
+puts [dbGet top.terms.name]
 
+check_timing -verbose \
+    > "$RPT_DIR/check_timing_after_rename.rpt"
 
-#update name
-source data/scripts/common/update_names_format.tcl
+##############################
+# Change Die/Core Size
+##############################
 
+floorPlan -site CoreSite \
+    -s 296 297.54 10 10 10 10
 
-#######################
-#change die/core size
-#######################
-floorPlan -site CoreSite -b 0 0 1640.16 1640.10 180 180 1460.16 1460.10 276.00 278.46 1364.16 1361.64
-
-
-####################
-# Create row
-####################
+##############################
+# Create Row
+##############################
 
 deleteRow -all
 initCoreRow
+
+##############################
+# Create Track
+##############################
+
+add_tracks -honor_pitch
+
+##############################
+# Report Utilization
+##############################
+
+checkFPlan -reportUtil \
+    > "$RPT_DIR/check_util_before_macro.rpt"
+
+##############################
+# Place Hard Macro
+##############################
+
+set macro_ptr [dbGet top.insts.cell.name sram_2k_macro -p2]
+
+if {$macro_ptr eq "0x0" || [llength $macro_ptr] != 1} {
+    error "Expected exactly one SRAM macro"
+}
+
+set macro_name [dbGet $macro_ptr.name]
+
+dbSet $macro_ptr.pHaloTop 10
+dbSet $macro_ptr.pHaloBot 10
+dbSet $macro_ptr.pHaloLeft 10
+dbSet $macro_ptr.pHaloRight 10
+
+placeInstance $macro_name -fixed {30 30}
+
 cutRow
 
+##############################
+# IO Pin Placement
+##############################
 
-####################
-# Create track
-####################
-add_tracks -offsets {Metal1 vert 0 Metal2 horiz 0 Metal3 vert 0 Metal4 horiz 0 Metal5 vert 0 TopMetal1 horiz 0 TopMetal2 vert 0}
+set input_pins {clk reset uart_rx}
+set output_pins {uart_tx}
 
+foreach pin [dbGet top.terms.name] {
+    if {[string match "gpio_in*" $pin]} {
+        lappend input_pins $pin
+    }
 
-#####################
-# Report utilization
-#####################
-checkFPlan -reportUtil > rpt/${STAGE}/check_library.rpt
+    if {[string match "gpio_out*" $pin] ||
+        [string match "gpio_oe*" $pin]} {
+        lappend output_pins $pin
+    }
+}
 
+if {[llength $input_pins] != 11 ||
+    [llength $output_pins] != 17} {
+    error "Unexpected IO pin count"
+}
 
-####################
-# Place Hardmacro
-####################
-dbset [dbget top.insts.cell.baseClass block -p2 ].pHaloTop 10
-dbset [dbget top.insts.cell.baseClass block -p2 ].pHaloBot 10
-dbset [dbget top.insts.cell.baseClass block -p2 ].pHaloLeft 10
-dbset [dbget top.insts.cell.baseClass block -p2 ].pHaloRight 10
+editPin -pin $input_pins \
+    -side Left \
+    -layer Metal3 \
+    -spreadType SIDE \
+    -fixOverlap 1
 
-placeInstance {i_croc_soc/i_croc/gen_sram_bank_1__i_sram/gen_512x32x8x1_i_cut} -fixed {524.68 430.0}
-placeInstance {i_croc_soc/i_croc/gen_sram_bank_0__i_sram/gen_512x32x8x1_i_cut} -fixed {524.68 558.78}
+editPin -pin $output_pins \
+    -side Right \
+    -layer Metal3 \
+    -spreadType SIDE \
+    -fixOverlap 1
 
+##############################
+# Check Design
+##############################
 
-####################
-# Check design
-####################
-checkDesign -all > rpt/${STAGE}/check_design.rpt
+checkFPlan -reportUtil \
+    > "$RPT_DIR/check_util.rpt"
 
-####################
+checkDesign -all \
+    > "$RPT_DIR/check_design.rpt"
+
+##############################
 # Global Connect
-####################
+##############################
+
 clearGlobalNets
-globalNetConnect VDD -type pgpin -pin VDD -inst * -override
-globalNetConnect VSS -type pgpin -pin VSS -inst * -override
 
+globalNetConnect VDD \
+    -type pgpin -pin VDD -inst * -override
 
-# Boundary rings
-#addRing -skip_via_on_wire_shape Noshape -skip_via_on_pin Standardcell -stacked_via_top_layer met5 -type core_rings -jog_distance 1.7 -threshold 1.7 -nets {vssd1 vccd1} -follow io -stacked_via_bottom_layer li1 -layer {bottom met5 top met5 right met4 left met4} -width 4 -spacing 2 -offset 5
+globalNetConnect VSS \
+    -type pgpin -pin VSS -inst * -override
 
+saveDesign "$DBS_DIR/${STAGE}_floorplan.invs"
 
-####################
-# Add endcap
-####################
-setEndCapMode -prefix ENDCAP -leftEdge sky130_fd_sc_hd__endcap -rightEdge sky130_fd_sc_hd__endcap
-addEndCap
+##############################
+# Add Endcap
+##############################
 
-# verify end cap
-verifyEndCap
+# Skipped: No dedicated endcap cell confirmed.
 
+##############################
+# Add PG
+##############################
 
-#######################
-### Add PG
-#######################
-source -e -v ./data/scripts/PG/create_pg.tcl
+source "$ROOT/data/scripts/PG/create_pg.tcl"
 
-#verify power via
-verifyPowerVia
+##############################
+# Verify Power
+##############################
 
+verify_power_via \
+    > "$RPT_DIR/verify_power_via.rpt"
 
-# check open
-verify_connectivity -net {VDD VSS}
+verify_connectivity -net {VDD VSS} -type special \
+    > "$RPT_DIR/verify_pg_connectivity.rpt"
 
+verify_drc \
+    > "$RPT_DIR/verify_drc.rpt"
 
-saveDesign SAVED/${STAGE}_PG.invs
+checkDesign -powerGround \
+    > "$RPT_DIR/check_power_ground.rpt"
 
+saveDesign "$DBS_DIR/${STAGE}_PG.invs"
 
-#######################
+##############################
 # Add Well Tap
-#######################
-addWellTap -cell sky130_fd_sc_hd__tapvpwrvgnd_1 -cellInterval 40 -inRowOffset 25 -prefix WELLTAP
+##############################
 
+# Skipped: No dedicated well tap cell confirmed.
 
-saveDesign SAVED/${STAGE}.invs
+##############################
+# Save Design
+##############################
 
-source ./data/scripts/utility/report_timing_format.tcl
+saveDesign "$DBS_DIR/${STAGE}.invs"
 
-# report timing
-timeDesign -prePlace -pathReports -slackReports -numPaths 1000 \
-    -prefix ${STAGE}_prePlace -outDir ./rpt/${STAGE}_prePlace
+##############################
+# Timing Report Format
+##############################
+
+source "$ROOT/data/scripts/utility/report_timing_format.tcl"
+
+##############################
+# Pre-Place Timing
+##############################
+
+timeDesign -prePlace \
+    -pathReports \
+    -slackReports \
+    -numPaths 1000 \
+    -prefix ${STAGE}_prePlace \
+    -outDir $RPT_DIR
+
+puts "Stage 00 completed."

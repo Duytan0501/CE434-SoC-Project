@@ -1,0 +1,36 @@
+xrun(64): 24.03-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.03-s013: Started on Dec 19, 2026 at 01:19:53 +07
+xrun
+	-64bit
+	-timescale 1ns/1ps
+	-maxdelays
+	-negdelay
+	-nontcglitch
+	+define+SDF_FILE="output/pnr/07_signoff/top_slow.sdf"
+	/home/eda/library/cadence/gsclib045_svt_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+	/home/s23521402/PDK_GPDK45/lib/sram_2k_macro.v
+	input_data/rtl/uart_rx.v
+	output/pnr/07_signoff/top_postlayout_sim.v
+	input_data/tb/soc_top_postlayout_tb.v
+	-l log/post_layout_sdf_sim_clean.log
+Loading snapshot worklib.ACHCONX2:v .................... Done
+xcelium> source /home/eda/cadence/XCELIUM2403/tools/xcelium/files/xmsimrc
+xcelium> run
+[TB] Annotating SDF: output/pnr/07_signoff/top_slow.sdf
+[TB] Reset released, running Post-Layout SDF SoC firmware...
+
+RAM:OK
+TMR:OK
+GPIO:OK(3c)
+SHA:PPPPPP
+ALL PASS
+
+[TB] Hardware Pin Check:
+  GPIO Step1 (OE=f0, OUT=5a) observed : YES
+  GPIO Step2 (OE=ff, OUT=a5) observed : YES
+  Final pins: gpio_out=0xaa, gpio_oe=0xff
+[TB] FINAL VERDICT: ALL PASS (time=4445870000)
+Simulation complete via $finish(1) at time 4445870 NS + 0
+./input_data/tb/soc_top_postlayout_tb.v:87                 $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.03-s013: Exiting on Dec 19, 2026 at 01:20:14 +07  (total: 00:00:21)

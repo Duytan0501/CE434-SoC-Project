@@ -1,0 +1,582 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.19-s058_1, built Thu Apr 4 09:59:17 PDT 2024
+Options:	-execute setMultiCpuUsage -localCpu 1 -log ../log/pnr/08_extract_rc.log 
+Date:		Thu Dec 17 10:49:58 2026
+Host:		asiclab (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (2cores*70cpus*Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz 36608KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[10:49:58.445913] Configured Lic search path (21.01-s002): 5280@192.168.32.10
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (322 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> getVersion
+<CMD> getVersion
+[INFO] Loading PVS 23.11 fill procedures
+Executing cmd 'setMultiCpuUsage -localCpu 1' ...
+<CMD> setMultiCpuUsage -localCpu 1
+<CMD> is_common_ui_mode
+<CMD> restoreDesign /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat top
+#% Begin load design ... (date=12/17 10:50:29, mem=742.9M)
+Set Default Input Pin Transition as 0.1 ps.
+Loading design 'top' saved by 'Innovus' '21.19-s058_1' on 'Thu Dec 17 10:34:41 2026'.
+% Begin Load MMMC data ... (date=12/17 10:50:29, mem=744.8M)
+% End Load MMMC data ... (date=12/17 10:50:29, total cpu=0:00:00.0, real=0:00:00.0, peak res=745.9M, current mem=745.9M)
+RC_SLOW RC_FAST
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/lef/gsclib045_tech.lef ...
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/lef/gsclib045_macro.lef ...
+Set DBUPerIGU to M2 pitch 400.
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/lef/sram_2k_macro.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/viewDefinition.tcl
+Reading LIB_SLOW timing library '/home/s23521402/FNPJ/input_data/lib/slow_vdd1v0_basiccells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/slow_vdd1v0_basiccells.lib)
+Read 480 cells in library 'slow_vdd1v0' 
+Reading LIB_SLOW timing library '/home/s23521402/FNPJ/input_data/lib/sram_2k_macro.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_2k_macro'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/sram_2k_macro.lib)
+Read 1 cells in library 'sram_2k_macro_lib' 
+Reading LIB_FAST timing library '/home/s23521402/FNPJ/input_data/lib/fast_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/fast_vdd1v0_basicCells.lib)
+Read 480 cells in library 'fast_vdd1v0' 
+*** End library_loading (cpu=0.02min, real=0.02min, mem=24.9M, fe_cpu=0.40min, fe_real=0.55min, fe_mem=1151.2M) ***
+% Begin Load netlist data ... (date=12/17 10:50:31, mem=766.9M)
+*** Begin netlist parsing (mem=1151.2M) ***
+Created 481 new cells from 3 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.v.bin'
+
+*** Memory Usage v#1 (Current mem = 1160.164M, initial mem = 478.109M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=1160.2M) ***
+% End Load netlist data ... (date=12/17 10:50:31, total cpu=0:00:00.1, real=0:00:00.0, peak res=781.2M, current mem=781.2M)
+Set top cell to top.
+Hooked 961 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell top ...
+*** Netlist is unique.
+** info: there are 1068 modules.
+** info: there are 18338 stdCell insts.
+** info: there are 1 macros.
+
+*** Memory Usage v#1 (Current mem = 1222.590M, initial mem = 478.109M) ***
+*info: set bottom ioPad orient R0
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Loading preference file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/gui.pref.tcl ...
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 45nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+Slack adjustment of -0 applied on <default> path group
+**WARN: (IMPOPT-3602):	The specified path group name reg2reg is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for reg2reg path_group
+Slack adjustment of -0 applied on reg2reg path_group
+**WARN: (IMPOPT-3602):	The specified path group name reg2out is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <low> specified for reg2out path_group
+Slack adjustment of -0 applied on reg2out path_group
+**WARN: (IMPOPT-3602):	The specified path group name reg2mem is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for reg2mem path_group
+Slack adjustment of -0 applied on reg2mem path_group
+**WARN: (IMPOPT-3602):	The specified path group name mem2reg is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <high> specified for mem2reg path_group
+Slack adjustment of -0 applied on mem2reg path_group
+**WARN: (IMPOPT-3602):	The specified path group name in2reg is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <low> specified for in2reg path_group
+Slack adjustment of -0 applied on in2reg path_group
+**WARN: (IMPOPT-3602):	The specified path group name in2out is not defined.
+Type 'man IMPOPT-3602' for more detail.
+Effort level <low> specified for in2out path_group
+Slack adjustment of -0 applied on in2out path_group
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+AAE_INFO: switching -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+Change floorplan default-technical-site to 'CoreSite'.
+*Info: initialize multi-corner CTS.
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+Reading floorplan file - /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.fp.gz (mem = 1484.1M).
+% Begin Load floorplan data ... (date=12/17 10:50:32, mem=1090.4M)
+*info: reset 21173 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 632000 635360)
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+ ... processed partition successfully.
+Reading binary special route file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.fp.spr.gz (Created by Innovus v21.19-s058_1 on Thu Dec 17 10:34:39 2026, version: 1)
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1091.5M, current mem=1091.5M)
+There are 120 nets with weight being set
+There are 120 nets with bottomPreferredRoutingLayer being set
+There are 120 nets with avoidDetour being set
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+% End Load floorplan data ... (date=12/17 10:50:32, total cpu=0:00:00.1, real=0:00:01.0, peak res=1092.5M, current mem=1092.5M)
+Reading congestion map file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.route.congmap.gz ...
+% Begin Load SymbolTable ... (date=12/17 10:50:33, mem=1093.0M)
+Suppress "**WARN ..." messages.
+Un-suppress "**WARN ..." messages.
+% End Load SymbolTable ... (date=12/17 10:50:38, total cpu=0:00:00.1, real=0:00:05.0, peak res=1097.3M, current mem=1097.3M)
+Loading place ...
+% Begin Load placement data ... (date=12/17 10:50:38, mem=1097.3M)
+Reading placement file - /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v21.19-s058_1 on Thu Dec 17 10:34:39 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** Checked 2 GNC rules.
+*** applyConnectGlobalNets disabled.
+*** Completed restorePlace (cpu=0:00:00.1 real=0:00:00.0 mem=1496.3M) ***
+Total net length = 3.193e+05 (1.621e+05 1.572e+05) (ext = 4.698e+03)
+% End Load placement data ... (date=12/17 10:50:38, total cpu=0:00:00.1, real=0:00:00.0, peak res=1106.0M, current mem=1104.3M)
+Reading PG file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on       Thu Dec 17 10:34:39 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1493.3M) ***
+% Begin Load routing data ... (date=12/17 10:50:38, mem=1105.0M)
+Reading routing file - /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.route.gz.
+Reading Innovus routing data (Created by Innovus v21.19-s058_1 on Thu Dec 17 10:34:39 2026 Format: 20.1) ...
+*** Total 19378 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.2 real=0:00:01.0 mem=1523.3M) ***
+% End Load routing data ... (date=12/17 10:50:39, total cpu=0:00:00.2, real=0:00:01.0, peak res=1136.0M, current mem=1135.0M)
+TAT_INFO: restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+Reading property file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1527.3M) ***
+Reading dirtyarea snapshot file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.db.da.gz (Create by Innovus v21.19-s058_1 on Thu Dec 17 10:34:40 2026, version: 6).
+Set Default Input Pin Transition as 0.1 ps.
+Loading preRoute extraction data from directory '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/extraction/' ...
+Extraction setup Started 
+Initializing multi-corner RC extraction with 2 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Loading preRoute extracted patterns from file '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.techData.gz' ...
+Completed (cpu: 0:00:00.9 real: 0:00:01.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: VIEW_SETUP
+    RC-Corner Name        : RC_SLOW
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/RC_SLOW/gpdk045_cerebrus.tch'
+ 
+ Analysis View: VIEW_HOLD
+    RC-Corner Name        : RC_FAST
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 0 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/RC_SLOW/gpdk045_cerebrus.tch'
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+Start generating vias ..
+#Skip building auto via since it is not turned on.
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Via generation completed.
+% Begin Load power constraints ... (date=12/17 10:50:41, mem=1190.2M)
+'set_default_switching_activity' finished successfully.
+% End Load power constraints ... (date=12/17 10:50:41, total cpu=0:00:00.1, real=0:00:00.0, peak res=1196.7M, current mem=1196.7M)
+DC_FAST DC_SLOW
+% Begin load AAE data ... (date=12/17 10:50:42, mem=1245.9M)
+AAE DB initialization (MEM=1673 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/17 10:50:42, total cpu=0:00:00.7, real=0:00:00.0, peak res=1255.2M, current mem=1255.2M)
+Restoring CCOpt config...
+  Extracting original clock gating for clk...
+    clock_tree clk contains 3663 sinks and 0 clock gates.
+  Extracting original clock gating for clk done.
+  The skew group clk/CM_FUNC was created. It contains 3663 sinks and 1 sources.
+  The skew group clk/CM_FUNC was created. It contains 3663 sinks and 1 sources.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (IMPCCOPT-2332):	The property locked_originally is deprecated. It still works, but it may be removed in a future release.
+**WARN: (EMS-27):	Message (IMPCCOPT-2332) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+Restoring CCOpt config done.
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+**WARN: (IMPCTE-107):	The following globals have been obsoleted since version . They will be removed in the next release. 
+timing_enable_separate_device_slew_effect_sensitivities
+#% End load design ... (date=12/17 10:50:42, total cpu=0:00:07.4, real=0:00:14.0, peak res=1276.9M, current mem=1258.3M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+WARNING   IMPOPT-3602          6  The specified path group name %s is not ...
+WARNING   IMPCCOPT-2332      120  The property %s is deprecated. It still ...
+WARNING   IMPCTE-107           1  The following globals have been obsolete...
+WARNING   IMPTCM-77            1  Option "%s" for command %s is obsolete a...
+WARNING   TECHLIB-302          3  No function defined for cell '%s'. The c...
+*** Message Summary: 136 warning(s), 0 error(s)
+
+<CMD> setMultiCpuUsage -localCpu 2
+<CMD> all_constraint_modes -active
+CM_FUNC
+<CMD> set_interactive_constraint_modes [all_constraint_modes -active]
+<CMD> current_design
+<CMD> set_max_fanout 32 [current_design]
+<CMD> setDesignMode -reset -congEffort
+-congEffort auto
+<CMD> setDesignMode -flowEffort standard -process 45
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 45nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(-capFilterMode option of the setExtractRCMode) is 'relAndCoup' for all engines.
+	The accuracy mode for postRoute effortLevel low extraction will be set to 'high'.
+	Default value for EffortLevel(-effortLevel option of the setExtractRCMode) in postRoute extraction mode is 'medium'.
+<CMD> setDesignMode -topRoutingLayer Metal6
+<CMD> setDesignMode -bottomRoutingLayer Metal2
+<CMD> setDesignMode -congEffort high
+<CMD> setPlaceMode -place_opt_post_place_tcl /home/s23521402/FNPJ/data/scripts/common/place_opt_post_place.tcl
+<CMD> set_table_style -no_frame_fix_width
+<CMD> set_global timing_report_enable_auto_column_width true
+<CMD> set_global report_timing_format {hpin cell fanout load slew delay arrival pin_location}
+<CMD> reset_path_group -all
+Multithreaded Timing Analysis is initialized with 2 threads
+
+<CMD> group_path -name reg2reg -from $REG -to $REG
+<CMD> group_path -name reg2mem -from $REG -to $MEM_IN
+<CMD> group_path -name mem2reg -from $SRAM -to $REG
+<CMD> group_path -name reg2out -from $REG -to [all_outputs]
+<CMD> group_path -name in2reg -from [all_inputs -no_clocks] -to $REG
+<CMD> group_path -name in2out -from [all_inputs -no_clocks] -to [all_outputs]
+<CMD> setPathGroupOptions reg2reg -effortLevel high
+Effort level <high> specified for reg2reg path_group
+<CMD> setPathGroupOptions reg2mem -effortLevel high
+Effort level <high> specified for reg2mem path_group
+<CMD> setPathGroupOptions mem2reg -effortLevel high
+Effort level <high> specified for mem2reg path_group
+<CMD> setPathGroupOptions reg2out -effortLevel low
+Effort level <low> specified for reg2out path_group
+<CMD> setPathGroupOptions in2reg -effortLevel low
+Effort level <low> specified for in2reg path_group
+<CMD> setPathGroupOptions in2out -effortLevel low
+Effort level <low> specified for in2out path_group
+<CMD> reportPathGroupOptions
+ ----------------------------------------------------------------------------------------------------------------------------- 
+| Path Group | Effort | Adjustment (early/late) | Target Slack | weight | SkewingSlackCons | Active View                      |
+|------------+--------+-------------------------+--------------+--------+------------------+----------------------------------|
+| reg2reg    |  high  |          0 /        0   |          0   |    2   |                  |                                  |
+| in2reg     |   low  |          0 /        0   |          0   |    0   |                  |                                  |
+| reg2out    |   low  |          0 /        0   |          0   |    0   |                  |                                  |
+| in2out     |   low  |          0 /        0   |          0   |    0   |                  |                                  |
+| mem2reg    |  high  |          0 /        0   |          0   |    0   |                  |                                  |
+| reg2mem    |  high  |          0 /        0   |          0   |    0   |                  |                                  |
+ ----------------------------------------------------------------------------------------------------------------------------- 
+<CMD> set_interactive_constraint_modes {}
+<CMD> reset_parasitics
+<CMD> extractRC
+#create default rule from bind_ndr_rule rule=0x7f10b4142530 0x7f1078d4e568
+#num needed restored net=0
+#need_extraction net=0 (total=21173)
+#Extract in post route mode
+#Finish check_net_pin_list step Enter extract_rc_in_nr_cmd
+#Fast data preparation for tQuantus.
+#Start routing data preparation on Thu Dec 17 10:50:52 2026
+#
+# Metal1       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.13000
+# Metal2       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal3       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal4       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal5       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal6       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal7       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal8       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal9       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal10      V   Track-Pitch = 0.50000    Line-2-Via Pitch = 0.42000
+# Metal11      H   Track-Pitch = 0.47500    Line-2-Via Pitch = 0.43000
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.19000.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1419.59 (MB), peak = 1422.22 (MB)
+#Start routing data preparation on Thu Dec 17 10:50:53 2026
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.100.
+#Voltage range [0.000 - 1.100] has 21171 nets.
+#Voltage range [0.900 - 1.100] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Build and mark too close pins for the same net.
+#Bottom routing layer index=2(Metal2), bottom routing layer for shielding=2(Metal2), bottom shield layer=2(Metal2)
+#shield_bottom_stripe_layer=1(Metal1), shield_top_stripe_layer=6(Metal6)
+#pin_access_rlayer=2(Metal2)
+#shield_top_dpt_rlayer=-1 top_rlayer=6 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=2
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.19000.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:02, elapsed time = 00:00:02, memory = 1527.19 (MB), peak = 1527.70 (MB)
+#
+#Start tQuantus RC extraction...
+#Start building rc corner(s)...
+#Number of RC Corner = 2
+#Corner RC_SLOW /home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch 125.000000 (real) 
+#Corner RC_FAST /home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch 0.000000 (real) 
+#(i=11, n=11 2000)
+#METAL_1 -> Metal1 (1)
+#METAL_2 -> Metal2 (2)
+#METAL_3 -> Metal3 (3)
+#METAL_4 -> Metal4 (4)
+#METAL_5 -> Metal5 (5)
+#METAL_6 -> Metal6 (6)
+#METAL_7 -> Metal7 (7)
+#METAL_8 -> Metal8 (8)
+#METAL_9 -> Metal9 (9)
+#METAL_10 -> Metal10 (10)
+#METAL_11 -> Metal11 (11)
+#SADV-On
+# Corner(s) : 
+#RC_SLOW [125.00] 
+#RC_FAST [ 0.00]
+# Corner id: 0
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 125.000000
+# Ref. Temp   : 25.000000
+# Corner id: 1
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 0.000000
+# Ref. Temp   : 25.000000
+#SADV-Off
+#total pattern=286 [22, 792]
+#Reading previously stored rc_model file ( /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/misc/rc_model.bin ) ...
+#found CAPMODEL /home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch
+#found RESMODEL /home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch 125.000000 
+#found RESMODEL /home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch 0.000000 
+#number model r/c [2,1] [22,792] read
+#0 rcmodel(s) requires rebuild
+#Build RC corners: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1547.33 (MB), peak = 1556.61 (MB)
+#Finish check_net_pin_list step Enter extract
+#Start init net ripin tree building
+#Finish init net ripin tree building
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.02 (MB)
+#Total memory = 1547.35 (MB)
+#Peak memory = 1556.61 (MB)
+#Using multithreading with 2 threads.
+#begin processing metal fill model file
+#end processing metal fill model file
+#Length limit = 200 pitches
+#opt mode = 2
+#Finish check_net_pin_list step Fix net pin list
+#Start generate extraction boxes.
+#
+#Extract using 30 x 30 Hboxes
+#5x5 initial hboxes
+#Use area based hbox pruning.
+#0/0 hboxes pruned.
+#Complete generating extraction boxes.
+#Extract 16 hboxes with 2 threads on machine with  Xeon 2.40GHz 36608KB Cache 70CPU...
+#Process 0 special clock nets for rc extraction
+#Total 19376 nets were built. 532 nodes added to break long wires. 0 net(s) have incomplete routes.
+#Run Statistics for Extraction:
+#   Cpu time = 00:00:10, elapsed time = 00:00:05 .
+#   Increased memory =   171.21 (MB), total memory =  1719.08 (MB), peak memory =  1719.13 (MB)
+#Register nets and terms for rcdb /tmp/innovus_temp_61223_asiclab_s23521402_zHWZ06/nr61223_zTnc4e.rcdb.d
+#Finish registering nets and terms for rcdb.
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1679.25 (MB), peak = 1719.13 (MB)
+#RC Statistics: 114504 Res, 63405 Ground Cap, 27689 XCap (Edge to Edge)
+#RC V/H edge ratio: 0.39, Avg V/H Edge Length: 3997.77 (54167), Avg L-Edge Length: 8775.71 (39187)
+#Nets and terms are pre-registered for rcdb /tmp/innovus_temp_61223_asiclab_s23521402_zHWZ06/nr61223_zTnc4e.rcdb.d.
+#Start writing RC data.
+#Finish writing RC data
+#Finish writing rcdb with 133880 nodes, 114504 edges, and 57446 xcaps
+#cpu time = 00:00:01, elapsed time = 00:00:00, memory = 1674.34 (MB), peak = 1719.13 (MB)
+Restoring parasitic data from file '/tmp/innovus_temp_61223_asiclab_s23521402_zHWZ06/nr61223_zTnc4e.rcdb.d' ...
+Reading RCDB with compressed RC data.
+Reading RCDB with compressed RC data.
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 2174.699M)
+Following multi-corner parasitics specified:
+	/tmp/innovus_temp_61223_asiclab_s23521402_zHWZ06/nr61223_zTnc4e.rcdb.d (rcdb)
+Reading RCDB with compressed RC data.
+		Cell top has rcdb /tmp/innovus_temp_61223_asiclab_s23521402_zHWZ06/nr61223_zTnc4e.rcdb.d specified
+Cell top, hinst 
+Reading RCDB with compressed RC data.
+Done read_parasitics... (cpu: 0:00:00.7 real: 0:00:01.0 mem: 2174.699M)
+#
+#Restore RCDB.
+#
+#Complete tQuantus RC extraction.
+#Cpu time = 00:00:14
+#Elapsed time = 00:00:08
+#Increased memory = 148.39 (MB)
+#Total memory = 1675.58 (MB)
+#Peak memory = 1719.13 (MB)
+#
+#532 inserted nodes are removed
+#Restored 0 tie nets, 0 tie snets, 0 partial nets
+#Start Inst Signature in MT(0)
+#Start Net Signature in MT(32075924)
+#Calculate SNet Signature in MT (93849936)
+#Run time and memory report for RC extraction:
+#RC extraction running on  Xeon 2.40GHz 36608KB Cache 70CPU.
+#Run Statistics for snet signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.06/2, scale score = 0.53.
+#    Increased memory =     0.01 (MB), total memory =  1476.95 (MB), peak memory =  1719.13 (MB)
+#Run Statistics for Net Final Signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  1476.94 (MB), peak memory =  1719.13 (MB)
+#Run Statistics for Net launch:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.96/2, scale score = 0.98.
+#    Increased memory =     0.01 (MB), total memory =  1476.94 (MB), peak memory =  1719.13 (MB)
+#Run Statistics for Net init_dbsNet_slist:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  1476.77 (MB), peak memory =  1719.13 (MB)
+#Run Statistics for net signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.92/2, scale score = 0.96.
+#    Increased memory =     0.16 (MB), total memory =  1476.94 (MB), peak memory =  1719.13 (MB)
+#Run Statistics for inst signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.53/2, scale score = 0.76.
+#    Increased memory =    -2.20 (MB), total memory =  1476.77 (MB), peak memory =  1719.13 (MB)
+<CMD> rcOut -spef output/06_route_opt/top_RC_SLOW.spef -rc_corner RC_SLOW
+Reading RCDB with compressed RC data.
+RC Out has the following PVT Info:
+   RC:RC_SLOW
+Dumping Spef file.....
+Printing D_NET...
+RC Out from RCDB Completed (CPU Time= 0:00:01.2  MEM= 2028.5M)
+<CMD> rcOut -spef output/06_route_opt/top_RC_FAST.spef -rc_corner RC_FAST
+Reading RCDB with compressed RC data.
+RC Out has the following PVT Info:
+   RC:RC_FAST
+Dumping Spef file.....
+Printing D_NET...
+RC Out from RCDB Completed (CPU Time= 0:00:01.2  MEM= 2028.5M)
+**INFO (INTERRUPT): The current script will stop before next command.
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+**INFO (INTERRUPT): The current script will stop before next command.
+**INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+
+*** Memory Usage v#1 (Current mem = 2004.496M, initial mem = 478.109M) ***
+*** Message Summary: 136 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:03:06, real=0:29:31, mem=2004.5M) ---

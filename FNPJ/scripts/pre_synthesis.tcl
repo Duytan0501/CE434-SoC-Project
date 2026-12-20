@@ -87,13 +87,17 @@ report_hierarchy \
 
 puts "========== SRAM LIBRARY =========="
 
-get_db lib_cells *sram_2k_macro*
+puts [get_db lib_cells *sram_2k_macro*]
 
 puts "========== SRAM INSTANCE ========="
 
-get_db insts *u_macro*	
+puts [get_db insts *u_macro*]	
 
 puts "========================================"
 puts " PRE-SYNTHESIS AUDIT COMPLETED"
 puts " Review audit reports before synthesis."
 puts "========================================"
+
+# Save pre-synthesis database
+file mkdir "$ROOT/work_syn/DBS"
+write_db -design $TOP "$ROOT/work_syn/DBS/pre_syn.db"

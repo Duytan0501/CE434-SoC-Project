@@ -1,0 +1,377 @@
+
+Cadence Tempus(TM) Timing Solution.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s089_1, built Fri Mar 7 10:32:07 PST 2025
+Options:	-log ../log/pnr/09_signoff_sta_after_eco.log 
+Date:		Thu Dec 17 15:37:16 2026
+Host:		asiclab (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (2cores*70cpus*Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz 36608KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[15:37:16.444345] Configured Lic search path (23.02-s006): 5280@192.168.32.10
+
+		tpsxl	Tempus Timing Signoff Solution XL	23.1	checkout succeeded
+		16 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (322 mbytes). Set global soft_stack_size_limit to change the value.
+environment variable TMPDIR is '/tmp/ssv_tmpdir_14325_c4e06843-10d0-4a0f-a793-f08639089f57_Wd8BMw'.
+<CMD> ::stop_gui -keepDgui
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+<CMD> read_view_definition data/scripts/mmmc.view
+<CMD> read_verilog /home/s23521402/FNPJ/output/pnr/06_route_opt/top.v
+<CMD> set_top_module top
+#% Begin Load MMMC data ... (date=12/17 15:37:45, mem=1513.3M)
+Number of views requested 1 are allowed with the current licenses... continuing with set_analysis_view.
+#% End Load MMMC data ... (date=12/17 15:37:45, total cpu=0:00:00.1, real=0:00:00.0, peak res=1514.5M, current mem=1514.5M)
+RC_SLOW RC_FAST
+Loading view definition file from data/scripts/mmmc.view
+Reading LIB_SLOW timing library '/home/s23521402/FNPJ/input_data/lib/slow_vdd1v0_basiccells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/slow_vdd1v0_basiccells.lib)
+Read 480 cells in library 'slow_vdd1v0' 
+Reading LIB_SLOW timing library '/home/s23521402/FNPJ/input_data/lib/sram_2k_macro.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_2k_macro'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/sram_2k_macro.lib)
+Read 1 cells in library 'sram_2k_macro_lib' 
+Reading LIB_FAST timing library '/home/s23521402/FNPJ/input_data/lib/fast_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/fast_vdd1v0_basicCells.lib)
+Read 480 cells in library 'fast_vdd1v0' 
+*** End library_loading (cpu=0.03min, real=0.03min, mem=46.5M, fe_cpu=0.46min, fe_real=0.52min, fe_mem=1848.7M) ***
+#% Begin Load netlist data ... (date=12/17 15:37:47, mem=1524.1M)
+*** Begin netlist parsing (mem=1848.7M) ***
+Reading verilog netlist '/home/s23521402/FNPJ/output/pnr/06_route_opt/top.v'
+
+*** Memory Usage v#2 (Current mem = 2188.730M, initial mem = 836.398M) ***
+*** End netlist parsing (cpu=0:00:00.2, real=0:00:00.0, mem=2188.7M) ***
+#% End Load netlist data ... (date=12/17 15:37:48, total cpu=0:00:00.9, real=0:00:01.0, peak res=1661.9M, current mem=1651.2M)
+Set top cell to top.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Building hierarchical netlist for Cell top ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 974 modules.
+** info: there are 18352 stdCell insts.
+** info: there are 18351 stdCell insts with at least one signal pin.
+
+*** Memory Usage v#2 (Current mem = 2621.789M, initial mem = 836.398M) ***
+Set Default Input Pin Transition as 0.1 ps.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+/home/s23521402/FNPJ/output/synthesis/soc_synth.sdc
+Extraction setup Started for TopCell top 
+Summary of Active RC-Corners : 
+ 
+ Analysis View: VIEW_SETUP
+    RC-Corner Name        : RC_SLOW
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch'
+ 
+ Analysis View: VIEW_HOLD
+    RC-Corner Name        : RC_FAST
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 0 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch'
+Reading timing constraints file '/home/s23521402/FNPJ/output/synthesis/soc_synth.sdc' ...
+Current (total cpu=0:00:30.2, real=0:00:33.0, peak res=2369.4M, current mem=2369.4M)
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File /home/s23521402/FNPJ/output/synthesis/soc_synth.sdc, Line 9).
+
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File /home/s23521402/FNPJ/output/synthesis/soc_synth.sdc, Line 10).
+
+top
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_clock_uncertainty                             | 2              | 0              
+set_units                                         | 2              | 0              
+current_design                                    | 1              | 0              
+get_ports                                         | 72             | 0              
+create_clock                                      | 1              | 0              
+set_input_transition                              | 10             | 0              
+::set_wire_load_mode                              | 1              | 0              
+get_clocks                                        | 37             | 0              
+set_false_path                                    | 2              | 0              
+set_clock_transition                              | 1              | 0              
+set_load                                          | 17             | 0              
+set_input_delay                                   | 2              | 0              
+set_clock_gating_check                            | 1              | 0              
+set_output_delay                                  | 32             | 0              
+------------------------------------------------------------------------------------
+INFO (CTE): Reading of timing constraints file /home/s23521402/FNPJ/output/synthesis/soc_synth.sdc completed, with 2 WARNING
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2403.6M, current mem=2403.6M)
+Current (total cpu=0:00:30.4, real=0:00:33.0, peak res=2403.6M, current mem=2403.6M)
+Total number of combinational cells: 316
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX12 BUFX16 BUFX2 BUFX20 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX2 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX12 CLKINVX16 CLKINVX2 CLKINVX20 CLKINVX3 CLKINVX4 CLKINVX6 CLKINVX8 INVX1 INVX12 INVX16 INVX2 INVX20 INVX3 INVX4 INVX6 INVXL INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X4 DLY4X1
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+<CMD> read_spef -rc_corner RC_SLOW /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_SLOW.spef
+<CMD> read_spef -rc_corner RC_FAST /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_FAST.spef
+
+SPEF files for RC Corner RC_SLOW:
+Top-level spef file '/home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_SLOW.spef'.
+
+SPEF files for RC Corner RC_FAST:
+Top-level spef file '/home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_FAST.spef'.
+Start spef parsing (MEM=2994.44).
+SPEF file /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_SLOW.spef.
+Number of Resistors     : 114520
+Number of Ground Caps   : 126310
+Number of Coupling Caps : 57474
+
+SPEF file /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_FAST.spef.
+Number of Resistors     : 114520
+Number of Ground Caps   : 126310
+Number of Coupling Caps : 57474
+
+End spef parsing (MEM=3042.44 CPU=0:00:04.7 REAL=0:00:02.0).
+<CMD> set_analysis_view \
+    -setup {VIEW_SETUP} \
+    -hold {VIEW_HOLD}
+Number of views requested 1 are allowed with the current licenses... continuing with set_analysis_view.
+/home/s23521402/FNPJ/output/synthesis/soc_synth.sdc
+Extraction setup Started for TopCell top 
+Summary of Active RC-Corners : 
+ 
+ Analysis View: VIEW_SETUP
+    RC-Corner Name        : RC_SLOW
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch'
+ 
+ Analysis View: VIEW_HOLD
+    RC-Corner Name        : RC_FAST
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 0 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/home/s23521402/FNPJ/input_data/tech/gpdk045_cerebrus.tch'
+set_analysis_view/update_rc_corner called to change MMMC setup. RC Corner setup information has remained the same. Therefore, parasitic data in the tool brought as per the previous MMMC setup is being maintained.
+Reading timing constraints file '/home/s23521402/FNPJ/output/synthesis/soc_synth.sdc' ...
+Current (total cpu=0:00:36.6, real=0:00:37.0, peak res=2420.6M, current mem=2379.8M)
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File /home/s23521402/FNPJ/output/synthesis/soc_synth.sdc, Line 9).
+
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File /home/s23521402/FNPJ/output/synthesis/soc_synth.sdc, Line 10).
+
+top
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_clock_uncertainty                             | 2              | 0              
+set_input_transition                              | 10             | 0              
+set_output_delay                                  | 32             | 0              
+set_clock_gating_check                            | 1              | 0              
+set_input_delay                                   | 2              | 0              
+set_load                                          | 17             | 0              
+set_false_path                                    | 2              | 0              
+set_clock_transition                              | 1              | 0              
+::set_wire_load_mode                              | 1              | 0              
+get_clocks                                        | 37             | 0              
+create_clock                                      | 1              | 0              
+get_ports                                         | 72             | 0              
+current_design                                    | 1              | 0              
+set_units                                         | 2              | 0              
+------------------------------------------------------------------------------------
+INFO (CTE): Reading of timing constraints file /home/s23521402/FNPJ/output/synthesis/soc_synth.sdc completed, with 2 WARNING
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2393.4M, current mem=2393.4M)
+Current (total cpu=0:00:36.7, real=0:00:37.0, peak res=2420.6M, current mem=2393.4M)
+Total number of combinational cells: 316
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX12 BUFX16 BUFX2 BUFX20 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX2 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX12 CLKINVX16 CLKINVX2 CLKINVX20 CLKINVX3 CLKINVX4 CLKINVX6 CLKINVX8 INVX1 INVX12 INVX16 INVX2 INVX20 INVX3 INVX4 INVX6 INVXL INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X4 DLY4X1
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+<CMD> set_design_mode -process 45
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+<CMD> set_analysis_mode -analysisType onChipVariation -cppr both -sequentialConstProp true -asyncChecks async
+<CMD> all_constraint_modes -active
+CM_FUNC
+<CMD> set_interactive_constraint_modes \
+    [all_constraint_modes -active]
+<CMD> set_propagated_clock [all_clocks]
+<CMD> current_design
+<CMD> set_max_fanout 32 [current_design]
+<CMD> set_interactive_constraint_modes {}
+<CMD> set_delay_cal_mode -siAware true
+AAE_INFO: switching setDelayCal -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+<CMD> update_timing -full
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE_INFO: deleting AAE DB in update_timing -full ...
+AAE DB initialization (MEM=2406.707031 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE_INFO: resetNetProps viewIdx 0 
+AAE_INFO: resetNetProps viewIdx 1 
+Starting SI iteration 1 using Infinite Timing Windows
+Start slew iteration 
+#################################################################################
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2334.18)
+/home/s23521402/FNPJ/output/synthesis/soc_synth.sdc
+/home/s23521402/FNPJ/output/synthesis/soc_synth.sdc
+**WARN: (IMPMSMV-1810):	Net CTS_4, driver CTS_ccl_a_buf_00015/Y (cell CLKBUFX8) voltage 0.9 does not match receiver u_sram/u_macro/CLK (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net CTS_4, driver CTS_ccl_a_buf_00015/Y (cell CLKBUFX8) voltage 1.1 does not match receiver u_sram/u_macro/CLK (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_ECON5_FE_PHN1992_n_140, driver u_sram/fnpj_postRoute_hold_FE_ECOC5_FE_PHN1992_n_140/Y (cell BUFX2) voltage 0.9 does not match receiver u_sram/u_macro/A[1] (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_ECON5_FE_PHN1992_n_140, driver u_sram/fnpj_postRoute_hold_FE_ECOC5_FE_PHN1992_n_140/Y (cell BUFX2) voltage 1.1 does not match receiver u_sram/u_macro/A[1] (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN33_macro_d_18, driver u_sram/fnpj_postRoute_hold_FE_PHC33_macro_d_18/Y (cell CLKBUFX2) voltage 0.9 does not match receiver u_sram/u_macro/D[18] (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN33_macro_d_18, driver u_sram/fnpj_postRoute_hold_FE_PHC33_macro_d_18/Y (cell CLKBUFX2) voltage 1.1 does not match receiver u_sram/u_macro/D[18] (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN32_FE_OFN2059_n_143, driver u_sram/fnpj_postRoute_hold_FE_PHC32_FE_OFN2059_n_143/Y (cell CLKBUFX2) voltage 0.9 does not match receiver u_sram/u_macro/CEN (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN32_FE_OFN2059_n_143, driver u_sram/fnpj_postRoute_hold_FE_PHC32_FE_OFN2059_n_143/Y (cell CLKBUFX2) voltage 1.1 does not match receiver u_sram/u_macro/CEN (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2017_macro_d_19, driver u_sram/fnpj_postCTS_holdFE_PHC2017_macro_d_19/Y (cell CLKBUFX2) voltage 0.9 does not match receiver u_sram/u_macro/D[19] (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2017_macro_d_19, driver u_sram/fnpj_postCTS_holdFE_PHC2017_macro_d_19/Y (cell CLKBUFX2) voltage 1.1 does not match receiver u_sram/u_macro/D[19] (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2016_macro_d_20, driver u_sram/fnpj_postCTS_holdFE_PHC2016_macro_d_20/Y (cell CLKBUFX2) voltage 0.9 does not match receiver u_sram/u_macro/D[20] (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2016_macro_d_20, driver u_sram/fnpj_postCTS_holdFE_PHC2016_macro_d_20/Y (cell CLKBUFX2) voltage 1.1 does not match receiver u_sram/u_macro/D[20] (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2015_macro_d_14, driver u_sram/fnpj_postCTS_holdFE_PHC2015_macro_d_14/Y (cell DLY1X4) voltage 0.9 does not match receiver u_sram/u_macro/D[14] (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2015_macro_d_14, driver u_sram/fnpj_postCTS_holdFE_PHC2015_macro_d_14/Y (cell DLY1X4) voltage 1.1 does not match receiver u_sram/u_macro/D[14] (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2014_macro_d_30, driver u_sram/fnpj_postCTS_holdFE_PHC2014_macro_d_30/Y (cell DLY1X4) voltage 0.9 does not match receiver u_sram/u_macro/D[30] (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2014_macro_d_30, driver u_sram/fnpj_postCTS_holdFE_PHC2014_macro_d_30/Y (cell DLY1X4) voltage 1.1 does not match receiver u_sram/u_macro/D[30] (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2013_n_135, driver u_sram/fnpj_postCTS_holdFE_PHC2013_n_135/Y (cell DLY2X4) voltage 0.9 does not match receiver u_sram/u_macro/A[6] (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2013_n_135, driver u_sram/fnpj_postCTS_holdFE_PHC2013_n_135/Y (cell DLY2X4) voltage 1.1 does not match receiver u_sram/u_macro/A[6] (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2012_macro_d_17, driver u_sram/fnpj_postCTS_holdFE_PHC2012_macro_d_17/Y (cell DLY1X4) voltage 0.9 does not match receiver u_sram/u_macro/D[17] (cell sram_2k_macro) voltage 1 for view VIEW_SETUP.
+**WARN: (IMPMSMV-1810):	Net u_sram/FE_PHN2012_macro_d_17, driver u_sram/fnpj_postCTS_holdFE_PHC2012_macro_d_17/Y (cell DLY1X4) voltage 1.1 does not match receiver u_sram/u_macro/D[17] (cell sram_2k_macro) voltage 1 for view VIEW_HOLD.
+**WARN: (EMS-62):	Message <IMPMSMV-1810> has exceeded the default message display limit of 20.
+To avoid this warning, increase the display limit per unique message by
+using the set_message -limit <number> command.
+The message limit can be removed by using the set_message -no_limit command.
+Note that setting a very large number using the set_message -limit command
+or removing the message limit using the set_message -no_limit command can
+significantly increase the log file size.
+To suppress a message, use the set_message -suppress command.
+End delay calculation. (MEM=2357.99 CPU=0:00:02.6 REAL=0:00:02.0)
+End delay calculation (fullDC). (MEM=2355.32 CPU=0:00:03.1 REAL=0:00:03.0)
+update aggressor slew in non distributed run
+End Slew iteration 
+Start delay calculation (fullDC) (1 T). (MEM=2355.39)
+AAE_INFO-618: Total number of nets in the design is 21184,  92.1 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 21184,  92.5 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2449.82 CPU=0:00:12.4 REAL=0:00:13.0)
+End delay calculation (fullDC). (MEM=2449.82 CPU=0:00:12.4 REAL=0:00:13.0)
+esiiDumpWaveformsThread is successfull 1 
+Save waveform /tmp/ssv_tmpdir_14325_c4e06843-10d0-4a0f-a793-f08639089f57_Wd8BMw/.AAE_VDiCxO/.AAE_14325_c4e06843-10d0-4a0f-a793-f08639089f57/waveform.data in separate thread...
+Finish pthread dumping compressed waveforms.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2448.1M)
+Loading CTE timing window is completed (CPU = 0:00:00.2, REAL = 0:00:01.0, MEM = 2450.7M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (1 T). (MEM=2483.68)
+AAE_INFO-618: Total number of nets in the design is 21184,  0.5 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 21184,  0.7 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2487.18 CPU=0:00:00.6 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2479.46 CPU=0:00:00.7 REAL=0:00:01.0)
+Save and delete waveform data /tmp/ssv_tmpdir_14325_c4e06843-10d0-4a0f-a793-f08639089f57_Wd8BMw/.AAE_VDiCxO/.AAE_14325_c4e06843-10d0-4a0f-a793-f08639089f57/waveform.data ...
+Swap out waveforms (MEM=2474.58 CPU=0:00:00.0 REAL=0:00:00.0) 
+Finish pthread dumping timing data and compressed waveforms.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+<CMD> check_timing \
+    > ${RPT_DIR}/check_timing.rpt
+<CMD> check_timing -verbose \
+    > ${RPT_DIR}/check_timing_verbose.rpt
+<CMD> report_clocks \
+    > ${RPT_DIR}/clocks.rpt
+<CMD> report_analysis_views > /home/s23521402/FNPJ/rpt/pnr/09_signoff_sta/analysis_views.rpt
+<CMD> report_annotated_parasitics -view VIEW_SETUP > /home/s23521402/FNPJ/rpt/pnr/09_signoff_sta/parasitics_setup.rpt
+<CMD> report_annotated_parasitics -view VIEW_HOLD > /home/s23521402/FNPJ/rpt/pnr/09_signoff_sta/parasitics_hold.rpt
+<CMD> report_timing -late \
+    -max_paths 1000 \
+    -path_type full_clock \
+    > ${RPT_DIR}/setup.rpt
+<CMD> report_timing -early \
+    -max_paths 1000 \
+    -path_type full_clock \
+    > ${RPT_DIR}/hold.rpt
+<CMD> report_constraint -all_violators > /home/s23521402/FNPJ/rpt/pnr/09_signoff_sta/violations.rpt
+<CMD> report_analysis_coverage \
+    > ${RPT_DIR}/coverage.rpt
+<CMD> report_analysis_coverage -verbose untested \
+    > ${RPT_DIR}/coverage_untested.rpt
+<CMD> report_timing -late \
+    -max_paths 1 \
+    -path_type full_clock \
+    > ${RPT_DIR}/final_setup.rpt
+<CMD> report_timing -early \
+    -max_paths 20 \
+    -path_type full_clock \
+    > ${RPT_DIR}/final_hold.rpt
+Loading  (top)
+Traverse HInst (top)
+<CMD> stop_gui
+<CMD> exit
+
+*** Memory Usage v#2 (Current mem = 3019.602M, initial mem = 836.398M) ***
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPMSMV-1810       218  Net %s, driver %s (cell %s) voltage %g d...
+WARNING   TCLCMD-1461          4  Skipped unsupported command: %s          
+WARNING   TECHLIB-302          3  No function defined for cell '%s'. The c...
+*** Message Summary: 225 warning(s), 0 error(s)
+
+--- Ending "Tempus Timing Solution" (totcpu=2:33:09, real=46:48:00, mem=3019.6M) ---

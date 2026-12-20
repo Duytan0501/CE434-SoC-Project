@@ -1,0 +1,836 @@
+
+Cadence Voltus(TM) IC Power Integrity Solution.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s089_1, built Fri Mar 7 10:32:07 PST 2025
+Options:	-log ../log/voltus/10_static_power.log 
+Date:		Thu Dec 17 16:01:51 2026
+Host:		asiclab (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (2cores*70cpus*Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz 36608KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[16:01:51.444273] Configured Lic search path (23.02-s006): 5280@192.168.32.10
+
+		vtsxl	Voltus Power Integrity Solution XL	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (322 mbytes). Set global soft_stack_size_limit to change the value.
+environment variable TMPDIR is '/tmp/ssv_tmpdir_67254_99f7a7d6-00c9-4021-b670-5517ffb94ca9_81Spe5'.
+<CMD> ::stop_gui -keepDgui
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Turn off visibility of signal net in Voltus by default.
+<CMD> setLayerPreference net -isVisible 0
+<CMD> setLayerPreference clock -isVisible 0
+<CMD> read_design -help
+
+Description:
+read design
+
+Usage: read_design [-help] [<dir <dir topcell>>] [-black_box_modules <blackBoxModules>]
+                   [-cellview <{lib cell view} >] [-common] [-dynamic_view <userDynamicView>] [-exclude_path_collection]
+                   [-hold_views <userHoldViews>] [-leakage_view <userLeakageView>] [-lef_files <lefFiles>]
+                   [-mmmcFile <userMmmcFile>] [-module_dirs <moduleDirs>] [-no_timing_graph] [-oaRef <oaRefLib>]
+                   [-physical_data] [-setup_views <userSetupViews>]
+
+-help                                    # Prints out the command usage
+<dir <dir topcell>>                      # specifies the design data dir and topcell (string, optional)
+-black_box_modules <blackBoxModules>     # Specifies modules for which black box models should be loaded (string, optional)
+-cellview <{lib cell view} >             # specifies lib cell view for oa design (string, optional)
+-common                                  # Specifies to read the common-db design directory (bool, optional)
+-dynamic_view <userDynamicView>          # Specifies the analysis_view for dynamic power analysis (string, optional)
+-exclude_path_collection                 # restore design data without archived path collection (bool, optional)
+-hold_views <userHoldViews>              # Specifies the hold views for loading (string, optional)
+-leakage_view <userLeakageView>          # Specifies the analysis_view for leakage power analysis (string, optional)
+-lef_files <lefFiles>                    # Specifies LEF files for loading if want to override the existing LEF files in the
+                                         # design being restored and load different LEF files instead (string, optional)
+-mmmcFile <userMmmcFile>                 # Specifies the path name to a viewDefinition.tcl (MMMC) file (string, optional)
+-module_dirs <moduleDirs>                # Specifies module-level sessions which should override the corresponding modules in
+                                         # the top-level hierarchical session (string, optional)
+-no_timing_graph                         # restore design data without timing graph (bool, optional)
+-oaRef <oaRefLib>                        # read the OA reference library (string, optional)
+-physical_data                           # enables physical data to be read (bool, optional)
+-setup_views <userSetupViews>            # Specifies the setup views for loading (string, optional)
+
+
+<CMD> read_spef -help
+
+Description:
+read SPEF
+
+Usage: read_spef [-help] <fileName <fileName>> [-decoupled] [-extended] [-idx]
+                 [-rc_corner <rcCornerName(s)>] [-rc_scale] [-spef_field <integer list>]
+                 [-via_variation_file <via_variation_file>] [-wire_variation_file <wire_variation_file>] [-starN  | -noStarN ]
+
+-help                            # Prints out the command usage
+<fileName <fileName>>            # specifies the SPEF file to read in (string, required)
+-decoupled                       # specifies to output only total capacitance (bool, optional)
+-extended                        # Enables reading of *llx, $L and $W statements in the spef file (bool, optional)
+-idx                             # Enables 3D-IC IDX flow (bool, optional)
+-noStarN                         # ignore the locations in the spef file (bool, optional)
+-rc_corner <rcCornerName(s)>     # specifies the name of rc corner, or list of rc corner names (string, optional)
+-rc_scale                        # Scales the SPEF read in for the specified corner (bool, optional)
+-spef_field <integer list>       # specifies the integer list of rc value indices (string, optional)
+-starN                           # read in the locations in the spef file (bool, optional)
+-via_variation_file <via_variation_file>
+                                 # VIA Variation File (string, optional)
+-wire_variation_file <wire_variation_file>
+                                 # wire Variation File (string, optional)
+
+
+<CMD> set_power_analysis_mode -help
+
+Usage: set_power_analysis_mode [-help] [-reset] [-add_simulation {true|false}]
+                               [-adjust_input_activity_in_iterations {true|false}]
+                               [-adjust_macro_activity_in_iterations {true|false}] [-annotation_detail_report {true|false}]
+                               [-auto_twf_delay_annotation {true|false}] [-average_rise_fall_cap {true|false}]
+                               [-binary_db_name <string>] [-block_independent_peakpower {true|false}]
+                               [-boundary_gate_leakage_file <string>] [-boundary_gate_leakage_report {true|false}]
+                               [-boundary_leakage_cell_property_file <string>] [-boundary_leakage_edge_annotation_file <string>]
+                               [-boundary_leakage_multi_pgpin_support {true|false}]
+                               [-boundary_leakage_pessimism_removal {true|false}] [-boundary_leakage_PXE_support {true|false}]
+                               [-bulk_pins <bulk pin list>] [-capacity {low|medium|high}]
+                               [-case_insensitive_mapping {true|false}] [-clock_source_as_clock {true|false}]
+                               [-comprehensive_automapping {true|false}] [-compress_reports <option>]
+                               [-constant_override {true|false}] [-corner <string>] [-create_binary_db {true|false}]
+                               [-create_driver_db {true|false}] [-create_gui_db {true|false}]
+                               [-current_generation_method <type>] [-custom_report_config <string>]
+                               [-decap_cell_list <decap list>] [-default_frequency <double>] [-default_slew <value>]
+                               [-default_supply_voltage <value>] [-detailed_view_current_only {true|false}]
+                               [-disable_clock_gate_clipping {true|false}] [-disable_leakage_scaling {true|false}]
+                               [-disable_static {true|false}] [-distribute_switching_power {true|false}]
+                               [-distributed_combine_report_format <format>] [-distributed_setup <file-name>]
+                               [-domain_based_clipping {true|false}] [-dynamic_glitch_filter <double>]
+                               [-dynamic_scale_clock_by_frequency <clock_freq>] [-dynamic_scale_clock_by_name <clock_freq>]
+                               [-dynamic_vectorless_ranking_methods <method>] [-enable_auto_mapping {true|false}]
+                               [-enable_auto_queue {true|false}] [-enable_disk_mapping {true|false}]
+                               [-enable_duty_prop_with_global {true|false}]
+                               [-enable_dynamic_current_slew_load_interpolation {true|false}]
+                               [-enable_dynamic_scaling {true|false}] [-enable_flop_state_propagation {true|false}]
+                               [-enable_generated_clock {true|false}] [-enable_input_net_power {true|false}]
+                               [-enable_interactive_reports {true|false}] [-enable_mt_in_vectorbasedflow {true|false}]
+                               [-enable_mt_reports {true|false}] [-enable_mt_state_propagation {true|false}]
+                               [-enable_pba_for_tempus_pi {true|false}] [-enable_power_target_flow {true|false}]
+                               [-enable_rtl_vectorbased_dynamic_analysis {true|false}] [-enable_scan_report {true|false}]
+                               [-enable_single_cycle_scheduling {true|false}] [-enable_slew_based_ccs_pin_cap {true|false}]
+                               [-enable_stable_clock_gating {true|false}] [-enable_stable_flop_scheduling {true|false}]
+                               [-enable_state_propagation {true|false}] [-enable_tempus_pi {true|false}]
+                               [-enable_xp {true|false}] [-enhanced_blackbox_avg {true|false}]
+                               [-enhanced_blackbox_max {true|false}] [-equivalent_annotation {true|false}]
+                               [-event_based_leakage_power {true|false}]
+                               [-external_load_config_file <external load config file>] [-extraction_tech_file <string>]
+                               [-extractor_include <string>] [-fanout_limit <integer>] [-flatten_xpgv_block_instances <file>]
+                               [-force_library_merging {true|false}] [-from_x_transition_factor <double>]
+                               [-from_z_transition_factor <double>] [-generate_activity_mapping_report {true|false}]
+                               [-generate_current_for_rail <railnames>] [-generate_flop_ranking_data <output dir>]
+                               [-generate_leakage_power_map_based_on_calculated_leakage {true|false}]
+                               [-generate_static_report_from_state_propagation {true|false}] [-handle_glitch {true|false}]
+                               [-handle_transport_glitch {true|false}] [-handle_tri_state {true|false}] [-hier_delimiter <char>]
+                               [-honor_combinational_logic_on_clock_net {true|false}] [-honor_negative_energy {true|false}]
+                               [-honor_net_activity {true|false}] [-honor_non_mission_leakage {true|false}]
+                               [-hybrid_analysis {true|false}] [-ignore_control_signals {true|false}]
+                               [-ignore_data_phase_for_clk {true|false}] [-ignore_end_toggles_in_profile {true|false}]
+                               [-ignore_glitches_at_same_time_stamp {true|false}] [-ignore_inout_pin_cap {true|false}]
+                               [-ignore_macro_leakage_scale_for_temp {true|false}] [-include_seq_clockpin_power {true|false}]
+                               [-include_timing_in_current_file {true|false}] [-ir_derated_timing_view <string>]
+                               [-keep_clock_gate_ratio_in_iterations {true|false}] [-leakage_scale_factor_for_temp <double>]
+                               [-library_preference <voltage | ecsm_ccsp>] [-macro_pgv_leakage {true|false}]
+                               [-macro_toggle_pin_percentage <double>]
+                               [-mbff_toggle_behavior {simultaneous|independent|sbff|pin_percentage}]
+                               [-mbff_toggle_pin_percentage <double>] [-memory_current_scaling_method <integer>]
+                               [-merge_switched_net_currents {true|false}]
+                               [-method {static|dynamic|dynamic_vectorless|dynamic_vectorbased|dynamic_mixed_mode|vector_profile|event_based}]
+                               [-min_leaf_count <integer>] [-multi_scenario_simulation {true|false}] [-off_pg_nets <string>]
+                               [-output_current_data_prefix <prefix_string>] [-partition_count <integer>]
+                               [-partition_twf {true|false}] [-pin_based_twf {true|false}] [-power_grid_library <string>]
+                               [-power_include_initial_x_transitions {true|false}] [-power_match_state_for_logic_x <state>]
+                               [-pre_simulation_empty_period <value>] [-pre_simulation_period <value>]
+                               [-pre_simulation_power_exclude_period <value>] [-precision <integer>]
+                               [-quit_on_activity_coverage_threshold <double>] [-read_rcdb {true|false}]
+                               [-relax_arc_match {true|false}] [-report_black_boxes {true|false}]
+                               [-report_clock_instance_switching_info <all|output_logic|None>]
+                               [-report_idle_instances {true|false}] [-report_instance_switching_info {all|output_logic|none}]
+                               [-report_instance_switching_list <file>] [-report_library_usage {true|false}]
+                               [-report_missing_bulk_connectivity {true|false}] [-report_missing_input {true|false}]
+                               [-report_missing_nets {true|false}] [-report_scan_chain_stats {true|false}]
+                               [-report_stat {true|false}] [-report_time_display_fraction_digits <integer>]
+                               [-report_twf_attributes <summary|detailed>] [-reuse_flop_ranking_data <input dir>]
+                               [-reuse_flop_ranking_data_hier <hier prefix>] [-save_bbox {true|false}]
+                               [-scale_to_sdc_clock_frequency {true|false}] [-scan_chain_activity <chain-list>]
+                               [-scan_chain_name <chain-list>] [-scan_control_file <string>] [-scan_mbff_chain_type <type>]
+                               [-set_power_event_based {true|false}] [-settling_buffer <value>]
+                               [-show_cell_usage_stats {true|false}] [-smart_window {true|false}]
+                               [-split_bus_power {true|false}] [-start_time_alignment {true|false}]
+                               [-state_dependent_leakage {true|false}] [-stateprop_ignore_unannot_pins {true|false}]
+                               [-static_multi_mode_scenario_file <string>] [-static_netlist <verilog|def>]
+                               [-switching_power_on_rise_only {true|false}] [-thermal_input_file <string>]
+                               [-thermal_leakage_temperature_scale_table_file <string>] [-to_x_transition_factor <double>]
+                               [-to_z_transition_factor <double>] [-transition_factor_based_duty {true|false}]
+                               [-transition_time_method <method>] [-twf_delay_annotation <method>]
+                               [-twf_load_cap <min|avg|max|ignore>] [-unified_power_switch_flow {true|false}]
+                               [-use_cell_leakage_power_density {true|false}]
+                               [-use_fastest_clock_for_dynamic_scheduling {true|false}]
+                               [-use_lef_for_missing_cells {true|false}] [-use_only_ddv_current {true|false}]
+                               [-use_physical_partition {true|false}] [-use_twf_stable_randomized_arrival_delay <method>]
+                               [-use_zero_delay_vector_file {true|false}]
+                               [-vector_profile_mode {activity|event_based|power_density|transient}]
+                               [-worst_case_vector_activity {true|false}] [-worst_step_size <value>]
+                               [-worst_window_count <value>] [-worst_window_coverage <value>] [-worst_window_reports <value>]
+                               [-worst_window_size <value>] [-worst_window_type <value>]
+                               [-write_boundary_leakage_edge_annotation {true|false}] [-write_default_uti {true|false}]
+                               [-write_dynamic_currents {true|false}] [-write_profiling_db {true|false}]
+                               [-write_simulation_db {true|false}] [-write_static_currents {true|false}]
+                               [-x_count_transition_using_3_states {true|false}] [-x_transition_factor <double>]
+                               [-z_transition_factor <double>] [-zero_delay_vector_toggle_shift <value>]
+
+-help                                     # Prints out the command usage
+-reset                                    # Resets all or specified options to default value
+-add_simulation {true|false}              # Add simulation for design coverage (bool, default=false)
+-adjust_input_activity_in_iterations {true|false}
+                                          # Adjust input activity in state propagation. (bool, default=true)
+-adjust_macro_activity_in_iterations {true|false}
+                                          # Adjust macro activity in state propagation. (bool, default=true)
+-annotation_detail_report {true|false}    # Generate detailed annotation report showing objects in their specific type blocks.
+                                          # (bool, default=false)
+-auto_twf_delay_annotation {true|false}   # Auto detect zero delay vectors (bool, default=false)
+-average_rise_fall_cap {true|false}       # When set to true, the software uses the average of rise and fall capacitance from
+                                          # the liberty file. (bool, default=false)
+-binary_db_name <string>                  # Specifies the name of the binary power database file ( filename.db ).
+                                          # (string, default="")
+-block_independent_peakpower {true|false}
+                                          # Power profiling done independently for each vector, design block (bool, default=false)
+-boundary_gate_leakage_file <string>      # liberty side file required for boundary gate leakage calculation
+                                          # (string, default="")
+-boundary_gate_leakage_report {true|false}
+                                          # generate verbose report for boundary gate leakage calculation (bool, default=false)
+-boundary_leakage_cell_property_file <string>
+                                          # Cell properties file for boundary leakage flow (string, default="")
+-boundary_leakage_edge_annotation_file <string>
+                                          # read edge annotation summary file for boundary gate leakage flow (string, default="")
+-boundary_leakage_multi_pgpin_support {true|false}
+                                          # Support for computing boundary leakage power for cells with multiple pg-pins by
+                                          # selecting the pg-pin connected to M0 rail (bool, default=false)
+-boundary_leakage_pessimism_removal {true|false}
+                                          # Support for S-FCs-S pessimism removal feature in boundary leakage calculation (bool, default=true)
+-boundary_leakage_PXE_support {true|false}
+                                          # Support for PXE feature in boundary leakage calculation (bool, default=false)
+-bulk_pins <bulk pin list>                # Defines power and ground bulk LEF pins for the design. (string, default="")
+-capacity {low|medium|high}               # Specifies the segment count for profiler (enums={low medium high}, default=low)
+-case_insensitive_mapping {true|false}    # Case insensitive auto-mapping, ignoring the case(upper or lower) of a character
+                                          # while matching rtl with design names. (bool, default=false)
+-clock_source_as_clock {true|false}       # Specifies to use the correct clock frequency for activity calculation.
+                                          # (bool, default=false)
+-comprehensive_automapping {true|false}   # Comprehensively perform instance name mapping between the RTL netlist and GATE
+                                          # level netlist. (bool, default=false)
+-compress_reports <option>                # choose whether to compress power reports and set compression ratio
+                                          # (string, default=false)
+-constant_override {true|false}           # Specifies to give higher precedence to propagated constants defined using the
+                                          # set_case_analysis command. (bool, default=false)
+-corner <string>                          # Defines the library corner (for non-MMMC setup). (string, default="")
+-create_binary_db {true|false}            # A value of true creates a binary database of power results. (bool, default=false)
+-create_driver_db {true|false}            # Specifies to determine all the drivers/receivers on the ground net.
+                                          # (bool, default=false)
+-create_gui_db {true|false}               # A value of true creates a binary database of power results for gui.
+                                          # (bool, default=true)
+-current_generation_method <type>         # choose avg or peak current generation method (string, default=avg)
+-custom_report_config <string>            # superpower custom report setting file (string, default="")
+-decap_cell_list <decap list>             # Specifies the physical only cells, such as decap cells, to include in the power
+                                          # report. (string, default="")
+-default_frequency <double>               # Specifies to set the default frequency in the MHz unit for net not annotated by
+                                          # TWF. (float, default=-1)
+-default_slew <value>                     # Specifies to set the default slew in the ns unit for net not annotated by TWF.
+                                          # (string, default="")
+-default_supply_voltage <value>           # Specifies to set a default voltage for power nets in a scenario where the power
+                                          # engine cannot determine the voltage of these nets. (string, default="")
+-detailed_view_current_only {true|false}
+                                          # Ignore switching current for instances with detailed view (bool, default=true)
+-disable_clock_gate_clipping {true|false}
+                                          # Specifies to enable clock gate output clipping so that the output transition
+                                          # density of an ICG cell does not exceed the input clock pin transition density.
+                                          # (bool, default=true)
+-disable_leakage_scaling {true|false}     # Specifies to exclude leakage power during scaling factor computation when target
+                                          # power is specified using the set_power command. (bool, default=false)
+-disable_static {true|false}              # When set to true in the dynamic vector-based or dynamic vectorless flows, the
+                                          # command performs only dynamic analysis and turns-off static power calculation.
+                                          # (bool, default=false)
+-distribute_switching_power {true|false}
+                                          # distribute switching power to all connected I/O instances if the net does not have
+                                          # a driver instance (bool, default=false)
+-distributed_combine_report_format <format>
+                                          # control which power report files need to be combined (string, default=reduced)
+-distributed_setup <file-name>            # Specifies a file containing the customized setup details for running power analysis
+                                          # in the distributed mode. (string, default="")
+-domain_based_clipping {true|false}       # Determines the frequency to be used to clip propagated activity that is too high.
+                                          # (bool, default=false)
+-dynamic_glitch_filter <double>           # set absolute time threshold value (in ns) for dynamic glitch filter
+                                          # (float, default=-1)
+-dynamic_scale_clock_by_frequency <clock_freq>
+                                          # set clock frequency scaling ratio by frenquency value (string, default="")
+-dynamic_scale_clock_by_name <clock_freq>
+                                          # set clock frequency scaling ratio by clock name (string, default="")
+-dynamic_vectorless_ranking_methods <method>
+                                          # choose ranking options from: load, slack, clock and vector_activity (string, default="")
+-enable_auto_mapping {true|false}         # Specifies to automatically perform instance name mapping between the RTL netlist
+                                          # and GATE level netlist. (bool, default=false)
+-enable_auto_queue {true|false}           # Automatically assign power job to proper queue (bool, default=false)
+-enable_disk_mapping {true|false}         # Enable disk caching of toggles. (bool, default=false)
+-enable_duty_prop_with_global {true|false}
+                                          # Specifies to propagate duty cycle with the global switching activity setting for
+                                          # all data nets in the dynamic vectorless analysis flow. (bool, default=false)
+-enable_dynamic_current_slew_load_interpolation {true|false}
+                                          # enable dynamic current slew load interpolation (bool, default=false)
+-enable_dynamic_scaling {true|false}      # Enables set_power scaling for dynamic power analysis. (bool, default=false)
+-enable_flop_state_propagation {true|false}
+                                          # Enable flop state propagation
+                                          # (bool, default=false)
+-enable_generated_clock {true|false}      # Specifies to get generated clock frequency during activity propagation for static
+                                          # power analysis. (bool, default=true)
+-enable_input_net_power {true|false}      # Specifies to calculate the switching power of input nets. (bool, default=false)
+-enable_interactive_reports {true|false}
+                                          # Enable voltus interactive reports
+                                          # (bool, default=true)
+-enable_mt_in_vectorbasedflow {true|false}
+                                          # Specifies to enable multi-threading for the VCD/FSDB based dynamic vector-based
+                                          # flows. (bool, default=true)
+-enable_mt_reports {true|false}           # to enable multithreaded power report generation (bool, default=false)
+-enable_mt_state_propagation {true|false}
+                                          # Enable Multithreading in state propagation (bool, default=true)
+-enable_pba_for_tempus_pi {true|false}    # ensure path based timing analysis in tempus-pi flow. (bool, default=true)
+-enable_power_target_flow {true|false}    # enable vectorless state propagation with power target (bool, default=false)
+-enable_rtl_vectorbased_dynamic_analysis {true|false}
+                                          # Specifies to take an RTL or partial VCD/FSDB file as input and use that for dynamic
+                                          # vector-based flow. (bool, default=false)
+-enable_scan_report {true|false}          # enable scan report automatical generation (bool, default=false)
+-enable_single_cycle_scheduling {true|false}
+                                          # Stage-propagation based vectorless flow schedules new flops/macros every cycle to
+                                          # achieve faster toggle coverage. (bool, default=false)
+-enable_slew_based_ccs_pin_cap {true|false}
+                                          # honor ccs pin cap (bool, default=false)
+-enable_stable_clock_gating {true|false}
+                                          # Use stable clock gate in vless flow
+                                          # (bool, default=false)
+-enable_stable_flop_scheduling {true|false}
+                                          # Enable stable flop scheduling
+                                          # (bool, default=false)
+-enable_state_propagation {true|false}    # enable vectorless state propagation dynamic analysis (bool, default=false)
+-enable_tempus_pi {true|false}            # enable timing critical path analysis in state propagation based vectorless flow.
+                                          # (bool, default=false)
+-enable_xp {true|false}                   # standalone power analysis in voltus-XP (bool, default=false)
+-enhanced_blackbox_avg {true|false}       # Specifies to use the average toggle rate of related inputs for enhanced blackbox
+                                          # propagation. (bool, default=false)
+-enhanced_blackbox_max {true|false}       # Specifies to use the maximum toggle rate of related inputs for enhanced blackbox
+                                          # propagation. (bool, default=false)
+-equivalent_annotation {true|false}       # Enable Qbar annotation (bool, default=false)
+-event_based_leakage_power {true|false}   # Event based leakage power (bool, default=false)
+-external_load_config_file <external load config file>
+                                          # Allow user to provide external load file to set external load manually. (string, default="")
+-extraction_tech_file <string>            # technology file for exaction (string, default="")
+-extractor_include <string>               # extraction include file (string, default="")
+-fanout_limit <integer>                   # Specifies the fanout limit for nets. (int, default=-1)
+-flatten_xpgv_block_instances <file>      # Identify text file containing name of block instances which need to use DEF while
+                                          # already having PGV (string, default="")
+-force_library_merging {true|false}       # force library merging even if there is some error during merging
+                                          # (bool, default=false)
+-from_x_transition_factor <double>        # activity count for x to 0/1 transition (float, default=0.5)
+-from_z_transition_factor <double>        # activity count for z to 0/1 transition (float, default=0.25)
+-generate_activity_mapping_report {true|false}
+                                          # turn on/off generation of activity_mapping.rpt (bool, default=false)
+-generate_current_for_rail <railnames>    # Generates current files for the specified rail. (string, default="")
+-generate_flop_ranking_data <output dir>
+                                          # Specifies the name of the dir containing the ranking data. (string, default="")
+-generate_leakage_power_map_based_on_calculated_leakage {true|false}
+                                          # Print leakage power table based on calculated leakage power. (bool, default=false)
+-generate_static_report_from_state_propagation {true|false}
+                                          # generate static report from state propagation flow (bool, default=false)
+-handle_glitch {true|false}               # A transition is defined as a glitch when the time difference between two sequential
+                                          # toggles are less than half of the rise transition time + fall transition time in
+                                          # the vector-based static power calculation. (bool, default=false)
+-handle_transport_glitch {true|false}     # Enable transport glitch support (bool, default=false)
+-handle_tri_state {true|false}            # When set to true , all tristate device enable pin values will be taken into account
+                                          # when determining the propagation of the activity through tristate gates.
+                                          # (bool, default=false)
+-hier_delimiter <char>                    # Specifies the hierarchical delimiter in the DEF file. The default hierarchical
+                                          # delimiter is a forward slash ( / ) but can be changed by setting the
+                                          # -hier_delimiter parameter. (string, default="")
+-honor_combinational_logic_on_clock_net {true|false}
+                                          # Specifies the behavior of combination logic on clock net. (bool, default=true)
+-honor_negative_energy {true|false}       # A value of true specifies that Voltus will keep negative internal energy numbers
+                                          # from the .lib internal power table. (bool, default=true)
+-honor_net_activity {true|false}          # honor net activity from activity file (bool, default=true)
+-honor_non_mission_leakage {true|false}   # Option to activate Non-Mission leakage flow (bool, default=false)
+-hybrid_analysis {true|false}             # Vbased + Vless runs done separately and results combined (bool, default=false)
+-ignore_control_signals {true|false}      # A value of true specifies that control signals will be ignored when propagating
+                                          # activity. (bool, default=true)
+-ignore_data_phase_for_clk {true|false}   # (bool, default=false)
+-ignore_end_toggles_in_profile {true|false}
+                                          # ignore toggles on end boundary in profiler analysis (bool, default=false)
+-ignore_glitches_at_same_time_stamp {true|false}
+                                          # Specifies to ignore glitches at the same transient time in the vector-based static
+                                          # and dynamic power analysis flow. (bool, default=true)
+-ignore_inout_pin_cap {true|false}        # When set to true , ignores the bidirectional pin capacitances ( direction : inout )
+                                          # defined for I/O cells in the .lib file, when calculating switching power and
+                                          # internal power. (bool, default=false)
+-ignore_macro_leakage_scale_for_temp {true|false}
+                                          # Option for ignoring leakage power scaling on macro cell (bool, default=false)
+-include_seq_clockpin_power {true|false}
+                                          # Reports the clock pin power of flip-flops as part of the clock network power. (bool, default=false)
+-include_timing_in_current_file {true|false}
+                                          # enable timing bit writing in current file (bool, default=false)
+-ir_derated_timing_view <string>          # set timing view in tempus-pi flow. (string, default="")
+-keep_clock_gate_ratio_in_iterations {true|false}
+                                          # Keep clock gate ratio in state propagation. (bool, default=false)
+-leakage_scale_factor_for_temp <double>   # Performs a linear scaling of the leakage power for temperature in all libraries.
+                                          # (float, default=1)
+-library_preference <voltage | ecsm_ccsp>
+                                          # option to choose instance binding to closest voltage or ecsm/ccsp library. (string, default=voltage)
+-macro_pgv_leakage {true|false}           # Use PG pin based leakage current from PGV instead of from liberty.
+                                          # (bool, default=true)
+-macro_toggle_pin_percentage <double>     # Set percentage of the number of Macro bits to schedule (float, default=0)
+-mbff_toggle_behavior {simultaneous|independent|sbff|pin_percentage}
+                                          # select mbff toggle: simultaneous | independent(default) | sbff | pin_percentage
+                                          # during vectorless state propagation dynamic analysis
+                                          # (enums={simultaneous independent sbff pin_percentage}, default=independent)
+-mbff_toggle_pin_percentage <double>      # The percentage of MBFF bits to schedule (float, default=0)
+-memory_current_scaling_method <integer>
+                                          # NLPM Current Scaling Method for Memories [1/2/3]  (int, default=0)
+-merge_switched_net_currents {true|false}
+                                          # Specifies to merge switched net currents into always-on currents. (bool, default=false)
+-method {static|dynamic|dynamic_vectorless|dynamic_vectorbased|dynamic_mixed_mode|vector_profile|event_based}
+                                          # Specifies the type of analysis to be performed. (enums={static dynamic dynamic_vectorless dynamic_vectorbased dynamic_mixed_mode vector_profile event_based}, default=static)
+-min_leaf_count <integer>                 # min number of leaf instances count (int, default=0)
+-multi_scenario_simulation {true|false}   # Enable multi-scenario simulation (bool, default=false)
+-off_pg_nets <string>                     # The name of the power rails that will be turned off. (string, default="")
+-output_current_data_prefix <prefix_string>
+                                          # Specifies a prefix to the static or dynamic current files generated by the
+                                          # software. (string, default="")
+-partition_count <integer>                # Number of physical partitions for distributed run. (int, default=0)
+-partition_twf {true|false}               # turn on/off twf partitioning in distributed flow (bool, default=false)
+-pin_based_twf {true|false}               # turn on/off generation of pin based TWF in dynamic method (bool, default=false)
+-power_grid_library <string>              # Specifies the name of the Cadence power cell libraries ( .cl ).
+                                          # (string, default="")
+-power_include_initial_x_transitions {true|false}
+                                          # Controls how the initial X state toggle should be counted. (bool, default=true)
+-power_match_state_for_logic_x <state>    # Controls how the logic X will be evaluated in the boolean function of the 'when'
+                                          # state of a power table. (string, default=x)
+-pre_simulation_empty_period <value>      # Set pre-simulation empty period for power analysis (string, default="")
+-pre_simulation_period <value>            # Set pre-simulation period for power analysis (string, default="")
+-pre_simulation_power_exclude_period <value>
+                                          # To specify pre simulation power exclude duration (string, default="")
+-precision <integer>                      # Specifies precision of decimal range [1-8] to ensure consistent decimal places are
+                                          # displayed for each power component. (int, default=8)
+-quit_on_activity_coverage_threshold <double>
+                                          # Specifies the activity (VCD/FSDB/TCF) coverage threshold value. (float, default=0)
+-read_rcdb {true|false}                   # Specifies to write a SPEF file containing only the total C for signal nets and pass
+                                          # it to the Dynamic Power engine. (bool, default=false)
+-relax_arc_match {true|false}             # Fallback arc lookup when no exact match (bool, default=false)
+-report_black_boxes {true|false}          # Specify this parameter to report cells that are used as black boxes.
+                                          # (bool, default=false)
+-report_clock_instance_switching_info <all|output_logic|None>
+                                          # Generate a report for clock instance switched during state propagation (string, default=None)
+-report_idle_instances {true|false}       # report non-switching instances in vectorless state propagation dynamic analysis
+                                          # (bool, default=false)
+-report_instance_switching_info {all|output_logic|none}
+                                          # all or output_logic or none
+                                          # (enums={all output_logic none}, default=none)
+-report_instance_switching_list <file>    # specify file which is having list of instances (string, default="")
+-report_library_usage {true|false}        # generate report for lib usage (bool, default=false)
+-report_missing_bulk_connectivity {true|false}
+                                          # Specifies to report missing bulk pins in the missing input report (
+                                          # -report_missing_input ). (bool, default=false)
+-report_missing_input {true|false}        # Specifies to report missing netlist information in input files, such as library,
+                                          # LEF/DEF, PGV, SPEF, TWF, and missing logical connectivity for cell instance
+                                          # (PGNET). (bool, default=false)
+-report_missing_nets {true|false}         # Controls reporting of missing nets in both static and dynamic power analysis.
+                                          # (bool, default=false)
+-report_scan_chain_stats {true|false}     # report scan chain analysis statistics (bool, default=false)
+-report_stat {true|false}                 # Reports a set of statistics on the instance power, instance power density, clock
+                                          # power, or transition density. (bool, default=false)
+-report_time_display_fraction_digits <integer>
+                                          # specify display fraction digits of reporting time (int, default=-1)
+-report_twf_attributes <summary|detailed>
+                                          # TWF attributes report format
+                                          # (string, default="")
+-reuse_flop_ranking_data <input dir>      # Specifies the name of the dir containing the ranking data. (string, default="")
+-reuse_flop_ranking_data_hier <hier prefix>
+                                          # A hierarchy name from the user that will be used to search the ranking data for the
+                                          # block level being analyzed. (string, default="")
+-save_bbox {true|false}                   # save the instance bbox to a text file when output power db (bool, default=false)
+-scale_to_sdc_clock_frequency {true|false}
+                                          # Specifies to enable the VCD clock frequency to be scaled up to the SDC clock
+                                          # frequency. (bool, default=false)
+-scan_chain_activity <chain-list>         # define scan chain name and activity (string, default="")
+-scan_chain_name <chain-list>             # define scan chain name and pattern (string, default="")
+-scan_control_file <string>               # Specifies the scan control file name required to run the Scan Mode Analysis flow.
+                                          # (string, default="")
+-scan_mbff_chain_type <type>              # Specifies the type of multi-bit scan flip-flop. (string, default=liberty)
+-set_power_event_based {true|false}       # Constrained power analysis in event based power (bool, default=false)
+-settling_buffer <value>                  # Specifies the settling buffer time (in ps unit) between multiple windows of a VCD
+                                          # file. (string, default="")
+-show_cell_usage_stats {true|false}       # show cell usage stats in power report  (bool, default=false)
+-smart_window {true|false}                # Max power metric window extraction (bool, default=false)
+-split_bus_power {true|false}             # A value of false applies the internal power number to each individual bit.
+                                          # (bool, default=false)
+-start_time_alignment {true|false}        # Specifies to align all the signals of the activity file at time zero.
+                                          # (bool, default=true)
+-state_dependent_leakage {true|false}     # When set to false , power analysis performs state independent leakage power
+                                          # calculation. (bool, default=true)
+-stateprop_ignore_unannot_pins {true|false}
+                                          # Enable ignore unannotated pins in state propagation (bool, default=false)
+-static_multi_mode_scenario_file <string>
+                                          # set static multi-mode scenario file name
+                                          # (string, default="")
+-static_netlist <verilog|def>             # Specifies to perform static power analysis using a Verilog or DEF only neltist.
+                                          # (string, default=verilog)
+-switching_power_on_rise_only {true|false}
+                                          # Switching power analysis done only for rise toggles (bool, default=false)
+-thermal_input_file <string>              # Specifies to read a power map file to perform thermal analysis.
+                                          # (string, default="")
+-thermal_leakage_temperature_scale_table_file <string>
+                                          # Defines library/cell/instance based leakage power scaling factors on each
+                                          # temperature point. (string, default="")
+-to_x_transition_factor <double>          # activity count for 0/1 to x transition (float, default=0.5)
+-to_z_transition_factor <double>          # activity count for 0/1 to z transition (float, default=0.25)
+-transition_factor_based_duty {true|false}
+                                          # Duty calculation using transition factor of toggle (bool, default=false)
+-transition_time_method <method>          # Specifies the minimum, maximum, or average transition time method that will be used
+                                          # with the integrated timer or the external TWF. (string, default=max)
+-twf_delay_annotation <method>            # Allows you to choose between min, max, or avg arrival times from the timing window
+                                          # file (TWF). (string, default=avg)
+-twf_load_cap <min|avg|max|ignore>        # Allows you to ignore or to select minimum, maximum, or average value of TWF
+                                          # external load or capacitance for power calculation. (string, default=max)
+-unified_power_switch_flow {true|false}   # if enable ups flow (bool, default=false)
+-use_cell_leakage_power_density {true|false}
+                                          # Specifies to use library leakage density times area
+                                          # (default_leakage_power_density). (bool, default=true)
+-use_fastest_clock_for_dynamic_scheduling {true|false}
+                                          # Specifies to use only the respective fastest clock associated with each net or pin
+                                          # to schedule events for a given simulation period. (bool, default=false)
+-use_lef_for_missing_cells {true|false}   # Allows a combination of LEF and PGV in the dynamic analysis flow.
+                                          # (bool, default=false)
+-use_only_ddv_current {true|false}        # use only DDV current from PGV (bool, default=true)
+-use_physical_partition {true|false}      # use geometric partition in DP (bool, default=false)
+-use_twf_stable_randomized_arrival_delay <method>
+                                          # Allows tool to choose among all, data_only and none for stable randomized delay
+                                          # annotation from timing window file. (string, default=none)
+-use_zero_delay_vector_file {true|false}
+                                          # Enables zero delay mode in vector-based dynamic analysis to avoid pessimism in
+                                          # current estimation. (bool, default=false)
+-vector_profile_mode {activity|event_based|power_density|transient}
+                                          # activity or density (enums={activity event_based power_density transient}, default=event_based)
+-worst_case_vector_activity {true|false}
+                                          # Specifies to use the worst activity value when multiple vectors are specified in
+                                          # the static power calculation flow. (bool, default=false)
+-worst_step_size <value>                  # Set worst step size for power analysis (string, default="")
+-worst_window_count <value>               # Set worst window count for power analysis (int, default=1)
+-worst_window_coverage <value>            # Set worst window coverage type (string, default="")
+-worst_window_reports <value>             # generate Power reports for full simuation and worst power window
+                                          # (string, default=full)
+-worst_window_size <value>                # Set worst window size for power analysis (string, default="")
+-worst_window_type <value>                # Set worst window type for power analysis (string, default="")
+-write_boundary_leakage_edge_annotation {true|false}
+                                          # write edge annotation summary for boundary gate leakage flow (bool, default=false)
+-write_default_uti {true|false}           # For instances that are not hooked to any power/ground rail, the current for these
+                                          # instances are reflected in the default static current files. (bool, default=true)
+-write_dynamic_currents {true|false}      # Current write with method event_based (bool, default=false)
+-write_profiling_db {true|false}          # turn on/off profiling database writing (bool, default=false)
+-write_simulation_db {true|false}         # Save functional waveform foreach instance when parsing FSDB/VCD
+                                          # (bool, default=false)
+-write_static_currents {true|false}       # A value of true tells Voltus to generate the current data files per net.
+                                          # (bool, default=false)
+-x_count_transition_using_3_states {true|false}
+                                          # Toggle count using 3 states in VCD
+                                          # (bool, default=false)
+-x_transition_factor <double>             # When using VCD/FSDB one can specify how transitions to and from X are counted.
+                                          # (float, default=0.5)
+-z_transition_factor <double>             # When using VCD/FSDB one can specify how transitions to and from Z are counted.
+                                          # (float, default=0.25)
+-zero_delay_vector_toggle_shift <value>   # Specifies to shift the current waveform in the zero-delay VCD flow.
+                                          # (string, default="")
+<CMD> set_default_switching_activity -help
+
+Usage: set_default_switching_activity [-help] [-black_box_density <string>] [-black_box_duty <string>] [-block <string>]
+                                      [-clip_activity_to_domain_freq <string>] [-clock_gates_enable <string>]
+                                      [-clock_gates_output <string>] [-clock_gates_output_ratio <string>]
+                                      [-comb_clockgate_ratio <string>] [-duty <string>] [-global_activity <string>]
+                                      [-hier <string>] [-icg_ratio <string>] [-input_activity <string>]
+                                      [-macro_activity <string>] [-name <string>] [-period <string>] [-reset]
+                                      [-reset_type <string>] [-seq_activity <string>]
+
+-help                                  # Prints out the command usage
+-black_box_density <string>            # set default tdensity on all blackbox's output pin (string, optional)
+-black_box_duty <string>               # set default duty on all blackbox's output pin (string, optional)
+-block <string>                        # Specify master cell name for activity setting (string, optional)
+-clip_activity_to_domain_freq <string> # domain-based activity clipping (string, optional)
+-clock_gates_enable <string>           # set clock gates enable activity (string, optional)
+-clock_gates_output <string>           # set clock gates output activity (string, optional)
+-clock_gates_output_ratio <string>     # set clock gates output ratio (string, optional)
+-comb_clockgate_ratio <string>         # set propagation ratio for combinational clock gate cell outputs (string, optional)
+-duty <string>                         # Specifies the duty cycle, which is the probability that the signal is a logical 1.
+                                       # Default : 0.5, (string, optional)
+-global_activity <string>              # Specifies the average number of times that all unset nodes switch in a clock cycle.
+                                       # (string, optional)
+-hier <string>                         # set hierarchy name (string, optional)
+-icg_ratio <string>                    # set propagation ratio for integrated clock gate cell outputs (string, optional)
+-input_activity <string>               # Specifies the average number of times that a primary input switches in a clock cycle.
+                                       # (string, optional)
+-macro_activity <string>               # set macro activity (string, optional)
+-name <string>                         # set jitter activity name (string, optional)
+-period <string>                       # Specifies the default operating period (1/frequency). (string, optional)
+-reset                                 # reset all options (bool, optional)
+-reset_type <string>                   # reset the following type (string, optional)
+-seq_activity <string>                 # Specifies the activity of outputs of sequential logic. (string, optional)
+
+
+<CMD> report_power -help
+
+Usage: report_power [-help] [-block <string>] [-cap] [-cap_unit <string>] [-cell <string>] [-cell_list_file <string>]
+                    [-cell_type <string>] [-clock_domain <string>] [-clock_gating_efficiency] [-clock_network <string>]
+                    [-cluster_gating_efficiency] [-comb_seq_power] [-compress <integer>] [-count_seq_elements_in_clock_network]
+                    [-die_instance_name <string>] [-distribute] [-exclude_cells <string>] [-exclude_cells_file <string>]
+                    [-exclude_instances <string>] [-exclude_instances_file <string>] [-float_precision <float>]
+                    [-format <string>] [-group_type <string>] [-hierarchical_instances <string>] [-hierarchy <string>]
+                    [-inst_list_file <string>] [-instances <string>] [-leakage] [-net] [-no_wrap] [-nworst <string>]
+                    [-o <string>] [-outfile <string>] [-output <string>] [-pg_net <string>] [-pg_pin]
+                    [-power_db_directory <string>] [-power_density_tiles <string>] [-power_density_tiles_row_col <string>]
+                    [-power_density_tiles_size <string>] [-power_domain <string>] [-power_unit <string>] [-print_memory_power]
+                    [-register_gating_efficiency] [-report_prefix <string>] [-sort <string>] [-stat]
+                    [-thermal_conductivity_inputs <string>] [-thermal_leakage_temp <string>]
+                    [-thermal_leakage_temperature_scale_table <string>] [-thermal_leakage_temperature_scale_table_file <string>]
+                    [-thermal_material_file <string>] [-thermal_power_map_SI_unit <string>]
+                    [-thermal_power_map_bottom_layer <string>] [-thermal_power_map_densitytable_tile <string>]
+                    [-thermal_power_map_file <string>] [-thermal_power_map_format <string>]
+                    [-thermal_power_map_format_version <string>] [-thermal_power_map_header_include_file <string>]
+                    [-thermal_power_map_powertable_tile <string>] [-thermal_power_map_tile <string>]
+                    [-thermal_power_map_top_layer <string>] [-threshold <string>] [-threshold_voltage_group <string>]
+                    [-time_based_report] [-time_unit <string>] [-toggle_rate] [-use_geometry_cell_size <string>]
+                    [-view <string>]
+
+-help                                    # Prints out the command usage
+-block <string>                          # create power reports for block <block_name> (string, optional)
+-cap                                     # report net cap and pin cap (bool, optional)
+-cap_unit <string>                       # capacitance unit (string, optional)
+-cell <string>                           # cells to report (string, optional)
+-cell_list_file <string>                 # cell list in file to report (string, optional)
+-cell_type <string>                      # Specifies the cell type to include in the power report. Default : all
+                                         # (string, optional)
+-clock_domain <string>                   # Specify clock domains in power reports. (string, optional)
+-clock_gating_efficiency                 # Generates a report that includes the Clock Gating Efficiency (CGE) for all clock
+                                         # gating instances as well as different hierarchies in the design. (bool, optional)
+-clock_network <string>                  # Reports the power consumption of the clock network, including the power for
+                                         # generated clocks. Default : all. (string, optional)
+-cluster_gating_efficiency               # Specifies to generate the cluster efficiency report in the RGE report.
+                                         # (bool, optional)
+-comb_seq_power                          # Specifies to generate a report that gives the ratio of combinational versus
+                                         # sequential power for all modules of a given hierarchy. (bool, optional)
+-compress <integer>                      # compressed power report generation (int, optional)
+-count_seq_elements_in_clock_network     # include seqnential elements in clock power (bool, optional)
+-die_instance_name <string>              # specify die name (string, optional)
+-distribute                              # create distributed power analysis setup (bool, optional)
+-exclude_cells <string>                  # -exclude_cells <cell_list> (string, optional)
+-exclude_cells_file <string>             # -exclude_cells_file <cell_list_file> (string, optional)
+-exclude_instances <string>              # -exclude_instances <inst_list> (string, optional)
+-exclude_instances_file <string>         # -exclude_instances_file <instance_list_file> (string, optional)
+-float_precision <float>                 # floating number precision control (float, optional)
+-format <string>                         # Specifies the type of report summary required for static power reporting. Valid
+                                         # Values are {simple | detailed}, (string, optional)
+-group_type <string>                     # user-defined cell group based power summary (string, optional)
+-hierarchical_instances <string>         # Specifies to report all the power content for the specified hierarchical instances/
+                                         # blocks. (string, optional)
+-hierarchy <string>                      # Specifies the hierarchy level that is included in the power report.
+                                         # (string, optional)
+-inst_list_file <string>                 # instance list in file to report (string, optional)
+-instances <string>                      # Specifies the instances to include in the power report. (string, optional)
+-leakage                                 # Reports only leakage power of the design. (bool, optional)
+-net                                     # Reports the net switching power, as well as the load capacitance, toggle rate, and
+                                         # switching values for each net in the design. (bool, optional)
+-no_wrap                                 # no wrapping for long lines (bool, optional)
+-nworst <string>                         # Reports the number of nets with the highest net switching power. (string, optional)
+-o <string>                              # Specifies the name of the power analysis output directory that saves the power
+                                         # reports. (string, optional)
+-outfile <string>                        # Specifies the name of the report file in which the top-level summary of the power
+                                         # consumption information is written. (string, optional)
+-output <string>                         # Output Directory (string, optional)
+-pg_net <string>                         # Reports the power consumed by each instance that is connected to the specified list
+                                         # of power nets. Default : all. (string, optional)
+-pg_pin                                  # include supply pin name in power report (bool, optional)
+-power_db_directory <string>             # power DB directory path (string, optional)
+-power_density_tiles <string>            # number of power density tiles (string, optional)
+-power_density_tiles_row_col <string>    # number of tiles in X/Y dimensions to partition the specified region
+                                         # (string, optional)
+-power_density_tiles_size <string>       # tile size for partitioning the specified region (string, optional)
+-power_domain <string>                   # power domain list to report (string, optional)
+-power_unit <string>                     # power number unit (string, optional)
+-print_memory_power                      # print memory power as seperate category (bool, optional)
+-register_gating_efficiency              # Generates a report that includes the Register Gating Efficiency (RGE) and Data Aware
+                                         # Gating Efficiency (DAGE) for all sequential cell instances as well as different
+                                         # hierarchies in the design. (bool, optional)
+-report_prefix <string>                  # Specifies a prefix for the report in which the top-level summary of the power
+                                         # consumption information is written. (string, optional)
+-sort <string>                           # Sorts the instance-based power consumption data by internal , switching , leakage ,
+                                         # or total power. Default : total (string, optional)
+-stat                                    # report net statistics (bool, optional)
+-thermal_conductivity_inputs <string>    # Specifies a file containing the thermal conductivity value for layers.
+                                         # (string, optional)
+-thermal_leakage_temp <string>           # Defines the temperature to calculate leakage for the power map file.
+                                         # (string, optional)
+-thermal_leakage_temperature_scale_table <string>
+                                         # Defines global leakage power scaling factors on each temperature point. (string, optional)
+-thermal_leakage_temperature_scale_table_file <string>
+                                         # Defines library/cell/instance based leakage power scaling factors on each
+                                         # temperature point. (string, optional)
+-thermal_material_file <string>          # Specifies a file to allow layer thickness set by user. (string, optional)
+-thermal_power_map_SI_unit <string>      # use SI unit for Thermal Conductivity (string, optional)
+-thermal_power_map_bottom_layer <string>
+                                         # report zero metal density lower than this layer (string, optional)
+-thermal_power_map_densitytable_tile <string>
+                                         # Defines metal density table tile number in the X and Y direction. By default 10*10
+                                         # will be used. (string, optional)
+-thermal_power_map_file <string>         # Generates the power map file with the specified name in the output directory.
+                                         # (string, optional)
+-thermal_power_map_format <string>       # Generates a tile-based power map file in the simple or stack format to perform
+                                         # accurate thermal analysis. (string, optional)
+-thermal_power_map_format_version <string>
+                                         # Version tag in power map file for different format. (string, optional)
+-thermal_power_map_header_include_file <string>
+                                         # Specifies a file for adding extra line in power map file header. (string, optional)
+-thermal_power_map_powertable_tile <string>
+                                         # Defines power table tile number in the X and Y direction. By default 10*10 will be
+                                         # used. (string, optional)
+-thermal_power_map_tile <string>         # Defines the tile number in the X and Y direction. By default 10*10 will be used.
+                                         # (string, optional)
+-thermal_power_map_top_layer <string>    # report zero metal density higher than this layer (string, optional)
+-threshold <string>                      # Filters out the instances whose total power dissipation is less than the specified
+                                         # value. Default : 0. (string, optional)
+-threshold_voltage_group <string>        # Reports leakage by voltage threshold group in the power report. Default : all.
+                                         # (string, optional)
+-time_based_report                       # write out detailed VCD profiling report (bool, optional)
+-time_unit <string>                      # time unit (string, optional)
+-toggle_rate                             # Specifies to dump out instance-based activity to the outfile. If multiple clocks are
+                                         # reaching the instance, then the fastest clock is used as a reference. (bool, optional)
+-use_geometry_cell_size <string>         # specify using gepmoetry or placement for sclp PGV cell size (string, optional)
+-view <string>                           # Power analysis is performed for the specified view. Default : Uses current view in
+                                         # Tempus. (string, optional)
+
+
+<CMD> set_pg_library_mode -help
+
+Usage: set_pg_library_mode [-help] [-add_ploc_cells <string>] [-bulk_ground_pins <string>] [-bulk_power_pins <string>]
+                           [-calculate_metal_layer_density {true false}] [-cell_decap_file <string>]
+                           [-cell_ploc_details <string>] -celltype {stdcells macros techonly} [-current_distribution <string>]
+                           [-custom_label <string>] [-decap_cells <string>] [-default_area_cap <string>]
+                           [-default_power_voltage <string>] [-design_qrc_layermap <string>]
+                           [-enable_distributed_processing {true false}] [-enable_multi_voltage_cap_generation {true false}]
+                           -extraction_tech_file <string> [-filler_cells <string>] [-fine_grain_memory_cell {true false}]
+                           [-gds_files <string>] [-gds_layermap <string>] [-generate_port_using_gds <string>]
+                           [-ground_pins <string>] [-ignore_gds_cells <string>] [-internal_ground_pins <string>]
+                           [-internal_power_pins <string>] [-layer_tap_node_distance <string>]
+                           [-layers_to_be_ignored_during_tap_creation <string>] [-layers_to_have_ports_created <string>]
+                           [-lef_layermap <string>] [-liberty_files <string>] [-max_metal_density_tile_dimension <string>]
+                           [-non_zero_ground_pins <string>] [-oasis_files <string>] [-oasis_layermap <string>]
+                           [-pin_shape_current_distribution <string>] [-power_pins <string>]
+                           [-powergate_finegrain_simulation {true false}] [-powergate_parameters <string>]
+                           [-powergate_parameters_file <string>] [-spice_corners <string>] [-spice_netlist_list_file <string>]
+                           [-spice_subckts <string>] [-spice_subckts_xyscaling <float>] [-stop@via <string>]
+                           [-stop@via_file <string>] [-tap_node_distance_file <string>] [-tech_gds_layermap <string>]
+                           [-tech_oasis_layermap <string>] [-temperature <string>] [-tsv_subckt_modelfile_list <string>]
+                           [-use_lefonly_for_detailedview_generation {true false}] [-use_powergate_data_from_lib {true false}]
+                           [-cell_list_file <string> | -macros_config_file <string> | -exclude_cell_list_file <string>]
+                           [-spice_models <string> | -enable_device_size_current_distribution {true false}]
+
+-help                                    # Prints out the command usage
+-add_ploc_cells <string>                 # <cell name list> (string, optional)
+-bulk_ground_pins <string>               # <ground pin list> (string, optional)
+-bulk_power_pins <string>                # <pin1 voltage1 ... pinN voltageN> (string, optional)
+-calculate_metal_layer_density {true false}
+                                         # <true|false> (enum, optional)
+-cell_decap_file <string>                # filename (string, optional)
+-cell_list_file <string>                 # <filename> (string, optional)
+-cell_ploc_details <string>              # filename (string, optional)
+-celltype {stdcells macros techonly}     # <stdcells | macros | techonly> (enum, required)
+-current_distribution <string>           # {propagation | dynamic_simulation <trigger file> | current_region <region file>}
+                                         # (string, optional)
+-custom_label <string>                   # <custom_label> (string, optional)
+-decap_cells <string>                    # <cell name list> (string, optional)
+-default_area_cap <string>               # <value_default_to_0.5> (string, optional)
+-default_power_voltage <string>          # <value_default_to_1.2> (string, optional)
+-design_qrc_layermap <string>            # <file> (string, optional)
+-enable_device_size_current_distribution {true false}
+                                         # <true|false> (enum, optional)
+-enable_distributed_processing {true false}
+                                         # <true|false> (enum, optional)
+-enable_multi_voltage_cap_generation {true false}
+                                         # <true|false> (enum, optional)
+-exclude_cell_list_file <string>         # <file_list> (string, optional)
+-extraction_tech_file <string>           # <filename> (string, required)
+-filler_cells <string>                   # <cell name list> (string, optional)
+-fine_grain_memory_cell {true false}     # <true|false> (enum, optional)
+-gds_files <string>                      # <file_list> (string, optional)
+-gds_layermap <string>                   # <file> (string, optional)
+-generate_port_using_gds <string>        # <mbb_layername> (string, optional)
+-ground_pins <string>                    # <ground pin list> (string, optional)
+-ignore_gds_cells <string>               # <cell name list> (string, optional)
+-internal_ground_pins <string>           # <internal ground pin list> (string, optional)
+-internal_power_pins <string>            # <internal power pin list> (string, optional)
+-layer_tap_node_distance <string>        # { {layername distanceInMicrons}+ } (string, optional)
+-layers_to_be_ignored_during_tap_creation <string>
+                                         # <layer name list>
+                                         # (string, optional)
+-layers_to_have_ports_created <string>   # <layer name list> (string, optional)
+-lef_layermap <string>                   # <filename> (string, optional)
+-liberty_files <string>                  # <file_list> (string, optional)
+-macros_config_file <string>             # <filename> (string, optional)
+-max_metal_density_tile_dimension <string>
+                                         # <MaxLength MaxWidth> (string, optional)
+-non_zero_ground_pins <string>           # <pin1 voltage1 ... pinN voltageN> (string, optional)
+-oasis_files <string>                    # <file_list> (string, optional)
+-oasis_layermap <string>                 # <file> (string, optional)
+-pin_shape_current_distribution <string>
+                                         # filename (string, optional)
+-power_pins <string>                     # <pin1 voltage1 ... pinN voltageN> (string, optional)
+-powergate_finegrain_simulation {true false}
+                                         # <true|false> (enum, optional)
+-powergate_parameters <string>           # { {cell supply switched [Ron Idsat Ileak] [enablePin]
+                                         # [enableInverted|enableHigh|enableLow]}+ | {cell mode1 {supply switched Ron Idsat
+                                         # Ileak enablePin} ... modeN {supply switched Ron Idsat Ileak enablePin}}+ }
+                                         # (string, optional)
+-powergate_parameters_file <string>      # filename (string, optional)
+-spice_corners <string>                  # <corner_list> (string, optional)
+-spice_models <string>                   # <file_list> (string, optional)
+-spice_netlist_list_file <string>        # <filename> (string, optional)
+-spice_subckts <string>                  # <file_list> (string, optional)
+-spice_subckts_xyscaling <float>         # value (float, optional)
+-stop@via <string>                       # <layername_default_VIA1> (string, optional)
+-stop@via_file <string>                  # <filename> (string, optional)
+-tap_node_distance_file <string>         # filename (string, optional)
+-tech_gds_layermap <string>              # <file> (string, optional)
+-tech_oasis_layermap <string>            # <file> (string, optional)
+-temperature <string>                    # <temp_value_in_degree_celcius> (string, optional)
+-tsv_subckt_modelfile_list <string>      # <file_list> (string, optional)
+-use_lefonly_for_detailedview_generation {true false}
+                                         # <true|false> (enum, optional)
+-use_powergate_data_from_lib {true false}
+                                         # <true|false> (enum, optional)
+
+
+<CMD> generate_pg_library -help
+
+Usage: generate_pg_library [-help] [-library_prefix <string>] [-output <string>]
+
+-help                        # Prints out the command usage
+-library_prefix <string>     # <prefix> (string, optional)
+-output <string>             # <directory name> (string, optional)
+
+
+**INFO (INTERRUPT): One more Ctrl-C to exit Voltus IC Power Integrity Solution ...
+<CMD_INTERNAL> zoomBox -0.02100 -0.02300 0.11800 0.11700
+<CMD_INTERNAL> zoomBox -0.05000 -0.05300 0.14200 0.14100
+<CMD_INTERNAL> zoomBox -0.08000 -0.09700 0.18700 0.17300
+<CMD_INTERNAL> zoomBox -0.16900 -0.18600 0.26600 0.23800
+<CMD_INTERNAL> zoomBox -0.26200 -0.27500 0.34000 0.31200
+<CMD_INTERNAL> zoomBox -0.39200 -0.39900 0.44200 0.41400
+
+--------------------------------------------------------------------------------
+Exiting Voltus IC Power Integrity Solution on Sat Dec 19 14:35:25 2026
+  Total CPU time:     2:30:20
+  Total real time:    46:33:37
+  Peak memory (main): 1513.23MB
+

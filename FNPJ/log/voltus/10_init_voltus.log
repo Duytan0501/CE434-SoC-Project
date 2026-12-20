@@ -1,0 +1,654 @@
+
+Cadence Voltus(TM) IC Power Integrity Solution.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s089_1, built Fri Mar 7 10:32:07 PST 2025
+Options:	-log ../log/voltus/10_init_voltus 
+Date:		Fri Dec 18 11:10:31 2026
+Host:		asiclab (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (2cores*70cpus*Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz 36608KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[11:10:31.444217] Configured Lic search path (23.02-s006): 5280@192.168.32.10
+
+		vtsxl	Voltus Power Integrity Solution XL	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (322 mbytes). Set global soft_stack_size_limit to change the value.
+environment variable TMPDIR is '/tmp/ssv_tmpdir_7357_b17f14af-03c2-4c79-8766-a3ff6fec6d03_ZVMJ6Q'.
+<CMD> ::stop_gui -keepDgui
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Turn off visibility of signal net in Voltus by default.
+<CMD> setLayerPreference net -isVisible 0
+<CMD> setLayerPreference clock -isVisible 0
+<CMD> read_design -physical_data /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat top
+# Voltus IC Power Integrity Solution 23.14-s089_1
+# read_design
+#  -physical_data 1
+#  dir /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat top
+Set Default Input Pin Transition as 0.1 ps.
+**WARN: (IMPSYC-141):	You have set -timerMode to 1 so the setting in the config file will be ignored.
+Loading design 'top' saved by 'Innovus' '21.19-s058_1' on 'Thu Dec 17 15:24:46 2026'.
+#% Begin Load MMMC data ... (date=12/18 11:16:11, mem=1519.3M)
+Number of views requested 1 are allowed with the current licenses... continuing with set_analysis_view.
+#% End Load MMMC data ... (date=12/18 11:16:11, total cpu=0:00:00.1, real=0:00:00.0, peak res=1520.5M, current mem=1520.5M)
+RC_SLOW RC_FAST
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/lef/gsclib045_tech.lef ...
+Set DBUPerIGU to M2 pitch 400.
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/lef/gsclib045_macro.lef ...
+
+Loading LEF file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/lef/sram_2k_macro.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/viewDefinition.tcl
+Reading LIB_SLOW timing library '/home/s23521402/FNPJ/input_data/lib/slow_vdd1v0_basiccells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/slow_vdd1v0_basiccells.lib)
+Read 480 cells in library 'slow_vdd1v0' 
+Reading LIB_SLOW timing library '/home/s23521402/FNPJ/input_data/lib/sram_2k_macro.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'sram_2k_macro'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/sram_2k_macro.lib)
+Read 1 cells in library 'sram_2k_macro_lib' 
+Reading LIB_FAST timing library '/home/s23521402/FNPJ/input_data/lib/fast_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/s23521402/FNPJ/input_data/lib/fast_vdd1v0_basicCells.lib)
+Read 480 cells in library 'fast_vdd1v0' 
+*** End library_loading (cpu=0.04min, real=0.03min, mem=55.5M, fe_cpu=0.78min, fe_real=5.72min, fe_mem=1984.6M) ***
+#% Begin Load netlist data ... (date=12/18 11:16:14, mem=1587.7M)
+*** Begin netlist parsing (mem=1984.6M) ***
+Reading verilogBinary netlist '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/vbin/top.v.bin'
+
+*** Memory Usage v#2 (Current mem = 2248.582M, initial mem = 828.398M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=2248.6M) ***
+#% End Load netlist data ... (date=12/18 11:16:16, total cpu=0:00:00.9, real=0:00:01.0, peak res=1707.7M, current mem=1698.3M)
+Set top cell to top.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Building hierarchical netlist for Cell top ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 1068 modules.
+** info: there are 18351 stdCell insts.
+** info: there are 18351 stdCell insts with at least one signal pin.
+** info: there are 1 macros.
+
+*** Memory Usage v#2 (Current mem = 2669.641M, initial mem = 828.398M) ***
+*info: set bottom ioPad orient R0
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Start create_tracks
+Set Default Input Pin Transition as 0.1 ps.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Loading preference file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/gui.pref.tcl ...
+**WARN: (UI-156):	preference name 'MinFPModuleSize' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'MinFlightLineWidth' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'MaxFlightLineNetTerms' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'LevelFlight' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DirectionSink' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DirectionSource' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ShowNumberBlockConnection' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'StrecthRestriction' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'StretchRectilinear' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'MoveRestriction' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DisplayRelFPlan' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'LegalizeMacro' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DisplayFPlanFlightLine' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DisplayPinName' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ExclusiveFlight' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ShowToUnplace' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'FlightLineInMove' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ShowConnectionInOutNumber' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ConnectionColorType' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'OnlyBundleNetFlight' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (EMS-27):	Message (UI-156) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+**WARN: (IMPSYC-6134):	Setting analysis mode to setup does not have any impact on timing analysis as simultaneous setup/hold mode analysis is on. Use '-late' option to report setup timing reports.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+**WARN: The setCCOptMode/set_ccopt_mode command is obsolete and will be removed in a future release. This command still works in this release, but to avoid this warning and to ensure compatibility with future releases, transition to set_ccopt_property.
+AAE_INFO: switching setDelayCal -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+Change floorplan default-technical-site to 'CoreSite'.
+/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/modes/CM_FUNC/CM_FUNC.sdc
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+Reading floorplan file - /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.fp.gz (mem = 2774.1M).
+#% Begin Load floorplan data ... (date=12/18 11:16:19, mem=2025.6M)
+*info: reset 21186 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 632000 635360)
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+ ... processed partition successfully.
+Reading binary special route file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.fp.spr.gz (Created by Innovus v21.19-s058_1 on Thu Dec 17 15:24:44 2026, version: 1)
+Ending "Read special route file" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2026.4M, current mem=2026.4M)
+There are 120 nets with weight being set
+There are 120 nets with bottomPreferredRoutingLayer being set
+There are 120 nets with avoidDetour being set
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+#% End Load floorplan data ... (date=12/18 11:16:19, total cpu=0:00:00.2, real=0:00:00.0, peak res=2039.3M, current mem=2039.3M)
+#% Begin Load SymbolTable ... (date=12/18 11:16:19, mem=2039.3M)
+#% End Load SymbolTable ... (date=12/18 11:16:20, total cpu=0:00:00.1, real=0:00:00.0, peak res=2043.9M, current mem=2043.9M)
+Loading place ...
+#% Begin Load placement data ... (date=12/18 11:16:20, mem=2043.9M)
+Reading placement file - /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v21.19-s058_1 on Thu Dec 17 15:24:45 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** applyConnectGlobalNets disabled.
+*** Completed restorePlace (cpu=0:00:00.1 real=0:00:00.0 mem=2774.1M) ***
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Total net length = 3.194e+05 (1.621e+05 1.573e+05) (ext = 4.698e+03)
+#% End Load placement data ... (date=12/18 11:16:20, total cpu=0:00:00.1, real=0:00:00.0, peak res=2050.5M, current mem=2050.5M)
+Reading PG file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on       Thu Dec 17 15:24:44 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2790.1M) ***
+#% Begin Load routing data ... (date=12/18 11:16:20, mem=2051.2M)
+Reading routing file - /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.route.gz.
+Reading Innovus routing data (Created by Innovus v21.19-s058_1 on Thu Dec 17 15:24:45 2026 Format: 20.1) ...
+*** Total 19391 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.3 real=0:00:01.0 mem=2790.1M) ***
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+#% End Load routing data ... (date=12/18 11:16:21, total cpu=0:00:00.4, real=0:00:01.0, peak res=2081.9M, current mem=2081.9M)
+Reading property file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/top.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2790.1M) ***
+Set Default Input Pin Transition as 0.1 ps.
+Loading preRoute extraction data from directory '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/extraction/' ...
+Extraction setup Started for TopCell top 
+Summary of Active RC-Corners : 
+ 
+ Analysis View: VIEW_SETUP
+    RC-Corner Name        : RC_SLOW
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/RC_SLOW/gpdk045_cerebrus.tch'
+ 
+ Analysis View: VIEW_HOLD
+    RC-Corner Name        : RC_FAST
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 0 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/RC_SLOW/gpdk045_cerebrus.tch'
+Initializing multi-corner resistance tables ...
+#% Begin Loading timing constraints ... (date=12/18 11:16:23, mem=2087.2M)
+Reading timing constraints file '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/modes/CM_FUNC/CM_FUNC.sdc' ...
+Current (total cpu=0:00:52.2, real=0:05:52, peak res=2451.2M, current mem=2451.2M)
+top
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_clock_uncertainty                             | 2              | 0              
+current_design                                    | 1              | 0              
+set_output_delay                                  | 32             | 0              
+set_clock_gating_check                            | 2              | 0              
+get_ports                                         | 82             | 0              
+create_clock                                      | 1              | 0              
+set_input_transition                              | 10             | 0              
+::set_wire_load_mode                              | 1              | 0              
+get_clocks                                        | 41             | 0              
+set_propagated_clock                              | 2              | 0              
+set_false_path                                    | 2              | 0              
+set_clock_transition                              | 4              | 0              
+set_input_delay                                   | 2              | 0              
+set_load                                          | 34             | 0              
+get_designs                                       | 1              | 0              
+set_max_fanout                                    | 1              | 0              
+------------------------------------------------------------------------------------
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2485.2M, current mem=2485.2M)
+Current (total cpu=0:00:52.3, real=0:05:52, peak res=2485.2M, current mem=2485.2M)
+Reading latency file '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/views/VIEW_SETUP/latency.sdc' ...
+Reading latency file '/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/views/VIEW_HOLD/latency.sdc' ...
+#% End Loading timing constraints ... (date=12/18 11:16:23, total cpu=0:00:00.8, real=0:00:00.0, peak res=2485.2M, current mem=2485.2M)
+Loading path group file /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/pathgroup.sdc ...
+Current (total cpu=0:00:52.5, real=0:05:53, peak res=2485.3M, current mem=2485.3M)
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+get_pins                                          | 188            | 0              
+group_path                                        | 6              | 0              
+get_ports                                         | 4              | 0              
+------------------------------------------------------------------------------------
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.2, real=0:00:00.0, peak res=2493.1M, current mem=2493.1M)
+Current (total cpu=0:00:52.7, real=0:05:53, peak res=2493.1M, current mem=2493.1M)
+VIEW_SETUP VIEW_HOLD
+DC_FAST DC_SLOW
+DC_FAST DC_SLOW
+#% Begin Load power constraints ... (date=12/18 11:16:24, mem=2493.1M)
+'set_default_switching_activity' finished successfully.
+#% End Load power constraints ... (date=12/18 11:16:24, total cpu=0:00:00.1, real=0:00:00.0, peak res=2493.8M, current mem=2492.3M)
+#% Begin load AAE data ... (date=12/18 11:16:24, mem=2492.4M)
+AAE DB initialization (MEM=2506.089844 CPU=0:00:00.0 REAL=0:00:00.0) 
+#% End load AAE data ... (date=12/18 11:16:25, total cpu=0:00:00.6, real=0:00:01.0, peak res=2506.4M, current mem=2506.4M)
+Restoring CCOpt config...
+  Extracting original clock gating for clk...
+    clock_tree clk contains 3663 sinks and 0 clock gates.
+  Extracting original clock gating for clk done.
+  The skew group clk/CM_FUNC was created. It contains 3663 sinks and 1 sources.
+  The skew group clk/CM_FUNC was created. It contains 3663 sinks and 1 sources.
+Restoring CCOpt config done.
+**WARN: (IMPCTE-107):	The following globals have been obsoleted since version (null). They will be removed in the next release. 
+timing_enable_separate_device_slew_effect_sensitivities
+Ending "read_design" (total cpu=0:00:12.3, real=0:00:17.0, peak res=2524.8M, current mem=2354.2M)
+<CMD> read_spef -rc_corner RC_SLOW /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_SLOW.spef
+<CMD> read_spef -rc_corner RC_FAST /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_FAST.spef
+
+SPEF files for RC Corner RC_SLOW:
+Top-level spef file '/home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_SLOW.spef'.
+
+SPEF files for RC Corner RC_FAST:
+Top-level spef file '/home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_FAST.spef'.
+Start spef parsing (MEM=2741.91).
+SPEF file /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_SLOW.spef.
+Number of Resistors     : 114520
+Number of Ground Caps   : 126310
+Number of Coupling Caps : 57474
+
+SPEF file /home/s23521402/FNPJ/output/pnr/06_route_opt/top_RC_FAST.spef.
+Number of Resistors     : 114520
+Number of Ground Caps   : 126310
+Number of Coupling Caps : 57474
+
+End spef parsing (MEM=2784.91 CPU=0:00:05.0 REAL=0:00:02.0).
+<CMD> report_clocks
+      --------------------------------------------------------------------------------  
+                                           Clock Descriptions                                        
+      --------------------------------------------------------------------------------  
+                                                                     Attributes          
+      --------------------------------------------------------------------------------  
+       Clock   Source      View      Period    Lead    Trail   Generated   Propagated   
+        Name                                                                            
+      --------------------------------------------------------------------------------  
+      clk     clk      VIEW_HOLD   20.000   0.000   10.000       n           y        
+      clk     clk     VIEW_SETUP   20.000   0.000   10.000       n           y        
+      --------------------------------------------------------------------------------  
+<CMD> report_analysis_views
+VIEW_SETUP VIEW_HOLD
+
+
+
+
+Multi-Mode Analysis View Report
+_______________________________
+
++ ALL Views
+   |
+   + Analysis View:  VIEW_SETUP
+     |
+     + Delay Calc Corner: DC_SLOW
+     |   |
+     |   + library_set: LIB_SLOW
+     |   |    |
+     |   |    + timing: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/slow_vdd1v0_basiccells.lib
+                             /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/sram_2k_macro.lib
+     |   |
+     |   |
+     |   |
+     |   + rc_corner: RC_SLOW
+     |   |    |
+     |   |    + T: 125
+     |   |    |
+     |   |    + preRoute_res: 1
+     |   |    |
+     |   |    + postRoute_res: 1 1 1
+     |   |    |
+     |   |    + preRoute_cap: 1
+     |   |    |
+     |   |    + postRoute_cap: 1 1 1
+     |   |    |
+     |   |    + postRoute_xcap: 1 1 1
+     |   |    |
+     |   |    + preRoute_clkcap: 0
+     |   |    |
+     |   |    + postRoute_clkcap: 0 0 0
+     |   |    |
+     |   |    + preRoute_clkres: 0
+     |   |    |
+     |   |    + postRoute_clkres: 0 0 0
+     |   |    |
+     |   |    + qx_tech_file: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/RC_SLOW/gpdk045_cerebrus.tch
+     |   |
+     |   + si_enabled: true
+     |
+     + Constraint Mode: CM_FUNC
+     |   |
+/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/modes/CM_FUNC/CM_FUNC.sdc
+     |   + SDC Constraint Files: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/modes/CM_FUNC/CM_FUNC.sdc
+     |
+     + Latency File: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/views/VIEW_SETUP/latency.sdc
+   |
+   + Analysis View:  VIEW_HOLD
+     |
+     + Delay Calc Corner: DC_FAST
+     |   |
+     |   + library_set: LIB_FAST
+     |   |    |
+     |   |    + timing: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/fast_vdd1v0_basicCells.lib
+                             /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/sram_2k_macro.lib
+     |   |
+     |   |
+     |   |
+     |   + rc_corner: RC_FAST
+     |   |    |
+     |   |    + T: 0
+     |   |    |
+     |   |    + preRoute_res: 1
+     |   |    |
+     |   |    + postRoute_res: 1 1 1
+     |   |    |
+     |   |    + preRoute_cap: 1
+     |   |    |
+     |   |    + postRoute_cap: 1 1 1
+     |   |    |
+     |   |    + postRoute_xcap: 1 1 1
+     |   |    |
+     |   |    + preRoute_clkcap: 0
+     |   |    |
+     |   |    + postRoute_clkcap: 0 0 0
+     |   |    |
+     |   |    + preRoute_clkres: 0
+     |   |    |
+     |   |    + postRoute_clkres: 0 0 0
+     |   |    |
+     |   |    + qx_tech_file: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/libs/mmmc/RC_SLOW/gpdk045_cerebrus.tch
+     |   |
+     |   + si_enabled: true
+     |
+     + Constraint Mode: CM_FUNC
+     |   |
+/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/modes/CM_FUNC/CM_FUNC.sdc
+     |   + SDC Constraint Files: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/modes/CM_FUNC/CM_FUNC.sdc
+     |
+     + Latency File: /home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/views/VIEW_HOLD/latency.sdc
+   |
+<CMD> report_clocks 
+      --------------------------------------------------------------------------------  
+                                           Clock Descriptions                                        
+      --------------------------------------------------------------------------------  
+                                                                     Attributes          
+      --------------------------------------------------------------------------------  
+       Clock   Source      View      Period    Lead    Trail   Generated   Propagated   
+        Name                                                                            
+      --------------------------------------------------------------------------------  
+      clk     clk      VIEW_HOLD   20.000   0.000   10.000       n           y        
+      clk     clk     VIEW_SETUP   20.000   0.000   10.000       n           y        
+      --------------------------------------------------------------------------------  
+<CMD> set_power_analysis_mode -reset
+<CMD> set_power_analysis_mode -method static -default_frequency 50 -report_missing_input true -report_library_usage true -create_binary_db true -write_static_currents true -generate_current_for_rail {VDD VSS}
+** INFO:  (VOLTUS_POWR-3229): Using user defined default frequency 50MHz for power calculation.
+
+<CMD> set_default_switching_activity -reset
+<CMD> set_default_switching_activity -input_activity 0.1 -seq_activity 0.1 -global_activity 0.1 -duty 0.5 -period 20
+** INFO:  (VOLTUS_POWR-3229): Using user defined default frequency 50MHz for power calculation.
+
+'set_default_switching_activity' finished successfully.
+<CMD> report_power -view VIEW_SETUP -format detailed -o /home/s23521402/FNPJ/output/voltus/11_static_power -outfile /home/s23521402/FNPJ/rpt/voltus/11_static_power/static_power.rpt
+env CDS_WORKAREA is set to /home/s23521402/FNPJ
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+           0.9V	    VDD
+Using Power View: VIEW_SETUP.
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE_INFO: resetNetProps viewIdx 0 
+AAE_INFO: resetNetProps viewIdx 1 
+Starting SI iteration 1 using Infinite Timing Windows
+Start slew iteration 
+#################################################################################
+# Design Name: top
+# Design Mode: 45nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2621.71)
+/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/modes/CM_FUNC/CM_FUNC.sdc
+/home/s23521402/FNPJ/work_pnr/DBS/07_add_filler.invs.dat/mmmc/modes/CM_FUNC/CM_FUNC.sdc
+End delay calculation. (MEM=2644.7 CPU=0:00:02.6 REAL=0:00:03.0)
+End delay calculation (fullDC). (MEM=2641.19 CPU=0:00:03.1 REAL=0:00:03.0)
+update aggressor slew in non distributed run
+End Slew iteration 
+Start delay calculation (fullDC) (1 T). (MEM=2641.26)
+AAE_INFO-618: Total number of nets in the design is 21186,  92.1 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 21186,  92.4 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2758.67 CPU=0:00:14.9 REAL=0:00:15.0)
+End delay calculation (fullDC). (MEM=2758.67 CPU=0:00:15.0 REAL=0:00:15.0)
+esiiDumpWaveformsThread is successfull 1 
+Save waveform /tmp/ssv_tmpdir_7357_b17f14af-03c2-4c79-8766-a3ff6fec6d03_ZVMJ6Q/.AAE_IaAQTi/.AAE_7357_b17f14af-03c2-4c79-8766-a3ff6fec6d03/waveform.data in separate thread...
+Finish pthread dumping compressed waveforms.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2759.5M)
+Loading CTE timing window is completed (CPU = 0:00:00.2, REAL = 0:00:00.0, MEM = 2762.1M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (1 T). (MEM=2770.61)
+AAE_INFO-618: Total number of nets in the design is 21186,  0.5 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 21186,  0.7 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2775.25 CPU=0:00:00.6 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2767.53 CPU=0:00:00.7 REAL=0:00:01.0)
+Save and delete waveform data /tmp/ssv_tmpdir_7357_b17f14af-03c2-4c79-8766-a3ff6fec6d03_ZVMJ6Q/.AAE_IaAQTi/.AAE_7357_b17f14af-03c2-4c79-8766-a3ff6fec6d03/waveform.data ...
+Swap out waveforms (MEM=2761.59 CPU=0:00:00.0 REAL=0:00:00.0) 
+Finish pthread dumping timing data and compressed waveforms.
+Has not load the powerDB, will keep enalbed
+Has not load the powerDB, will keep enalbed
+
+Begin Power Analysis
+
+             0V	    VSS
+           0.9V	    VDD
+
+Begin Processing Timing Library for Power Calculation
+
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2740.79MB/5892.85MB/2799.17MB)
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2740.82MB/5892.85MB/2799.17MB)
+
+Begin Processing Timing Window Data for Power Calculation
+
+clk(50MHz) Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2742.87MB/5892.85MB/2799.17MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2742.92MB/5892.85MB/2799.17MB)
+
+Begin Processing Signal Activity
+
+
+Starting Levelizing
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT)
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 10%
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 20%
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 30%
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 40%
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 50%
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 60%
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 70%
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 80%
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT): 90%
+
+Finished Levelizing
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT)
+
+Starting Activity Propagation
+2026-Dec-18 11:30:34 (2026-Dec-18 04:30:34 GMT)
+
+Finished Activity Propagation
+2026-Dec-18 11:30:35 (2026-Dec-18 04:30:35 GMT)
+Ended Processing Signal Activity: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=2746.51MB/5892.85MB/2799.17MB)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 0
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+
+
+
+Starting Calculating power
+2026-Dec-18 11:30:35 (2026-Dec-18 04:30:35 GMT)
+ ... Calculating switching power
+2026-Dec-18 11:30:35 (2026-Dec-18 04:30:35 GMT): 10%
+2026-Dec-18 11:30:35 (2026-Dec-18 04:30:35 GMT): 20%
+2026-Dec-18 11:30:36 (2026-Dec-18 04:30:36 GMT): 30%
+2026-Dec-18 11:30:36 (2026-Dec-18 04:30:36 GMT): 40%
+2026-Dec-18 11:30:36 (2026-Dec-18 04:30:36 GMT): 50%
+ ... Calculating internal and leakage power
+2026-Dec-18 11:30:36 (2026-Dec-18 04:30:36 GMT): 60%
+2026-Dec-18 11:30:36 (2026-Dec-18 04:30:36 GMT): 70%
+2026-Dec-18 11:30:37 (2026-Dec-18 04:30:37 GMT): 80%
+2026-Dec-18 11:30:37 (2026-Dec-18 04:30:37 GMT): 90%
+
+Finished Calculating power
+2026-Dec-18 11:30:38 (2026-Dec-18 04:30:38 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:02, real=0:00:02, mem(process/total/peak)=2748.12MB/5892.85MB/2799.17MB)
+
+Begin Processing User Attributes
+
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2748.13MB/5892.85MB/2799.17MB)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2748.20MB/5892.85MB/2799.17MB)
+
+Ended Power Analysis: (cpu=0:00:03, real=0:00:03, mem(process/total/peak)=2748.20MB/5892.85MB/2799.17MB)
+
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2748.28MB/5892.85MB/2799.17MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.55146852 	   73.7546%
+Total Switching Power:       0.19021466 	   25.4397%
+Total Leakage Power:         0.00602460 	    0.8057%
+Total Power:                 0.74770777
+-----------------------------------------------------------------------------------------
+** WARN:  (VOLTUS_POWR-3424): Cell OAI21XL has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell AO22X2 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell NAND3X1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell AOI33X1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell NAND4BBXL has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell NAND4X1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell OA22X1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell NAND2X1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell NAND4BX1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell CLKBUFX6 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell AND3X6 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell MX2X1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell DFFRHQX1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell NAND4BXL has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell OR4X2 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell OR2XL has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell OR3X6 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell DLY2X1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell DLY2X4 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell AOI222X1 has no power pin defined in LEF/PGV.
+
+** WARN:  (EMS-27): Message (VOLTUS_POWR-3424) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2754.93MB/5894.86MB/2799.17MB)
+
+Begin Creating Binary Database
+Ended Creating Binary Database: (cpu=0:00:01, real=0:00:01,
+mem(process/total/peak)=3278.91MB/7441.28MB/3278.91MB)
+
+Output file is
+/home/s23521402/FNPJ/output/voltus/11_static_power//home/s23521402/FNPJ/rpt/voltus/11_static_power/static_power.rpt.
+**INFO (INTERRUPT): The current script will stop before next command.
+**INFO (INTERRUPT): One more Ctrl-C to exit Voltus IC Power Integrity Solution ...
+<CMD> exit
+
+--------------------------------------------------------------------------------
+Exiting Voltus IC Power Integrity Solution on Fri Dec 18 11:39:22 2026
+  Total CPU time:     0:02:46
+  Total real time:    0:28:53
+  Peak memory (main): 3279.21MB
+
